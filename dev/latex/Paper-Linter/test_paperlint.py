@@ -12,6 +12,7 @@ import glossary_symbols as gs
 import math_symbol_parser as msp
 import options_settings as opts
 import paperlint_actions as actions
+import paperlint_counts as counts
 import tex_structure as ts
 
 
@@ -695,3 +696,261 @@ def test_extract_math_symbols_preserves_spaced_control_sequence_superscript():
 
     assert r"\vec{c}_p^{\ e}" in symbols
     assert r"\vec{c}_p^\e" not in symbols
+
+
+def _load_tex(path, text):
+    path.write_text(text)
+    ts.next_file(str(path))
+    ts.preprocess()
+
+
+def _document(body):
+    return "\\begin{document}\n" + body + "\n\\end{document}\n"
+
+
+def test_count_category_contains_submission_checks():
+    expected = {
+        "abstract-word-count",
+        "total-word-count",
+        "highlights-count",
+        "citation-count",
+        "keyword-count",
+        "graphical-abstract-size",
+    }
+
+    assert checks.switch_exists("count")
+    assert set(checks.expand_switch_to_checks("count")) == expected
+
+
+def test_abstract_word_count_enforces_limit_and_accepts_boundary():
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "main.tex"
+        _load_tex(path, _document(r"\begin{abstract}" + "word " * 250 + r"\end{abstract}"))
+        assert counts.check_abstract_word_count() == []
+
+        _load_tex(path, _document(r"\begin{abstract}" + "word " * 251 + r"\end{abstract}"))
+        assert counts.check_abstract_word_count()[0][1] == "Abstract has 251 words (limit: 250)"
+
+
+def test_total_word_count_includes_inputs_but_excludes_floats_references_and_appendix():
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        path = root / "main.tex"
+        (root / "section.tex").write_text("extra ")
+        body = (
+            "word " * 3999
+            + r"\begin{figure}\caption{" + "caption " * 50 + r"}\end{figure}"
+            + r"\input{section}"
+            + r"\bibliography{references}"
+        )
+        _load_tex(path, _document(body))
+        assert counts.check_total_word_count() == []
+
+        _load_tex(path, _document("word " * 3999))
+        assert counts.check_total_word_count()[0][1].startswith("Document has 3999 words")
+
+
+def test_highlights_check_bullet_count_and_character_limit():
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "main.tex"
+        highlights = r"\begin{highlights}\item One\item Two\end{highlights}"
+        _load_tex(path, _document(highlights))
+        assert counts.check_highlights_limits()[0][1] == "Highlights contain 2 bullets (required range: 3-5)"
+
+        highlights = r"\begin{highlights}\item One\item Two\item Three\end{highlights}"
+        _load_tex(path, _document(highlights))
+        assert counts.check_highlights_limits() == []
+
+        highlights = r"\begin{highlights}\item " + "x" * 86 + r"\item Two\item Three\end{highlights}"
+        _load_tex(path, _document(highlights))
+        assert "Highlight bullet 1 has 86 characters" in counts.check_highlights_limits()[0][1]
+
+
+def test_citation_count_counts_unique_keys():
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "main.tex"
+        citations = ",".join("ref%d" % index for index in range(50))
+        _load_tex(path, _document(r"\cite{" + citations + r"}\cite{ref0}"))
+        assert counts.check_citation_count() == []
+
+        citations += ",ref50"
+        _load_tex(path, _document(r"\cite{" + citations + "}"))
+        assert counts.check_citation_count() == [
+            (-1, "Document cites 51 unique references (limit: 50)")
+        ]
+
+
+def test_keyword_count_enforces_six_keyword_maximum():
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "main.tex"
+        keywords = r"\begin{keyword}" + r" \sep ".join("keyword%d" % n for n in range(6)) + r"\end{keyword}"
+        _load_tex(path, _document(keywords))
+        assert counts.check_keyword_count() == []
+
+        keywords = r"\begin{keyword}" + r" \sep ".join("keyword%d" % n for n in range(7)) + r"\end{keyword}"
+        _load_tex(path, _document(keywords))
+        assert counts.check_keyword_count()[0][1] == "Keyword section has 7 keywords (required range: 1-6)"
+
+
+def test_graphical_abstract_requires_landscape_minimum_dimensions_and_ratio():
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        path = root / "main.tex"
+        image = root / "graphic.png"
+
+        def write_png(width, height):
+            image.write_bytes(
+                b"\x89PNG\r\n\x1a\n" + b"\x00" * 8
+                + width.to_bytes(4, "big") + height.to_bytes(4, "big")
+            )
+            _load_tex(
+                path,
+                _document(r"\begin{graphicalabstract}\includegraphics{graphic.png}\end{graphicalabstract}"),
+            )
+
+        write_png(1328, 531)
+        assert counts.check_graphical_abstract_dimensions() == []
+
+        write_png(664, 265)
+        assert counts.check_graphical_abstract_dimensions()[0][1].startswith("Graphical abstract dimensions")
+
+        write_png(531, 1328)
+        assert counts.check_graphical_abstract_dimensions()[0][1].startswith("Graphical abstract dimensions")
+
+        write_png(1328, 600)
+        assert counts.check_graphical_abstract_dimensions()[0][1].startswith("Graphical abstract dimensions")
+
+
+def test_equation_format_warnings_only_match_small_fractions_and_math_powers():
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "main.tex"
+        _load_tex(
+            path,
+            _document(r"$\frac{a}{b} + e^{x}$ and e^y" + "\n"
+                      r"\begin{lstlisting}\frac{x}{y} e^z\end{lstlisting}" + "\n"
+                      r"\begin{equation}e^y=\frac{x+y}{z}\end{equation}"),
+        )
+        fractions = counts.check_small_fraction_solidus()
+        powers = counts.check_e_power_exp()
+
+        assert len(fractions) == 1
+        assert "a/b" in fractions[0][1]
+        assert len(powers) == 2
+        assert all("Denote powers of e" in warning[1] for warning in powers)
+
+
+def test_standard_line_replacements_have_short_cases():
+    cases = [
+        (actions.space_before_cite_line, r"Text\cite{key}.", r"Text \cite{key}."),
+        (actions.comment_has_space_line, "text% note", "text % note"),
+        (actions.section_capitalization_line, r"\section{energy converter}", r"\section{Energy Converter}"),
+        (actions.quotation_marks_line, 'A "quote".', "A ``quote''."),
+        (actions.duplicate_word_line, "A word word.", "A word."),
+        (actions.space_before_punctuation_line, "Text .", "Text."),
+        (actions.multicite_line, r"\cite{one}\cite{two}", r"\cite{one,two}"),
+        (actions.cite_duplicate_line, r"\cite{one,one,two}", r"\cite{one,two}"),
+        (actions.brackets_space_line, "Text ( word ).", "Text (word)."),
+        (actions.numerals_line, "three and twelve", "3 and 12"),
+    ]
+
+    for transform, original, expected in cases:
+        assert transform(original)[0] == expected
+
+    assert actions.space_before_cite_line(r"\etal\cite{key}")[0] == r"\etal\cite{key}"
+
+
+def test_file_replacements_write_expected_text():
+    cases = [
+        (actions.fix_mathmode_subscripts_in_file, r"$x_{max}$", r"$x_{\text{max}}$"),
+        (actions.fix_space_before_cite_in_file, r"Text\cite{key}.", r"Text \cite{key}."),
+        (actions.fix_acronym_glossary_format_in_file, r"\section{A \gls{acr-wec}}", r"\section{A \glsxtrshort{acr-wec}}"),
+        (actions.fix_comment_has_space_in_file, "text%note", "text %note"),
+        (actions.fix_section_capitalization_in_file, r"\section{energy converter}", r"\section{Energy Converter}"),
+        (actions.fix_quotation_marks_in_file, 'A "quote".', "A ``quote''."),
+        (actions.fix_duplicate_words_in_file, "A word word.", "A word."),
+        (actions.fix_space_before_punctuation_in_file, "Text .", "Text."),
+        (actions.fix_preferred_terminology_in_file, "The external region.", "The exterior region."),
+        (actions.fix_cite_duplicate_in_file, r"\cite{one,one,two}", r"\cite{one,two}"),
+        (actions.fix_brackets_space_in_file, "Text ( word ).", "Text (word)."),
+        (actions.fix_numerals_in_file, "three and twelve", "3 and 12"),
+        (actions.fix_multicite_in_file, r"\cite{one}\cite{two}", r"\cite{one,two}"),
+    ]
+
+    with tempfile.TemporaryDirectory() as tmp:
+        for index, (fix, original, expected) in enumerate(cases):
+            path = Path(tmp) / ("%d.tex" % index)
+            path.write_text(original)
+
+            assert fix(path) == 1
+            assert path.read_text() == expected
+
+
+def test_prefix_and_unused_macro_replacements_update_files():
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        path = root / "main.tex"
+        path.write_text(r"\label{old:figure} See \ref{figure}.")
+        assert actions.fix_prefix(path, "new:", source_prefix="old:") == 1
+        assert path.read_text() == r"\label{old:figure} See \ref{new:figure}."
+
+        path.write_text(r"\newcommand{\unused}{x}" + "\n" + "Text.")
+        assert actions.fix_unused_macros_in_file(path) == 1
+        assert path.read_text() == "\nText."
+
+
+def test_glossary_file_replacements_cover_unused_entries_and_duplicate_symbols():
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        glossary = root / "glossary"
+        glossary.mkdir()
+        glossary_file = glossary / "symbols.tex"
+        glossary_file.write_text(
+            r"\newsym{used}{x}{description}" + "\n"
+            + r"\newsym{unused}{y}{description}" + "\n"
+            + r"\newsym{duplicate}{x}{another description}" + "\n"
+        )
+        usage = root / "paper.tex"
+        usage.write_text(r"\gls{sym-used} \gls{sym-duplicate}")
+
+        assert actions.fix_glossary_unused([glossary], [root]) == 1
+        assert r"\newsym{unused}" not in glossary_file.read_text()
+
+        assert actions.fix_glossary_symbol_duplicate([glossary]) == 1
+        assert r"\newsym{duplicate}{x_2}" in glossary_file.read_text()
+
+
+def test_math_subscript_replacement_uses_text_for_prose_words():
+    assert actions.replace_mathmode_subscripts(r"$x_{max}$") == r"$x_{\text{max}}$"
+
+
+def test_count_settings_enable_the_new_rules():
+    options = opts.parse_cli_args(
+        ["paperlint.py", "main.tex", "--settings", str(HERE / "settings.txt")],
+        checks.switch_exists,
+        checks.add_categories,
+        checks.remove_categories,
+    )
+
+    assert all(
+        options["check_states"][name] == 1
+        for name in checks.expand_switch_to_checks("count")
+    )
+
+
+def test_latexwalker_handles_comments_nested_groups_and_starred_environments():
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "main.tex"
+        path.write_text(
+            r"\section{A {nested} title}" + "\n"
+            r"% \begin{equation}not math" + "\n"
+            r"\begin{align*}" + "\n"
+            r"x &= y" + "\n"
+            r"\end{align*}" + "\n"
+        )
+        ts.next_file(str(path))
+        ts.preprocess()
+
+    assert ts.get_section_entries()[0]["title"] == "A {nested} title"
+    assert ts.envs["align"] == [(2, 4)]
+    assert ts.in_equation(3)
+    assert not ts.in_equation(1)

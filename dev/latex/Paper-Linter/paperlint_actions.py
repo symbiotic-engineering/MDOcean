@@ -2,6 +2,7 @@ import re
 from pathlib import Path
 
 import glossary_symbols as gs
+import latex_parse as lp
 
 
 REF_CMDS = ["ref", "eqref", "cref", "Cref", "autoref", "pageref", "nameref"]
@@ -17,16 +18,6 @@ WORDS = [
 ]
 
 word_pat = re.compile(r'(?<!\\text\{)\b(' + '|'.join(map(re.escape, WORDS)) + r')\b')
-
-math_pat = re.compile(
-    r'''
-    (?<!\\)\$\$(?:\\.|[^\\])*?(?<!\\)\$\$         |   # $$ ... $$
-    (?<!\\)\$(?!\$)(?:\\.|[^\\$])*?(?<!\\)\$(?!\$) |   # $ ... $
-    \\\((?:\\.|[^\\)])*?\\\)                      |   # \( ... \)
-    \\\[(?:\\.|[^\\\]])*?\\\]                      # \[ ... \]
-    ''',
-    re.DOTALL | re.VERBOSE,
-)
 
 WORD_STYLE_REFERENCE_TEXT = ""
 
@@ -76,7 +67,13 @@ def replace_in_subscripts(math):
 
 
 def replace_mathmode_subscripts(text):
-    return math_pat.sub(lambda match: replace_in_subscripts(match.group(0)), text)
+    updated = text
+    for node in reversed(lp.math_nodes(text)):
+        left, right = node.delimiters
+        contents = lp.math_contents(node, text)
+        replacement = left + replace_in_subscripts(contents) + right
+        updated = updated[:node.pos] + replacement + updated[node.pos + node.len:]
+    return updated
 
 
 def fix_mathmode_subscripts_in_file(path):
@@ -132,18 +129,8 @@ ACRONYM_CONTEXT_COMMANDS = ("newsym", "caption", "section", "subsection", "subsu
 
 
 def _find_braced_argument(text, start):
-    if start >= len(text) or text[start] != "{":
-        return None
-
-    depth = 0
-    for index in range(start, len(text)):
-        if text[index] == "{" and (index == 0 or text[index - 1] != "\\"):
-            depth += 1
-        elif text[index] == "}" and (index == 0 or text[index - 1] != "\\"):
-            depth -= 1
-            if depth == 0:
-                return index
-    return None
+    group, end = lp.read_group(text, start)
+    return end - 1 if group is not None else None
 
 
 def _rewrite_contextual_acronym_refs(line):
@@ -368,12 +355,16 @@ def fix_cite_duplicate_in_file(path):
 
 def brackets_space_line(line):
     placeholders = []
-
-    def mask_math(match):
-        placeholders.append(match.group(0))
-        return f'__PAPERLINT_MATH_{len(placeholders) - 1}__'
-
-    updated = math_pat.sub(mask_math, line)
+    parts = []
+    cursor = 0
+    for node in lp.math_nodes(line):
+        parts.append(line[cursor:node.pos])
+        placeholder = f'__PAPERLINT_MATH_{len(placeholders)}__'
+        placeholders.append((placeholder, lp.node_source(node, line)))
+        parts.append(placeholder)
+        cursor = node.pos + node.len
+    parts.append(line[cursor:])
+    updated = "".join(parts)
     changed = False
     new_updated = re.sub(r'(?<![\\\s\{\[~])\((?=[A-Za-z\\])', ' (', updated)
     changed |= new_updated != updated
@@ -388,8 +379,8 @@ def brackets_space_line(line):
     if not changed:
         return line, None
 
-    for index, original in enumerate(placeholders):
-        updated = updated.replace(f'__PAPERLINT_MATH_{index}__', original)
+    for placeholder, original in placeholders:
+        updated = updated.replace(placeholder, original)
     return updated, (0, len(line))
 
 
@@ -431,7 +422,12 @@ def collect_word_style_data(text):
     prose_style_counts_by_word = {}
     styled_counts_by_word = {}
 
-    masked_text = math_pat.sub(lambda match: " " * len(match.group(0)), text)
+    masked_chars = list(text)
+    for node in lp.math_nodes(text):
+        for index in range(node.pos, node.pos + node.len):
+            if masked_chars[index] != "\n":
+                masked_chars[index] = " "
+    masked_text = "".join(masked_chars)
     for styled in styled_word_pattern.finditer(masked_text):
         style = styled.group(1)
         if not style:
@@ -501,18 +497,18 @@ def missing_word_style_line(line, prose_style_for_word, styled_word_pattern):
     last = 0
     changed = False
 
-    for match in math_pat.finditer(line):
-        if last < match.start():
-            prose_segment = line[last:match.start()]
+    for node in lp.math_nodes(line):
+        if last < node.pos:
+            prose_segment = line[last:node.pos]
             rewritten_prose = rewrite_segment(prose_segment, lambda word: wrap_prose(word, prose_style_for_word[word]), prose_pattern)
             updated_parts.append(rewritten_prose)
             changed |= rewritten_prose != prose_segment
 
-        math_segment = match.group(0)
+        math_segment = lp.node_source(node, line)
         rewritten_math = rewrite_segment(math_segment, wrap_math, word_pat)
         updated_parts.append(rewritten_math)
         changed |= rewritten_math != math_segment
-        last = match.end()
+        last = node.pos + node.len
 
     tail = line[last:]
     rewritten_tail = rewrite_segment(tail, lambda word: wrap_prose(word, prose_style_for_word[word]), prose_pattern)

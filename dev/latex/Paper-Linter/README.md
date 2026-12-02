@@ -28,11 +28,16 @@ If `--replace-glossary-refs` is provided, the linter rewrites matched math-mode 
 The `glossary-acronym-format` check requires `\glsxtrshort` and `\glsxtrlong` instead of `\acrshort` and `\acrlong`, and requires `\glsxtrshort{acr-*}` inside `\newsym`, `\caption`, and section, subsection, subsubsection, or paragraph headings. State `2` fixes these commands automatically.
 If `--error` is provided, the tool exits with error code 1 if there are warnings.
 
+Run the linter tests from the repository root with:
+
+    python -m pytest dev/latex/Paper-Linter/test_paperlint.py
+
 ## Warnings
 
-Warnings are grouped in five different categories:
+Warnings are grouped in six different categories:
 
 * General
+* Count
 * Typography
 * Visual
 * Style
@@ -73,6 +78,33 @@ This category includes general mistakes and discouraged things (switch `general`
 * **Description**: Warns if required components such as Abstract, Introduction, or Conclusion are missing
 * **Switch**: `required-sections`
 
+### Count
+This category includes submission length and count constraints (switch `count`).
+
+#### Abstract Word Count
+* **Description**: Warns if the abstract exceeds 250 words
+* **Switch**: `abstract-word-count`
+
+#### Total Word Count
+* **Description**: Warns if the document has fewer than 4000 or more than 6000 words, excluding captions, references, and appendices
+* **Switch**: `total-word-count`
+
+#### Highlights
+* **Description**: Warns if there are not 3-5 bullets or any bullet exceeds 85 characters
+* **Switch**: `highlights-count`
+
+#### Citation Count
+* **Description**: Warns if the document cites more than 50 unique references
+* **Switch**: `citation-count`
+
+#### Keyword Count
+* **Description**: Warns if the keyword section has fewer than 1 or more than 6 keywords
+* **Switch**: `keyword-count`
+
+#### Graphical Abstract Size
+* **Description**: Warns if the graphical abstract is not landscape with a 1328:531 aspect ratio and minimum dimensions of 1328 x 531
+* **Switch**: `graphical-abstract-size`
+
 
 ### Typography
 This category includes typography-related issues, such as wrong punctuation (switch `typography`).
@@ -84,6 +116,14 @@ This category includes typography-related issues, such as wrong punctuation (swi
 #### Numbers in math Environment
 * **Description**: Warns if the math environment is used purely to format numbers
 * **Switch**: `math-numbers`
+
+#### Small Fractions
+* **Description**: Warns if a fraction of small terms uses `\frac` instead of a solidus
+* **Switch**: `solidus-fraction`
+
+#### Exponential Formatting
+* **Description**: Warns if powers of `e` are written as `e^...` instead of `\exp(...)`
+* **Switch**: `exp-power`
 
 #### Math/Text Mode Mixing
 * **Description**: Warns if text-like content is used inside math mode without explicit text markup

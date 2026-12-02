@@ -1,6 +1,10 @@
 # Changelog
 ## Unreleased
 
+### Added
+- **Dev:** Add submission count checks and equation-formatting warnings to the paper linter.
+### Changed
+- **Dev:** Use `pylatexenc` for structured LaTeX parsing in the paper linter.
 ### Fixed
 - **Dev:** Add paper-linter checks for modern acronym glossary commands and context-sensitive short acronym references.
 - **Dev:** Preserve the first argument of `\newsym` declarations during glossary replacement.
