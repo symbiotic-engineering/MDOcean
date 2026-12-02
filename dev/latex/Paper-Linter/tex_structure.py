@@ -1,5 +1,8 @@
 import os
 import re
+from bisect import bisect_right
+
+import latex_parse as lp
 
 tex = None
 tex_lines = None
@@ -12,7 +15,6 @@ is_document_root = False
 current_file_path = None
 
 FLOAT_ENVS = ["figure", "listing", "table"]
-SECTION_COMMAND_RE = re.compile("\\\\(section|subsection|subsubsection|paragraph)\\*?\\{([^\\}]+)\\}")
 SENTENCE_END_RE = re.compile(r"(?<!\\)[.!?](?=(?:['\")\]}]*)(?:\s|$))")
 COMMON_SENTENCE_ABBREVIATIONS = ("lin", "nonlin", "ineq", "homog", "partic")
 
@@ -21,20 +23,13 @@ def file_has_document_environment(path):
     try:
         with open(path) as handle:
             content = handle.read()
-        return re.search(r"\\begin\{document\}", content) is not None
-    except Exception:
+    except OSError:
         return False
+    return bool(lp.environment_nodes(content, "document"))
 
 
 def strip_tex_comments(text):
-    lines = []
-    for line in text.split("\n"):
-        match = re.search(r"(?<!\\)%", line)
-        if match:
-            lines.append(line[:match.start()])
-        else:
-            lines.append(line)
-    return "\n".join(lines)
+    return lp.strip_comments(text)
 
 
 def resolve_included_file(base_file, target, root_dir=None):
@@ -62,6 +57,39 @@ def resolve_included_file(base_file, target, root_dir=None):
         if os.path.isfile(candidate):
             return os.path.normpath(candidate)
     return None
+
+
+def expand_includes(file_path, root_dir=None, visited=None):
+    if visited is None:
+        visited = set()
+
+    file_path = os.path.abspath(os.path.normpath(file_path))
+    if file_path in visited:
+        return ""
+    visited.add(file_path)
+
+    with open(file_path, encoding="utf-8") as handle:
+        content = handle.read()
+
+    replacements = []
+    for node in lp.iter_nodes(content):
+        if not isinstance(node, lp.LatexMacroNode) or node.macroname not in {"input", "include"}:
+            continue
+        arguments = lp.argument_groups(node)
+        if not arguments:
+            continue
+        target = lp.group_contents(arguments[-1], content)
+        included_file = resolve_included_file(file_path, target, root_dir=root_dir)
+        replacement = expand_includes(included_file, root_dir, visited) if included_file else " "
+        replacements.append((node.pos, node.pos + node.len, replacement))
+
+    expanded = []
+    cursor = 0
+    for start, end, replacement in replacements:
+        expanded.extend((content[cursor:start], replacement))
+        cursor = end
+    expanded.append(content[cursor:])
+    return "".join(expanded)
 
 
 def should_ignore_file(file_path, ignore_specs):
@@ -103,7 +131,6 @@ def collect_tex_files(root_path, ignore_specs=None):
 
     initial_files = [file_path for file_path in initial_files if not should_ignore_file(file_path, ignore_specs)]
 
-    included_pattern = re.compile(r"\\(?:input|include)\*?\{([^\}]+)\}")
     collected = []
     seen = set()
 
@@ -122,9 +149,14 @@ def collect_tex_files(root_path, ignore_specs=None):
         except Exception:
             return
 
-        content = strip_tex_comments(content)
-        for match in included_pattern.finditer(content):
-            included_file = resolve_included_file(file_path, match.group(1), root_dir=root_dir)
+        for node in lp.iter_nodes(content):
+            if not isinstance(node, lp.LatexMacroNode) or node.macroname not in {"input", "include"}:
+                continue
+            arguments = lp.argument_groups(node)
+            if not arguments:
+                continue
+            target = lp.group_contents(arguments[-1], content)
+            included_file = resolve_included_file(file_path, target, root_dir=root_dir)
             if included_file is not None:
                 visit(included_file)
 
@@ -135,17 +167,11 @@ def collect_tex_files(root_path, ignore_specs=None):
 
 
 def strip_comment_from_line(line):
-    match = re.search(r"(?<!\\)%", line)
-    if match:
-        return line[:match.start()]
-    return line
+    return lp.split_comment(line)[0]
 
 
 def split_comment_from_line(line):
-    match = re.search(r"(?<!\\)%", line)
-    if match:
-        return line[:match.start()], line[match.start():]
-    return line, ""
+    return lp.split_comment(line)
 
 
 def mask_false_sentence_ends(text):
@@ -164,7 +190,7 @@ def next_file(file):
         raise RuntimeError("Could not open '%s'" % file)
 
     current_file_path = file
-    is_document_root = re.search(r"\\begin\{document\}", tex) is not None
+    is_document_root = bool(lp.environment_nodes(tex, "document"))
 
     tex_lines = tex.split("\n")
     tex_lines_clean = tex.split("\n")
@@ -175,36 +201,19 @@ def next_file(file):
 
 
 def preprocess():
-    global tex_lines_math_masked, tex_lines_math_texttt_masked
-    env = list(set(re.findall(r"\\begin\{(\w+)\*?\}", tex)))
-    for e in env:
-        in_env[e] = []
-        envs[e] = []
-        current_start = -1
-        begin_pattern = re.compile(r"\\begin\{%s\*?\}" % re.escape(e))
-        end_pattern = re.compile(r"\\end\{%s\*?\}" % re.escape(e))
-        for i, l in enumerate(tex_lines):
-            if begin_pattern.search(l):
-                in_env[e].append(True)
-                current_start = i
-            elif end_pattern.search(l):
-                in_env[e].append(False)
-                envs[e].append((current_start, i))
-            else:
-                if len(in_env[e]) == 0:
-                    in_env[e].append(False)
-                else:
-                    in_env[e].append(in_env[e][-1])
-            if "%" in tex_lines[i]:
-                idx = tex_lines[i].index("%")
-                if idx > 0 and tex_lines[i][idx - 1] != "\\":
-                    tex_lines_clean[i] = tex_lines[i][0:max(0, (tex_lines[i].index("%") - 1))]
-                    if tex_lines_clean[i].startswith("%"):
-                        tex_lines_clean[i] = ""
-                else:
-                    tex_lines_clean[i] = tex_lines[i]
-            else:
-                tex_lines_clean[i] = tex_lines[i]
+    global tex_lines_clean, tex_lines_math_masked, tex_lines_math_texttt_masked
+    line_starts = [0]
+    line_starts.extend(match.end() for match in re.finditer("\n", tex))
+    line_count = len(tex_lines)
+    tex_lines_clean = strip_tex_comments(tex).split("\n")
+    for node in lp.environment_nodes(tex):
+        name = node.environmentname.rstrip("*")
+        start = bisect_right(line_starts, node.pos) - 1
+        end = bisect_right(line_starts, node.pos + node.len - 1) - 1
+        envs.setdefault(name, []).append((start, end))
+        lines = in_env.setdefault(name, [False] * line_count)
+        for line in range(start, max(start + 1, end)):
+            lines[line] = True
     if "comment" in in_env:
         for i in range(len(tex_lines_clean)):
             if in_env["comment"][i]:
@@ -264,8 +273,6 @@ def in_equation(line):
         return True
     if "align" in in_env and in_env["align"][line]:
         return True
-    if "align*" in in_env and in_env["align*"][line]:
-        return True
     if "eqnarray" in in_env and in_env["eqnarray"][line]:
         return True
 
@@ -278,23 +285,31 @@ def normalize_title(title):
 
 def get_section_entries():
     entries = []
-    for i, l in enumerate(tex_lines_clean):
-        match = SECTION_COMMAND_RE.search(l)
-        if match:
-            entries.append({
-                "line": i,
-                "level": match.group(1),
-                "title": match.group(2).strip(),
-                "span": match.span(),
-                "starred": "*" in match.group(0)
-            })
+    for node in lp.iter_nodes(tex):
+        if not isinstance(node, lp.LatexMacroNode) or node.macroname not in {
+            "section", "subsection", "subsubsection", "paragraph"
+        }:
+            continue
+        args = lp.argument_groups(node)
+        if not args:
+            continue
+        title_arg = args[-1]
+        line = tex.count("\n", 0, node.pos)
+        line_start = tex.rfind("\n", 0, node.pos) + 1
+        entries.append({
+            "line": line,
+            "level": node.macroname,
+            "title": lp.group_contents(title_arg, tex).strip(),
+            "span": (node.pos - line_start, node.pos + node.len - line_start),
+            "starred": "*" in tex[node.pos:title_arg.pos],
+        })
     return entries
 
 
 def extract_section_ranges():
     entries = [e for e in get_section_entries() if e["level"] == "section"]
-    appendix_line = tex.find("\\appendix")
-    appendix_line = tex[:appendix_line].count("\n") if appendix_line != -1 else None
+    appendix_nodes = lp.macro_nodes(tex, "appendix")
+    appendix_line = tex.count("\n", 0, appendix_nodes[0].pos) if appendix_nodes else None
     ranges = []
     for idx, entry in enumerate(entries):
         start = entry["line"] + 1
@@ -376,11 +391,11 @@ def get_paragraphs(start=0, end=None):
 
 
 def get_math_spans(line):
-    spans = []
-    for pattern in [r"(?<!\\)(?<!\$)\$(?!\$)(.+?)(?<!\\)(?<!\$)\$(?!\$)", r"\\\((.+?)\\\)"]:
-        for match in re.finditer(pattern, line):
-            spans.append((match.start(), match.end(), match.group(1)))
-    return spans
+    return [
+        (node.pos, node.pos + node.len, lp.math_contents(node, line))
+        for node in lp.math_nodes(line)
+        if node.displaytype == "inline"
+    ]
 
 
 def mask_spans(line, spans):
@@ -394,99 +409,28 @@ def mask_spans(line, spans):
 
 
 def get_inline_math_spans(line):
-    spans = []
-    i = 0
-    math_start = None
-    while i < len(line):
-        if line.startswith(r"\(", i):
-            if math_start is None:
-                math_start = i
-            else:
-                spans.append((math_start, i + 2))
-                math_start = None
-            i += 2
-            continue
-        if line[i] == "$" and (i == 0 or line[i - 1] != "\\"):
-            if math_start is None:
-                math_start = i
-            else:
-                spans.append((math_start, i + 1))
-                math_start = None
-        i += 1
-    return spans
+    return [
+        (node.pos, node.pos + node.len)
+        for node in lp.math_nodes(line)
+        if node.displaytype == "inline"
+    ]
 
 
 def get_command_brace_spans(line, command):
-    spans = []
-    pattern = re.compile(r"\\%s\*?\{" % re.escape(command))
-    for match in pattern.finditer(line):
-        start = match.start()
-        pos = match.end() - 1
-        depth = 0
-        while pos < len(line):
-            char = line[pos]
-            if char == "{":
-                depth += 1
-            elif char == "}":
-                depth -= 1
-                if depth == 0:
-                    spans.append((start, pos + 1))
-                    break
-            pos += 1
-    return spans
+    return [
+        (node.pos, node.pos + node.len)
+        for node in lp.macro_nodes(line, command)
+    ]
 
 
 def mask_math_in_lines(lines):
-    masked_lines = []
-    state = None
-    for line in lines:
-        chars = list(line)
-        i = 0
-        while i < len(line):
-            if state is None:
-                if line.startswith(r"\(", i):
-                    chars[i:i + 2] = [" ", " "]
-                    state = r"\("
-                    i += 2
-                    continue
-                if line.startswith(r"\[", i):
-                    chars[i:i + 2] = [" ", " "]
-                    state = r"\["
-                    i += 2
-                    continue
-                if line.startswith("$$", i) and (i == 0 or line[i - 1] != "\\"):
-                    chars[i:i + 2] = [" ", " "]
-                    state = "$$"
-                    i += 2
-                    continue
-                if line[i] == "$" and (i == 0 or line[i - 1] != "\\"):
-                    chars[i] = " "
-                    state = "$"
-            else:
-                if state == r"\(" and line.startswith(r"\)", i):
-                    chars[i:i + 2] = [" ", " "]
-                    state = None
-                    i += 2
-                    continue
-                if state == r"\[" and line.startswith(r"\]", i):
-                    chars[i:i + 2] = [" ", " "]
-                    state = None
-                    i += 2
-                    continue
-                if state == "$$" and line.startswith("$$", i) and (i == 0 or line[i - 1] != "\\"):
-                    chars[i:i + 2] = [" ", " "]
-                    state = None
-                    i += 2
-                    continue
-                if state == "$" and line[i] == "$" and (i == 0 or line[i - 1] != "\\"):
-                    chars[i] = " "
-                    state = None
-                    i += 1
-                    continue
-                chars[i] = " "
-            i += 1
-        masked_lines.append("".join(chars))
-    return masked_lines
+    text = "\n".join(lines)
+    chars = list(text)
+    for node in lp.math_nodes(text):
+        for index in range(node.pos, node.pos + node.len):
+            if chars[index] != "\n":
+                chars[index] = " "
+    return "".join(chars).split("\n")
 
 
 def mask_inline_math(line):

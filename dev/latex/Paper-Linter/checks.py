@@ -1,7 +1,9 @@
 import re
 
 import glossary_symbols as gs
+import latex_parse as lp
 import paperlint_actions as actions
+import paperlint_counts as counts
 import tex_structure as ts
 
 CODE_WARNING_EXCEPTIONS = {
@@ -121,7 +123,7 @@ def check_equation_symbols_defined():
 
 
 def _count_gls_commands(text):
-    return len(re.findall(r"\\gls\{[^{}]+\}", text))
+    return sum(node.macroname == "gls" for node in lp.macro_nodes(text))
 
 
 def check_math_glossary_reference_coverage():
@@ -136,10 +138,12 @@ def check_math_glossary_reference_coverage():
             warns.append((start, "Equation environment should include at least one \\gls reference", (0, 0)))
 
     for i, line in enumerate(ts.tex_lines_clean):
-        for match in re.finditer(r"(?<!\\)\$\$(.+?)(?<!\\)\$\$", line):
-            content = match.group(1)
+        for node in lp.math_nodes(line):
+            if node.delimiters != ("$$", "$$"):
+                continue
+            content = lp.math_contents(node, line)
             if gs.extract_math_symbols(content) and _count_gls_commands(content) < 1:
-                warns.append((i, "Display math $$...$$ should include at least one \\gls reference", match.span()))
+                warns.append((i, "Display math $$...$$ should include at least one \\gls reference", (node.pos, node.pos + node.len)))
 
     return warns
 
@@ -1230,6 +1234,7 @@ CATEGORY_TYPOGRAPHY = 2
 CATEGORY_VISUAL = 4
 CATEGORY_STYLE = 8
 CATEGORY_REFERENCE = 16
+CATEGORY_COUNT = 32
 
 checks = [
     (check_prefix,                      CATEGORY_REFERENCE,  "prefix", actions.fix_prefix),
@@ -1262,6 +1267,12 @@ checks = [
     (check_notes,                       CATEGORY_GENERAL,    "note"),
     (check_unused_macro,                CATEGORY_GENERAL,    "unused-macro", actions.fix_unused_macros_in_file),
     (check_required_sections,           CATEGORY_GENERAL,    "required-sections"),
+    (counts.check_abstract_word_count,  CATEGORY_COUNT,      "abstract-word-count"),
+    (counts.check_total_word_count,    CATEGORY_COUNT,      "total-word-count"),
+    (counts.check_highlights_limits,    CATEGORY_COUNT,      "highlights-count"),
+    (counts.check_citation_count,       CATEGORY_COUNT,      "citation-count"),
+    (counts.check_keyword_count,        CATEGORY_COUNT,      "keyword-count"),
+    (counts.check_graphical_abstract_dimensions, CATEGORY_COUNT, "graphical-abstract-size"),
     (check_math_numbers,                CATEGORY_TYPOGRAPHY, "math-numbers"),
     (check_equation_symbols_defined,    CATEGORY_REFERENCE,  "symbol-mention"),
     (check_math_glossary_reference_coverage, CATEGORY_REFERENCE, "math-gls-coverage"),
@@ -1300,6 +1311,8 @@ checks = [
     (check_center_in_float,             CATEGORY_VISUAL,     "float-center"),
     (check_appendix,                    CATEGORY_STYLE,      "appendix"),
     (check_eqnarray,                    CATEGORY_VISUAL,     "eqnarray"),
+    (counts.check_small_fraction_solidus, CATEGORY_TYPOGRAPHY, "solidus-fraction"),
+    (counts.check_e_power_exp,           CATEGORY_TYPOGRAPHY, "exp-power"),
     (check_deprecated,                  CATEGORY_STYLE,      "deprecated"),
     (check_package_conflict,            CATEGORY_STYLE,      "package-conflict"),
     (check_acm_pc,                      CATEGORY_STYLE,      "inclusion"),
@@ -1317,7 +1330,8 @@ checks = [
 ]
 
 category_switches = [
-    ("all",        CATEGORY_GENERAL | CATEGORY_REFERENCE | CATEGORY_STYLE | CATEGORY_TYPOGRAPHY | CATEGORY_VISUAL),
+    ("all",        CATEGORY_GENERAL | CATEGORY_REFERENCE | CATEGORY_STYLE | CATEGORY_TYPOGRAPHY | CATEGORY_VISUAL | CATEGORY_COUNT),
+    ("count",      CATEGORY_COUNT),
     ("general",    CATEGORY_GENERAL),
     ("reference",  CATEGORY_REFERENCE),
     ("style",      CATEGORY_STYLE),

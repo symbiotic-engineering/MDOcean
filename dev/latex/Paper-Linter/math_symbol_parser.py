@@ -4,6 +4,8 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
+import latex_parse as lp
+
 ENTRY_RE = re.compile(
     r"\\glsxtrnewsymbol\[(?P<attrs>[^\]]*)\]\{(?P<label>[^}]+)\}\{\\ensuremath\{(?P<body>.*)\}\}"
 )
@@ -53,19 +55,7 @@ def _read_command(text: str, idx: int):
 
 
 def _read_braced_group(text: str, idx: int):
-    if idx >= len(text) or text[idx] != "{":
-        return None, idx
-    depth = 0
-    end = idx
-    while end < len(text):
-        if text[end] == "{":
-            depth += 1
-        elif text[end] == "}":
-            depth -= 1
-            if depth == 0:
-                return text[idx:end + 1], end + 1
-        end += 1
-    return None, idx
+    return lp.read_group(text, idx)
 
 
 def _read_script_value(text: str, idx: int):
