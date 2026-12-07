@@ -4,6 +4,7 @@ stages:
     wdir: mdocean/simulation/modules/OpenFLASH
     always_changed: true
     deps:
+      - ../../../../.calkit/local/file-parts/mdocean%2Fsimulation%2Fmodules%2FOpenFLASH%2Fcalkit.yaml/pipeline.json
       - .calkit/env-locks/openflash-on-branch
       - .calkit/env-locks/openflash-on-main
       - .calkit/env-locks/tex
@@ -19,7 +20,6 @@ stages:
       - analysis/data/slants.pkl
       - analysis/data/slope-slants.pkl
       - analysis/sea-lab-utils
-      - calkit.yaml
       - dev/python/limiting-cases/low_m0.py
       - package/src
       - pubs/JFM/FLMguide.tex
@@ -153,43 +153,65 @@ stages:
     desc: Automatically generated from the 'svg2pdf' stage in calkit.yaml.
       Changes made here will be overwritten.
   mermaid-make-pdfs:
-    cmd: calkit xenv -n mermaid --no-check -- -i
-      mdocean/plots/non_matlab_figs/${item.name}.mmd -o
-      mdocean/plots/non_matlab_figs/pdf/${item.name}.pdf -f
-    deps:
-      - mdocean/plots/non_matlab_figs/${item.name}.mmd
-      - .calkit/env-locks/mermaid
-    outs:
-      - mdocean/plots/non_matlab_figs/pdf/${item.name}.pdf
-    matrix:
-      name:
-        - assumptions
-        - taxonomy
-        - mod_freq_domain_ctrl_synthesis
-        - mod_freq_domain_ctrl_evaluation
-        - mod_freq_domain_ctrl_combined
-    desc: Automatically generated from the 'mermaid-make-pdfs' stage in
-      calkit.yaml. Changes made here will be overwritten.
+    foreach:
+      assumptions-mdocean/plots/non_matlab_figs/no-custom-style.css:
+        name: assumptions
+        css: mdocean/plots/non_matlab_figs/no-custom-style.css
+      taxonomy-mdocean/plots/non_matlab_figs/clear-arrowheads.css:
+        name: taxonomy
+        css: mdocean/plots/non_matlab_figs/clear-arrowheads.css
+      mod_freq_domain_ctrl_synthesis-mdocean/plots/non_matlab_figs/no-custom-style.css:
+        name: mod_freq_domain_ctrl_synthesis
+        css: mdocean/plots/non_matlab_figs/no-custom-style.css
+      mod_freq_domain_ctrl_evaluation-mdocean/plots/non_matlab_figs/no-custom-style.css:
+        name: mod_freq_domain_ctrl_evaluation
+        css: mdocean/plots/non_matlab_figs/no-custom-style.css
+      mod_freq_domain_ctrl_combined-mdocean/plots/non_matlab_figs/no-custom-style.css:
+        name: mod_freq_domain_ctrl_combined
+        css: mdocean/plots/non_matlab_figs/no-custom-style.css
+    do:
+      cmd: calkit xenv -n mermaid --no-check -- -i
+        mdocean/plots/non_matlab_figs/${item.name}.mmd -o
+        mdocean/plots/non_matlab_figs/pdf/${item.name}.pdf --cssFile ${item.css}
+      deps:
+        - mdocean/plots/non_matlab_figs/${item.name}.mmd
+        - ${item.css}
+        - .calkit/env-locks/mermaid
+      outs:
+        - mdocean/plots/non_matlab_figs/pdf/${item.name}.pdf
+      desc: Automatically generated from the 'mermaid-make-pdfs' stage in
+        calkit.yaml. Changes made here will be overwritten.
   mermaid-make-pngs:
-    cmd: calkit xenv -n mermaid --no-check -- -i
-      mdocean/plots/non_matlab_figs/${item.name}.mmd -o
-      mdocean/plots/non_matlab_figs/img/${item.name}.png
-    deps:
-      - mdocean/plots/non_matlab_figs/${item.name}.mmd
-      - .calkit/env-locks/mermaid
-    outs:
-      - mdocean/plots/non_matlab_figs/img/${item.name}.png:
-          cache: true
-          persist: false
-    matrix:
-      name:
-        - assumptions
-        - taxonomy
-        - mod_freq_domain_ctrl_synthesis
-        - mod_freq_domain_ctrl_evaluation
-        - mod_freq_domain_ctrl_combined
-    desc: Automatically generated from the 'mermaid-make-pngs' stage in
-      calkit.yaml. Changes made here will be overwritten.
+    foreach:
+      assumptions-mdocean/plots/non_matlab_figs/no-custom-style.css:
+        name: assumptions
+        css: mdocean/plots/non_matlab_figs/no-custom-style.css
+      taxonomy-mdocean/plots/non_matlab_figs/clear-arrowheads.css:
+        name: taxonomy
+        css: mdocean/plots/non_matlab_figs/clear-arrowheads.css
+      mod_freq_domain_ctrl_synthesis-mdocean/plots/non_matlab_figs/no-custom-style.css:
+        name: mod_freq_domain_ctrl_synthesis
+        css: mdocean/plots/non_matlab_figs/no-custom-style.css
+      mod_freq_domain_ctrl_evaluation-mdocean/plots/non_matlab_figs/no-custom-style.css:
+        name: mod_freq_domain_ctrl_evaluation
+        css: mdocean/plots/non_matlab_figs/no-custom-style.css
+      mod_freq_domain_ctrl_combined-mdocean/plots/non_matlab_figs/no-custom-style.css:
+        name: mod_freq_domain_ctrl_combined
+        css: mdocean/plots/non_matlab_figs/no-custom-style.css
+    do:
+      cmd: calkit xenv -n mermaid --no-check -- -i
+        mdocean/plots/non_matlab_figs/${item.name}.mmd -o
+        mdocean/plots/non_matlab_figs/img/${item.name}.png --cssFile ${item.css}
+      deps:
+        - mdocean/plots/non_matlab_figs/${item.name}.mmd
+        - ${item.css}
+        - .calkit/env-locks/mermaid
+      outs:
+        - mdocean/plots/non_matlab_figs/img/${item.name}.png:
+            cache: true
+            persist: false
+      desc: Automatically generated from the 'mermaid-make-pngs' stage in
+        calkit.yaml. Changes made here will be overwritten.
   make-drag-integral:
     cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path();
       make_drag_integral\""
@@ -7762,28 +7784,36 @@ stages:
     desc: Automatically generated from the 'move-aor-results' stage in
       calkit.yaml. Changes made here will be overwritten.
   aor-results-to-latex:
-    cmd: "calkit latex from-json 'pubs/applied-ocean-research-model/numbers.json'
-      'results/Parameters/end.json' 'results/RunSingleFigFunc/end.json' 'results/Runtime/end.json'
-      'results/SweepGeoms/end.json' 'results/PtoSweep/end.json' 'results/Wecsim/end.json'
-      --output 'pubs/applied-ocean-research-model/numeric-results.tex' --command resultsAOR
-      --format-json '{\"nominalLCOE\": \"{nominalLCOE:.2f} $/kWh\", \"surgeForceFloatNominal\"\
-      : \"{surgeForceFloatNominal/1e6:.0f} MN\", \"surgeForceSparNominal\": \"{surgeForceSparNominal/1e6:.0f}
-      MN\", \"heaveForceNominal\": \"{heaveForceNominal/1e6:.0f} MN\", \"simRuntime\"\
-      : \"{simRuntime*1000:.0f} ms\", \"MEEMRuntime\": \"{pctRuntimeMEEM/100*simRuntime*1000:.0f}
-      ms\", \"meemSweepTime\": \"{geom_sweep_analysis_time/60:.0f} minutes\", \"meemSweepTimePerCombo\"\
-      : \"{geom_sweep_analysis_time/n_combos*1000:.0f} ms\", \"simRuntimeOld\": \"\
-      {simRuntimeOldSeconds*1000:.0f} ms\", \"multiplierOldRuntime\": \"{simRuntime/simRuntimeOldSeconds:.0f}\"\
-      , \"pctRuntimeMEEM\": \"{pctRuntimeMEEM:.0f}%\", \"pctRuntimeDynamics\": \"\
-      {pctRuntimeDynamics:.0f}%\", \"pctRuntimeOther\": \"{pctRuntimeOther:.0f}%\"\
-      , \"wecsimAvgPowerErrorBestCase\": \"{wecsimAvgPowerErrorBestCase:.2f}%\", \"\
-      wecsimAvgPowerErrorWorstCase\": \"{wecsimAvgPowerErrorWorstCase:.2f}%\", \"\
-      powerScaleFactor\": \"{powerScaleFactor:.2f}\", \"forceScaleFactor\": \"{forceScaleFactor:.2f}\"\
-      , \"massScaleFactor\": \"{massScaleFactor:.2f}\", \"ptoSweepMinLCOE_F_max\"\
-      : \"{ptoSweepMinLCOE_F_max/1e6:.2f} MN\", \"ptoSweepMinLCOE_P_max\": \"{ptoSweepMinLCOE_P_max/1e3:.0f}
-      kW\", \"ptoSweepMinLCOE_power\": \"{ptoSweepMinLCOE_power/1e3:.0f} kW\", \"\
-      ptoSweepMinLCOE_cost\": \"{ptoSweepMinLCOE_cost/1e6:.2f} $M\", \"ptoSweepMinLCOE_LCOE\"\
-      : \"{ptoSweepMinLCOE_LCOE:.2f} $/kWh\", \"meemSweepSize\": \"{n_combos:,}\"\
-      }'"
+    cmd: calkit latex from-json pubs/applied-ocean-research-model/numbers.json
+      results/Parameters/end.json results/RunSingleFigFunc/end.json
+      results/Runtime/end.json results/SweepGeoms/end.json
+      results/PtoSweep/end.json results/Wecsim/end.json --output
+      pubs/applied-ocean-research-model/numeric-results.tex --command resultsAOR
+      --format-base64 nominalLCOE=e25vbWluYWxMQ09FOi4yZn0gJC9rV2g= --format
+      "surgeForceFloatNominal={surgeForceFloatNominal/1e6:.0f} MN" --format
+      "surgeForceSparNominal={surgeForceSparNominal/1e6:.0f} MN" --format
+      "heaveForceNominal={heaveForceNominal/1e6:.0f} MN" --format
+      "simRuntime={simRuntime*1000:.0f} ms" --format
+      "MEEMRuntime={pctRuntimeMEEM/100*simRuntime*1000:.0f} ms" --format
+      "meemSweepTime={geom_sweep_analysis_time/60:.0f} minutes" --format
+      "meemSweepTimePerCombo={geom_sweep_analysis_time/n_combos*1000:.0f} ms"
+      --format "simRuntimeOld={simRuntimeOldSeconds*1000:.0f} ms" --format
+      "multiplierOldRuntime={simRuntime/simRuntimeOldSeconds:.0f}" --format
+      "pctRuntimeMEEM={pctRuntimeMEEM:.0f}%" --format
+      "pctRuntimeDynamics={pctRuntimeDynamics:.0f}%" --format
+      "pctRuntimeOther={pctRuntimeOther:.0f}%" --format
+      "wecsimAvgPowerErrorBestCase={wecsimAvgPowerErrorBestCase:.2f}%" --format
+      "wecsimAvgPowerErrorWorstCase={wecsimAvgPowerErrorWorstCase:.2f}%"
+      --format "powerScaleFactor={powerScaleFactor:.2f}" --format
+      "forceScaleFactor={forceScaleFactor:.2f}" --format
+      "massScaleFactor={massScaleFactor:.2f}" --format
+      "ptoSweepMinLCOE_F_max={ptoSweepMinLCOE_F_max/1e6:.2f} MN" --format
+      "ptoSweepMinLCOE_P_max={ptoSweepMinLCOE_P_max/1e3:.0f} kW" --format
+      "ptoSweepMinLCOE_power={ptoSweepMinLCOE_power/1e3:.0f} kW" --format-base64
+      ptoSweepMinLCOE_cost=e3B0b1N3ZWVwTWluTENPRV9jb3N0LzFlNjouMmZ9ICRN
+      --format-base64
+      ptoSweepMinLCOE_LCOE=e3B0b1N3ZWVwTWluTENPRV9MQ09FOi4yZn0gJC9rV2g= --format
+      "meemSweepSize={n_combos:,}"
     deps:
       - pubs/applied-ocean-research-model/numbers.json
       - results/Parameters/end.json
@@ -7810,53 +7840,82 @@ stages:
     desc: Automatically generated from the 'check-dup-json-keys' stage in
       calkit.yaml. Changes made here will be overwritten.
   re-results-to-latex:
-    cmd: "calkit latex from-json 'pubs/renewable-energy-mdo/numbers.json' 'results/Comparison/end.json'
-      'results/Constraints/end.json' 'results/ForceSaturationFigFunc/end.json' 'results/GradientOptimFigFunc/end.json'
-      'results/ParamSensitivities/end.json' 'results/Parameters/end.json' 'results/ParetoFigFunc/end.json'
-      'results/Runtime/end.json' 'results/RunSingleFigFunc/end.json' --output 'pubs/renewable-energy-mdo/numeric-results.tex'
-      --command resultsRE --format-json '{\"nominalLCOE\": \"{nominalLCOE:.2f} $/kWh\"\
-      , \"minLCOE\": \"{minLCOE:.2f} $/kWh\", \"powerAvgNominal\": \"{powerAvgNominal/1000:.0f}
-      kW\", \"powerMaxAtMinLCOE\": \"{powerMaxAtMinLCOE/1000:.0f} kW\", \"powerAvgAtMinLCOE\"\
-      : \"{powerAvgAtMinLCOE/1000:.0f} kW\", \"powerAvgAtMinCapex\": \"{powerAvgAtMinCapex/1000:.0f}
-      kW\", \"powerAvgMaxPower\": \"{powerAvgMaxPower/1000:.0f} kW\", \"powerBalanced\"\
-      : \"{powerBalanced/1000:.0f} kW\", \"powerWhereCusp\": \"{powerWhereCusp/1000:.0f}
-      kW\", \"powerWhereNonconvexEnds\": \"{powerWhereNonconvexEnds/1000:.0f} kW\"\
-      , \"dampingReactivePowerIntersect\": \"{dampingReactivePowerIntersect/1000:.0f}
-      kW\", \"structMassAtMinLCOE\": \"{structMassAtMinLCOE/1000:.0f} Mg\", \"DfoptMinLCOE\"\
-      : \"{DfoptMinLCOE:.1f} m\", \"forceMaxAtMinLCOE\": \"{forceMaxAtMinLCOE/1e6:.0f}
-      MN\", \"surgeForceFloatAtMinLCOE\": \"{surgeForceFloatAtMinLCOE/1e6:.0f} MN\"\
-      , \"surgeForceSparAtMinLCOE\": \"{surgeForceSparAtMinLCOE/1e6:.0f} MN\", \"\
-      surgeForceFloatNominal\": \"{surgeForceFloatNominal/1e6:.0f} MN\", \"surgeForceSparNominal\"\
-      : \"{surgeForceSparNominal/1e6:.0f} MN\", \"capexAtMinLCOE\": \"{capexAtMinLCOE/1e6:.0f}
-      $M\", \"capexDesignAtMinLCOE\": \"{capexDesignAtMinLCOE/1e6:.2f} $M\", \"capexDesignNominal\"\
-      : \"{capexDesignNominal/1e6:.2f} $M\", \"capexDesignMinCapex\": \"{capexDesignMinCapex/1e6:.2f}
-      $M\", \"capexDesignMaxPower\": \"{capexDesignMaxPower/1e6:.2f} $M\", \"simRuntime\"\
-      : \"{simRuntime*1000:.0f} ms\", \"MEEMRuntime\": \"{pctRuntimeMEEM/100*simRuntime*1000:.0f}
-      ms\", \"singleObjRuntime\": \"{singleObjRuntime/60:.1f} min\", \"paretoRuntime\"\
-      : \"{paretoRuntime/60:.0f} min\", \"gradientSensRuntime\": \"{runtime_post_optim/60:.1f}
-      min\", \"reoptimSensRuntime\": \"{runtime_re_optim/60:.0f} min\", \"pctImproveLCOEMinLCOE\"\
-      : \"{(nominalLCOE - minLCOE)/nominalLCOE*100:.0f}%\", \"pctImproveDesignCostMinLCOE\"\
-      : \"{(capexDesignNominal - capexDesignAtMinLCOE)/capexDesignNominal*100:.0f}%\"\
-      , \"pctImprovePowerMinLCOE\": \"{(powerAvgAtMinLCOE - powerAvgNominal)/powerAvgNominal*100:.0f}%\"\
-      , \"pctImproveDesignCostMinCapex\": \"{(capexDesignNominal - capexDesignMinCapex)/capexDesignNominal*100:.0f}%\"\
-      , \"pctWorsePowerMinCapex\": \"{(powerAvgNominal - powerAvgAtMinCapex)/powerAvgNominal*100:.0f}%\"\
-      , \"pctImprovePowerMaxPower\": \"{(powerAvgMaxPower - powerAvgNominal)/powerAvgNominal*100:.0f}%\"\
-      , \"pctWorseDesignCostMaxPower\": \"{(capexDesignNominal - capexDesignMaxPower)/capexDesignNominal*100:.0f}%\"\
-      , \"pctCostSavingsFromPTO\": \"{pctCostSavingsFromPTO:.0f}%\", \"lowestFmaxFactorMinLCOE\"\
-      : \"{lowestFmaxFactorMinLCOE*100:.0f}%\", \"percentParamsRightSign\": \"{percentParamsRightSign:.0f}%\"\
-      , \"percentMeanAbsErrorParamSens\": \"{percentMeanAbsErrorParamSens:.0f}%\"\
-      , \"powerLossForceSatMinLCOE\": \"{powerLossForceSatMinLCOE:.1f} W\", \"pctPowerLossForceSatMinLCOE\"\
-      : \"{pctPowerLossForceSatMinLCOE:.3f}%\", \"pctPTOSavingsForceSatMinLCOE\":
-      \"{pctPTOSavingsForceSatMinLCOE:.0f}%\", \"pctImproveLCOEForceSatMinLCOE\":
-      \"{pctImproveLCOEForceSatMinLCOE:.0f}%\", \"pctPowerGainForceSatOptMinLCOE\"\
-      : \"{pctPowerGainForceSatOptMinLCOE:.1f}%\", \"pctPTOCostIncreaseForceSatOptMinLCOE\"\
-      : \"{pctPTOCostIncreaseForceSatOptMinLCOE:.0f}%\", \"pctStructCostIncreaseForceSatOptMinLCOE\"\
-      : \"{pctStructCostIncreaseForceSatOptMinLCOE:.0f}%\", \"pctLCOEIncreaseForceSatOptMinLCOE\"\
-      : \"{pctLCOEIncreaseForceSatOptMinLCOE:.0f}%\", \"singleObjIters\": \"{singleObjIters:.0f}\"\
-      , \"singleObjFcnEvals\": \"{singleObjFcnEvals:,.0f}\", \"numReoptims\": \"{numReoptims:.0f}\"\
-      , \"paretoFcnEvals\": \"{paretoFcnEvals:,.0f}\", \"paretoPctTimeSeeds\": \"\
-      {paretoPctTimeSeeds*100:.0f}%\", \"paretoPctTimePatternSearch\": \"{paretoPctTimePatternSearch*100:.0f}%\"\
-      }'"
+    cmd: calkit latex from-json pubs/renewable-energy-mdo/numbers.json
+      results/Comparison/end.json results/Constraints/end.json
+      results/ForceSaturationFigFunc/end.json
+      results/GradientOptimFigFunc/end.json results/ParamSensitivities/end.json
+      results/Parameters/end.json results/ParetoFigFunc/end.json
+      results/Runtime/end.json results/RunSingleFigFunc/end.json --output
+      pubs/renewable-energy-mdo/numeric-results.tex --command resultsRE
+      --format-base64 nominalLCOE=e25vbWluYWxMQ09FOi4yZn0gJC9rV2g=
+      --format-base64 minLCOE=e21pbkxDT0U6LjJmfSAkL2tXaA== --format
+      "powerAvgNominal={powerAvgNominal/1000:.0f} kW" --format
+      "powerMaxAtMinLCOE={powerMaxAtMinLCOE/1000:.0f} kW" --format
+      "powerAvgAtMinLCOE={powerAvgAtMinLCOE/1000:.0f} kW" --format
+      "powerAvgAtMinCapex={powerAvgAtMinCapex/1000:.0f} kW" --format
+      "powerAvgMaxPower={powerAvgMaxPower/1000:.0f} kW" --format
+      "powerBalanced={powerBalanced/1000:.0f} kW" --format
+      "powerWhereCusp={powerWhereCusp/1000:.0f} kW" --format
+      "powerWhereNonconvexEnds={powerWhereNonconvexEnds/1000:.0f} kW" --format
+      "dampingReactivePowerIntersect={dampingReactivePowerIntersect/1000:.0f}
+      kW" --format "structMassAtMinLCOE={structMassAtMinLCOE/1000:.0f} Mg"
+      --format "DfoptMinLCOE={DfoptMinLCOE:.1f} m" --format
+      "forceMaxAtMinLCOE={forceMaxAtMinLCOE/1e6:.0f} MN" --format
+      "surgeForceFloatAtMinLCOE={surgeForceFloatAtMinLCOE/1e6:.0f} MN" --format
+      "surgeForceSparAtMinLCOE={surgeForceSparAtMinLCOE/1e6:.0f} MN" --format
+      "surgeForceFloatNominal={surgeForceFloatNominal/1e6:.0f} MN" --format
+      "surgeForceSparNominal={surgeForceSparNominal/1e6:.0f} MN" --format-base64
+      capexAtMinLCOE=e2NhcGV4QXRNaW5MQ09FLzFlNjouMGZ9ICRN --format-base64
+      capexDesignAtMinLCOE=e2NhcGV4RGVzaWduQXRNaW5MQ09FLzFlNjouMmZ9ICRN
+      --format-base64
+      capexDesignNominal=e2NhcGV4RGVzaWduTm9taW5hbC8xZTY6LjJmfSAkTQ==
+      --format-base64
+      capexDesignMinCapex=e2NhcGV4RGVzaWduTWluQ2FwZXgvMWU2Oi4yZn0gJE0=
+      --format-base64
+      capexDesignMaxPower=e2NhcGV4RGVzaWduTWF4UG93ZXIvMWU2Oi4yZn0gJE0= --format
+      "simRuntime={simRuntime*1000:.0f} ms" --format
+      "MEEMRuntime={pctRuntimeMEEM/100*simRuntime*1000:.0f} ms" --format
+      "singleObjRuntime={singleObjRuntime/60:.1f} min" --format
+      "paretoRuntime={paretoRuntime/60:.0f} min" --format
+      "gradientSensRuntime={runtime_post_optim/60:.1f} min" --format
+      "reoptimSensRuntime={runtime_re_optim/60:.0f} min" --format
+      "pctImproveLCOEMinLCOE={(nominalLCOE - minLCOE)/nominalLCOE*100:.0f}%"
+      --format "pctImproveDesignCostMinLCOE={(capexDesignNominal -
+      capexDesignAtMinLCOE)/capexDesignNominal*100:.0f}%" --format
+      "pctImprovePowerMinLCOE={(powerAvgAtMinLCOE -
+      powerAvgNominal)/powerAvgNominal*100:.0f}%" --format
+      "pctImproveDesignCostMinCapex={(capexDesignNominal -
+      capexDesignMinCapex)/capexDesignNominal*100:.0f}%" --format
+      "pctWorsePowerMinCapex={(powerAvgNominal -
+      powerAvgAtMinCapex)/powerAvgNominal*100:.0f}%" --format
+      "pctImprovePowerMaxPower={(powerAvgMaxPower -
+      powerAvgNominal)/powerAvgNominal*100:.0f}%" --format
+      "pctWorseDesignCostMaxPower={(capexDesignNominal -
+      capexDesignMaxPower)/capexDesignNominal*100:.0f}%" --format
+      "pctCostSavingsFromPTO={pctCostSavingsFromPTO:.0f}%" --format
+      "lowestFmaxFactorMinLCOE={lowestFmaxFactorMinLCOE*100:.0f}%" --format
+      "percentParamsRightSign={percentParamsRightSign:.0f}%" --format
+      "percentMeanAbsErrorParamSens={percentMeanAbsErrorParamSens:.0f}%"
+      --format "powerLossForceSatMinLCOE={powerLossForceSatMinLCOE:.1f} W"
+      --format "pctPowerLossForceSatMinLCOE={pctPowerLossForceSatMinLCOE:.3f}%"
+      --format
+      "pctPTOSavingsForceSatMinLCOE={pctPTOSavingsForceSatMinLCOE:.0f}%"
+      --format
+      "pctImproveLCOEForceSatMinLCOE={pctImproveLCOEForceSatMinLCOE:.0f}%"
+      --format
+      "pctPowerGainForceSatOptMinLCOE={pctPowerGainForceSatOptMinLCOE:.1f}%"
+      --format
+      "pctPTOCostIncreaseForceSatOptMinLCOE={pctPTOCostIncreaseForceSatOptMinLCOE:.0f}%"
+      --format
+      "pctStructCostIncreaseForceSatOptMinLCOE={pctStructCostIncreaseForceSatOptMinLCOE:.0f}%"
+      --format
+      "pctLCOEIncreaseForceSatOptMinLCOE={pctLCOEIncreaseForceSatOptMinLCOE:.0f}%"
+      --format "singleObjIters={singleObjIters:.0f}" --format
+      "singleObjFcnEvals={singleObjFcnEvals:,.0f}" --format
+      "numReoptims={numReoptims:.0f}" --format
+      "paretoFcnEvals={paretoFcnEvals:,.0f}" --format
+      "paretoPctTimeSeeds={paretoPctTimeSeeds*100:.0f}%" --format
+      "paretoPctTimePatternSearch={paretoPctTimePatternSearch*100:.0f}%"
     deps:
       - pubs/renewable-energy-mdo/numbers.json
       - results/Comparison/end.json
@@ -8346,35 +8405,6 @@ stages:
       - pubs/applied-ocean-research-model/.latexmkrc
     outs:
       - .calkit/latex-diffs/aor-submitted/pubs/applied-ocean-research-model/main.pdf
-    desc: Automatically generated from the 'build-AOR-paper' stage in
-      calkit.yaml. Changes made here will be overwritten.
-  build-AOR-paper_to_arxiv:
-    cmd: calkit latex to-arxiv pubs/applied-ocean-research-model main
-    deps:
-      - pubs/applied-ocean-research-model/main.tex
-      - pubs/applied-ocean-research-model/sections/
-      - pubs/applied-ocean-research-model/figs/from-matlab/
-      - pubs/applied-ocean-research-model/figs/manual/
-      - pubs/applied-ocean-research-model/figs/tikz/
-      - pubs/applied-ocean-research-model/tables/
-      - pubs/applied-ocean-research-model/numeric-results.tex
-      - pubs/applied-ocean-research-model/elsarticle-num-names.bst
-      - pubs/applied-ocean-research-model/references.bib
-      - pubs/applied-ocean-research-model/zotero-meem-refs.bib
-      - pubs/applied-ocean-research-model/commands-aor.tex
-      - pubs/applied-ocean-research-model/shared-pkg.tex
-      - pubs/applied-ocean-research-model/cas-dc.cls
-      - pubs/applied-ocean-research-model/cas-common.sty
-      - pubs/applied-ocean-research-model/stars-cc-by-sa.tex
-      - pubs/applied-ocean-research-model/glossary/
-      - .calkit/env-locks/tex
-      - pubs/applied-ocean-research-model/appendices.tex
-      - pubs/applied-ocean-research-model/content.tex
-      - pubs/applied-ocean-research-model/figure-widths.tex
-      - pubs/applied-ocean-research-model/table-column-specs.tex
-      - pubs/applied-ocean-research-model/.latexmkrc
-    outs:
-      - pubs/applied-ocean-research-model/main_arxiv.zip
     desc: Automatically generated from the 'build-AOR-paper' stage in
       calkit.yaml. Changes made here will be overwritten.
   make-AOR-diff-manual:

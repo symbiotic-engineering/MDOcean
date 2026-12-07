@@ -51,12 +51,6 @@ env_vars:
   HOME: /tmp # for inkscape container, to avoid permission issues
   UPSTREAM: main # for dvc merge
 parameters:
-  mermaid_name:
-    - assumptions
-    - taxonomy
-    - mod_freq_domain_ctrl_synthesis
-    - mod_freq_domain_ctrl_evaluation
-    - mod_freq_domain_ctrl_combined
   latex_standalone_name:
     - circuit_intrinsic
     - circuit_pto
@@ -85,26 +79,36 @@ pipeline:
       kind: command
       environment: mermaid
       command: -i mdocean/plots/non_matlab_figs/{name}.mmd -o 
-        mdocean/plots/non_matlab_figs/pdf/{name}.pdf -f
+        mdocean/plots/non_matlab_figs/pdf/{name}.pdf --cssFile {css}
       iterate_over:
-        - arg_name: name
+        - arg_name: [name, css]
           values:
-            - parameter: mermaid_name
+            - [assumptions, "mdocean/plots/non_matlab_figs/no-custom-style.css"]
+            - [taxonomy, "mdocean/plots/non_matlab_figs/clear-arrowheads.css"]
+            - [mod_freq_domain_ctrl_synthesis, "mdocean/plots/non_matlab_figs/no-custom-style.css"]
+            - [mod_freq_domain_ctrl_evaluation, "mdocean/plots/non_matlab_figs/no-custom-style.css"]
+            - [mod_freq_domain_ctrl_combined, "mdocean/plots/non_matlab_figs/no-custom-style.css"]
       inputs:
         - mdocean/plots/non_matlab_figs/{name}.mmd
+        - "{css}"
       outputs:
         - mdocean/plots/non_matlab_figs/pdf/{name}.pdf
     mermaid-make-pngs:
       kind: command
       environment: mermaid
       command: -i mdocean/plots/non_matlab_figs/{name}.mmd -o 
-        mdocean/plots/non_matlab_figs/img/{name}.png
+        mdocean/plots/non_matlab_figs/img/{name}.png --cssFile {css}
       iterate_over:
-        - arg_name: name
+        - arg_name: [name, css]
           values:
-            - parameter: mermaid_name
+            - [assumptions, "mdocean/plots/non_matlab_figs/no-custom-style.css"]
+            - [taxonomy, "mdocean/plots/non_matlab_figs/clear-arrowheads.css"]
+            - [mod_freq_domain_ctrl_synthesis, "mdocean/plots/non_matlab_figs/no-custom-style.css"]
+            - [mod_freq_domain_ctrl_evaluation, "mdocean/plots/non_matlab_figs/no-custom-style.css"]
+            - [mod_freq_domain_ctrl_combined, "mdocean/plots/non_matlab_figs/no-custom-style.css"]
       inputs:
         - mdocean/plots/non_matlab_figs/{name}.mmd
+        - "{css}"
       outputs:
         - path: mdocean/plots/non_matlab_figs/img/{name}.png
     make-drag-integral:
@@ -5931,7 +5935,7 @@ pipeline:
           delete_before_run: false
       diffs:
         - aor-submitted # first submission
-      latex2arxiv: true
+      # latex2arxiv: true
     make-AOR-diff-manual:
       kind: shell-command
       environment: _system
