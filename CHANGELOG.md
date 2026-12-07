@@ -1,7 +1,11 @@
 # Changelog
 ## Unreleased
 
-## [v1.5.3](https://github.com/symbiotic-engineering/MDOcean/releases/tag/v1.5.3) - 2026-11-4
+## [v1.5.3](https://github.com/symbiotic-engineering/MDOcean/releases/tag/v1.5.3) - 2026-11-10
+### Added
+- Readme: remove newlines from license to enable autodetection for license badge on readme
+
+## [v1.5.2](https://github.com/symbiotic-engineering/MDOcean/releases/tag/v1.5.2) - 2026-9-16
 ### Added
 - Pipeline: create a marked change version of the AOR paper using latexdiff and DVC dependencies
 - Paper: create response to peer reviewers with line references
