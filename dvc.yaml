@@ -154,57 +154,59 @@ stages:
       Changes made here will be overwritten.
   mermaid-make-pdfs:
     foreach:
-      assumptions-mdocean/plots/non_matlab_figs/no-custom-style.css:
+      assumptions-no-custom-style:
         name: assumptions
-        css: mdocean/plots/non_matlab_figs/no-custom-style.css
-      taxonomy-mdocean/plots/non_matlab_figs/clear-arrowheads.css:
+        css: no-custom-style
+      taxonomy-clear-arrowheads:
         name: taxonomy
-        css: mdocean/plots/non_matlab_figs/clear-arrowheads.css
-      mod_freq_domain_ctrl_synthesis-mdocean/plots/non_matlab_figs/no-custom-style.css:
+        css: clear-arrowheads
+      mod_freq_domain_ctrl_synthesis-no-custom-style:
         name: mod_freq_domain_ctrl_synthesis
-        css: mdocean/plots/non_matlab_figs/no-custom-style.css
-      mod_freq_domain_ctrl_evaluation-mdocean/plots/non_matlab_figs/no-custom-style.css:
+        css: no-custom-style
+      mod_freq_domain_ctrl_evaluation-no-custom-style:
         name: mod_freq_domain_ctrl_evaluation
-        css: mdocean/plots/non_matlab_figs/no-custom-style.css
-      mod_freq_domain_ctrl_combined-mdocean/plots/non_matlab_figs/no-custom-style.css:
+        css: no-custom-style
+      mod_freq_domain_ctrl_combined-no-custom-style:
         name: mod_freq_domain_ctrl_combined
-        css: mdocean/plots/non_matlab_figs/no-custom-style.css
+        css: no-custom-style
     do:
-      cmd: calkit xenv -n mermaid --no-check -- -i
-        mdocean/plots/non_matlab_figs/${item.name}.mmd -o
-        mdocean/plots/non_matlab_figs/pdf/${item.name}.pdf --cssFile ${item.css}
+      cmd: calkit xenv -n mermaid-w-font --no-check -- -i
+        mdocean/plots/non_matlab_figs/mermaid/${item.name}.mmd -o
+        mdocean/plots/non_matlab_figs/pdf/${item.name}.pdf --cssFile
+        mdocean/plots/non_matlab_figs/mermaid/${item.css}.css
       deps:
-        - mdocean/plots/non_matlab_figs/${item.name}.mmd
-        - ${item.css}
-        - .calkit/env-locks/mermaid
+        - mdocean/plots/non_matlab_figs/mermaid/${item.name}.mmd
+        - mdocean/plots/non_matlab_figs/mermaid/${item.css}.css
+        - .calkit/env-locks/mermaid-w-font
       outs:
         - mdocean/plots/non_matlab_figs/pdf/${item.name}.pdf
       desc: Automatically generated from the 'mermaid-make-pdfs' stage in
         calkit.yaml. Changes made here will be overwritten.
   mermaid-make-pngs:
     foreach:
-      assumptions-mdocean/plots/non_matlab_figs/no-custom-style.css:
+      assumptions-no-custom-style:
         name: assumptions
-        css: mdocean/plots/non_matlab_figs/no-custom-style.css
-      taxonomy-mdocean/plots/non_matlab_figs/clear-arrowheads.css:
+        css: no-custom-style
+      taxonomy-clear-arrowheads:
         name: taxonomy
-        css: mdocean/plots/non_matlab_figs/clear-arrowheads.css
-      mod_freq_domain_ctrl_synthesis-mdocean/plots/non_matlab_figs/no-custom-style.css:
+        css: clear-arrowheads
+      mod_freq_domain_ctrl_synthesis-no-custom-style:
         name: mod_freq_domain_ctrl_synthesis
-        css: mdocean/plots/non_matlab_figs/no-custom-style.css
-      mod_freq_domain_ctrl_evaluation-mdocean/plots/non_matlab_figs/no-custom-style.css:
+        css: no-custom-style
+      mod_freq_domain_ctrl_evaluation-no-custom-style:
         name: mod_freq_domain_ctrl_evaluation
-        css: mdocean/plots/non_matlab_figs/no-custom-style.css
-      mod_freq_domain_ctrl_combined-mdocean/plots/non_matlab_figs/no-custom-style.css:
+        css: no-custom-style
+      mod_freq_domain_ctrl_combined-no-custom-style:
         name: mod_freq_domain_ctrl_combined
-        css: mdocean/plots/non_matlab_figs/no-custom-style.css
+        css: no-custom-style
     do:
       cmd: calkit xenv -n mermaid --no-check -- -i
-        mdocean/plots/non_matlab_figs/${item.name}.mmd -o
-        mdocean/plots/non_matlab_figs/img/${item.name}.png --cssFile ${item.css}
+        mdocean/plots/non_matlab_figs/mermaid/${item.name}.mmd -o
+        mdocean/plots/non_matlab_figs/img/${item.name}.png --cssFile
+        mdocean/plots/non_matlab_figs/mermaid/${item.css}.css
       deps:
-        - mdocean/plots/non_matlab_figs/${item.name}.mmd
-        - ${item.css}
+        - mdocean/plots/non_matlab_figs/mermaid/${item.name}.mmd
+        - mdocean/plots/non_matlab_figs/mermaid/${item.css}.css
         - .calkit/env-locks/mermaid
       outs:
         - mdocean/plots/non_matlab_figs/img/${item.name}.png:

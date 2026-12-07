@@ -7,6 +7,11 @@ environments:
     kind: docker
     image: texlive/texlive:latest-full
     description: TeXlive via Docker.
+  tex-font-only:
+    kind: texlive
+    release: 2025
+    packages:
+      - CharisSIL
   pubs:
     kind: conda
     path: pubs/environment.yaml
@@ -17,6 +22,18 @@ environments:
     description: Mermaid CLI via Docker.
     wdir: /data
     command_mode: entrypoint
+  mermaid-w-font:
+    kind: docker
+    path: mdocean/plots/non_matlab_figs/mermaid/mermaid.Dockerfile
+    description: Mermaid CLI with custom fonts via Docker.
+    image: mermaid-w-font
+    command_mode: entrypoint
+    wdir: /data
+    inputs:
+      - mdocean/plots/non_matlab_figs/mermaid/fonts/CharisSIL-Regular.ttf
+      - mdocean/plots/non_matlab_figs/mermaid/fonts/CharisSIL-Italic.ttf
+      - mdocean/plots/non_matlab_figs/mermaid/fonts/CharisSIL-Bold.ttf
+      - mdocean/plots/non_matlab_figs/mermaid/fonts/CharisSIL-BoldItalic.ttf
   inkscape:
     kind: docker
     image: minidocks/inkscape:latest
@@ -77,38 +94,38 @@ pipeline:
         - ./{name}.pdf
     mermaid-make-pdfs:
       kind: command
-      environment: mermaid
-      command: -i mdocean/plots/non_matlab_figs/{name}.mmd -o 
-        mdocean/plots/non_matlab_figs/pdf/{name}.pdf --cssFile {css}
+      environment: mermaid-w-font
+      command: -i mdocean/plots/non_matlab_figs/mermaid/{name}.mmd -o 
+        mdocean/plots/non_matlab_figs/pdf/{name}.pdf --cssFile mdocean/plots/non_matlab_figs/mermaid/{css}.css
       iterate_over:
         - arg_name: [name, css]
           values:
-            - [assumptions, "mdocean/plots/non_matlab_figs/no-custom-style.css"]
-            - [taxonomy, "mdocean/plots/non_matlab_figs/clear-arrowheads.css"]
-            - [mod_freq_domain_ctrl_synthesis, "mdocean/plots/non_matlab_figs/no-custom-style.css"]
-            - [mod_freq_domain_ctrl_evaluation, "mdocean/plots/non_matlab_figs/no-custom-style.css"]
-            - [mod_freq_domain_ctrl_combined, "mdocean/plots/non_matlab_figs/no-custom-style.css"]
+            - [assumptions, no-custom-style]
+            - [taxonomy, clear-arrowheads]
+            - [mod_freq_domain_ctrl_synthesis, no-custom-style]
+            - [mod_freq_domain_ctrl_evaluation, no-custom-style]
+            - [mod_freq_domain_ctrl_combined, no-custom-style]
       inputs:
-        - mdocean/plots/non_matlab_figs/{name}.mmd
-        - "{css}"
+        - mdocean/plots/non_matlab_figs/mermaid/{name}.mmd
+        - mdocean/plots/non_matlab_figs/mermaid/{css}.css
       outputs:
         - mdocean/plots/non_matlab_figs/pdf/{name}.pdf
     mermaid-make-pngs:
       kind: command
       environment: mermaid
-      command: -i mdocean/plots/non_matlab_figs/{name}.mmd -o 
-        mdocean/plots/non_matlab_figs/img/{name}.png --cssFile {css}
+      command: -i mdocean/plots/non_matlab_figs/mermaid/{name}.mmd -o 
+        mdocean/plots/non_matlab_figs/img/{name}.png --cssFile mdocean/plots/non_matlab_figs/mermaid/{css}.css
       iterate_over:
         - arg_name: [name, css]
           values:
-            - [assumptions, "mdocean/plots/non_matlab_figs/no-custom-style.css"]
-            - [taxonomy, "mdocean/plots/non_matlab_figs/clear-arrowheads.css"]
-            - [mod_freq_domain_ctrl_synthesis, "mdocean/plots/non_matlab_figs/no-custom-style.css"]
-            - [mod_freq_domain_ctrl_evaluation, "mdocean/plots/non_matlab_figs/no-custom-style.css"]
-            - [mod_freq_domain_ctrl_combined, "mdocean/plots/non_matlab_figs/no-custom-style.css"]
+            - [assumptions, no-custom-style]
+            - [taxonomy, clear-arrowheads]
+            - [mod_freq_domain_ctrl_synthesis, no-custom-style]
+            - [mod_freq_domain_ctrl_evaluation, no-custom-style]
+            - [mod_freq_domain_ctrl_combined, no-custom-style]
       inputs:
-        - mdocean/plots/non_matlab_figs/{name}.mmd
-        - "{css}"
+        - mdocean/plots/non_matlab_figs/mermaid/{name}.mmd
+        - mdocean/plots/non_matlab_figs/mermaid/{css}.css
       outputs:
         - path: mdocean/plots/non_matlab_figs/img/{name}.png
     make-drag-integral:
