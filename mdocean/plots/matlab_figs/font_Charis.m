@@ -1,4 +1,3 @@
-disp("Running test_charis.m")
 x = [1 2 3];
 y = [1 2 3];
 listfonts
