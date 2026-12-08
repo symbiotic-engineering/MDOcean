@@ -115,7 +115,7 @@ jobs:
       #   if: always()
       
       - name: Generate calkit_stages.yaml
-        uses: lntutor/run-action@fix/pull-subprojects
+        uses: calkit/calkit/actions/run@pull-subprojects-on-failure
         with:
           dvc_token: ${{ secrets.CALKIT_DVC_TOKEN }}
           run_args: make-calkit-stages
@@ -128,7 +128,7 @@ jobs:
         
       - name: Run Calkit build publications
         id: run_calkit_build
-        uses: calkit/run-action@v2
+        uses: calkit/calkit/actions/run@pull-subprojects-on-failure
         with:
           run_args: --keep-going --log test-charis #build-AOR-paper view-aor-figs build-AOR-paper.diffs build-AOR-review-response #view-re-figs build-RE-paper all-viz check-dup-json-keys build-dissertation 
           pull_dvc: false
@@ -171,6 +171,7 @@ jobs:
           grep -E "^!" pubs/applied-ocean-research-model/aux/main.log || true
           grep -E "^!" pubs/renewable-energy-mdo/aux/mdocean.log || true
           grep -E "^!" pubs/dissertation/aux/sampleThesis.log || true
+          grep -E "^!" .calkit/latex-diffs/aor-submitted/pubs/applied-ocean-research-model/main-diff.log || true
           
       # - name: Run Calkit tests
       #   id: run_calkit_tests
