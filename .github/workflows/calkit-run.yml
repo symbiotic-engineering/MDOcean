@@ -69,7 +69,7 @@ jobs:
         with:
           node-version: '24'
       - name: Install Calkit
-        run: uv tool install git+https://github.com/calkit/calkit.git@rmccabe-subproject-login-utf8
+        run: uv tool install git+https://github.com/calkit/calkit.git@pull-subprojects-on-failure
         #run: uv tool install --upgrade calkit-python
       - name: Setup jq
         uses: dcarbone/install-jq-action@v3
@@ -113,7 +113,8 @@ jobs:
       #     echo "::add-mask::$(dig +short ${{ secrets.MATLAB_LICENSE_FILE }} | tail -n 1)" 
       #     curl -v --max-time 5 telnet://${{ env.MLM_LICENSE_FILE }}
       #   if: always()
-      
+      - name: calkit setup
+        run: y | calkit check reqs
       - name: Generate calkit_stages.yaml
         uses: calkit/calkit/actions/run@pull-subprojects-on-failure
         with:
