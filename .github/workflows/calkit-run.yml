@@ -69,7 +69,11 @@ jobs:
         with:
           node-version: '24'
       - name: Install Calkit
-        run: uv tool install git+https://github.com/calkit/calkit.git@rmccabe-dvc-pull-warn
+        # Calkit has an SSH-URL submodule (examples/ssh); rewrite to HTTPS since
+        # hosted runners have no GitHub SSH key.
+        run: |
+          git config --global url."https://github.com/".insteadOf "git@github.com:"
+          uv tool install git+https://github.com/calkit/calkit.git@rmccabe-dvc-pull-warn
         #run: uv tool install --upgrade calkit-python
       - name: Setup jq
         uses: dcarbone/install-jq-action@v3
