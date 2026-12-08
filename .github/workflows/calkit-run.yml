@@ -116,25 +116,26 @@ jobs:
       - name: calkit setup
         run: yes | calkit check reqs
       - name: Generate calkit_stages.yaml
-        uses: calkit/calkit/actions/run@pull-subprojects-on-failure
-        with:
-          dvc_token: ${{ secrets.CALKIT_DVC_TOKEN }}
-          run_args: make-calkit-stages
-          save: false
-          cache_dvc: false
-      - name: Use calkit_stages.yaml to update calkit.yaml
-        run: python mdocean/analysis/update_calkit.py
-      - name: add any newly generated .ipynb files to git
-        run: git add results/fig_notebooks/*.ipynb
-        
-      - name: Run Calkit build publications
         id: run_calkit_build
         uses: calkit/calkit/actions/run@pull-subprojects-on-failure
         with:
-          run_args: --keep-going --log test-charis #build-AOR-paper view-aor-figs build-AOR-paper.diffs build-AOR-review-response #view-re-figs build-RE-paper all-viz check-dup-json-keys build-dissertation 
-          pull_dvc: false
+          dvc_token: ${{ secrets.CALKIT_DVC_TOKEN }}
+          run_args: test-charis #make-calkit-stages
           save: false
           cache_dvc: false
+      # - name: Use calkit_stages.yaml to update calkit.yaml
+      #   run: python mdocean/analysis/update_calkit.py
+      # - name: add any newly generated .ipynb files to git
+      #   run: git add results/fig_notebooks/*.ipynb
+        
+      # - name: Run Calkit build publications
+      #   id: run_calkit_build
+      #   uses: calkit/calkit/actions/run@pull-subprojects-on-failure
+      #   with:
+      #     run_args: --keep-going --log test-charis #build-AOR-paper view-aor-figs build-AOR-paper.diffs build-AOR-review-response #view-re-figs build-RE-paper all-viz check-dup-json-keys build-dissertation 
+      #     pull_dvc: false
+      #     save: false
+      #     cache_dvc: false
       - name: calkit save build publications
         if: always() && 
           (steps.run_calkit_build.conclusion == 'success' || steps.run_calkit_build.conclusion == 'failure')
@@ -165,14 +166,14 @@ jobs:
             calkit dvc push
             git push || true
           fi
-      - name: Print latex errors
-        if: always() && steps.run_calkit_build.outcome == 'failure'
-        run: |
-          echo "Errors from latex:"
-          grep -E "^!" pubs/applied-ocean-research-model/aux/main.log || true
-          grep -E "^!" pubs/renewable-energy-mdo/aux/mdocean.log || true
-          grep -E "^!" pubs/dissertation/aux/sampleThesis.log || true
-          grep -E "^!" .calkit/latex-diffs/aor-submitted/pubs/applied-ocean-research-model/main-diff.log || true
+      # - name: Print latex errors
+      #   if: always() && steps.run_calkit_build.outcome == 'failure'
+      #   run: |
+      #     echo "Errors from latex:"
+      #     grep -E "^!" pubs/applied-ocean-research-model/aux/main.log || true
+      #     grep -E "^!" pubs/renewable-energy-mdo/aux/mdocean.log || true
+      #     grep -E "^!" pubs/dissertation/aux/sampleThesis.log || true
+      #     grep -E "^!" .calkit/latex-diffs/aor-submitted/pubs/applied-ocean-research-model/main-diff.log || true
           
       # - name: Run Calkit tests
       #   id: run_calkit_tests
