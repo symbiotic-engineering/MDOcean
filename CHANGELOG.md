@@ -1,6 +1,10 @@
 # Changelog
 ## Unreleased
 
+## [v1.5.4](https://github.com/symbiotic-engineering/MDOcean/releases/tag/v1.5.4) - 2026-12-8
+### Changed
+- CI: run the calkit pipeline workflow on Blacksmith runners with Blacksmith's cached checkout action instead of self-hosted runners
+
 ## [v1.5.3](https://github.com/symbiotic-engineering/MDOcean/releases/tag/v1.5.3) - 2026-11-10
 ### Added
 - Readme: remove newlines from license to enable autodetection for license badge on readme
