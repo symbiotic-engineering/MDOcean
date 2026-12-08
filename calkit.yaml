@@ -62,6 +62,15 @@ environments:
     kind: conda
 requirements:
   - docker
+  - kind: setup
+    name: configure-font
+    setup_command: |
+      mkdir -p ~/.local/share/fonts/
+      cp mdocean/plots/non_matlab_figs/mermaid/fonts/CharisSIL-*.ttf ~/.local/share/fonts/
+      fc-cache -f -v
+    check_command: |
+      fc-list | grep -i charis
+    description: Install Charis SIL font to system, for matlab
   # - matlab
 env_vars:
   QT_QPA_PLATFORM: offscreen
