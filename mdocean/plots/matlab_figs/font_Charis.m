@@ -10,7 +10,7 @@ fonts_java = java.awt.GraphicsEnvironment.getLocalGraphicsEnvironment().getAvail
 
 f = figure;
 plot(x,y)
-xlabel('x-axis')
+xlabel('Q g')
 ylabel('y-axis')
 set(gca,'FontName','Charis SIL')
 save_fig_with_diagnostic(f, 'test_charis')
