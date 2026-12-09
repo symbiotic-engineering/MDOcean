@@ -1,6 +1,8 @@
 x = [1 2 3];
 y = [1 2 3];
-listfonts
+fonts_listfonts = listfonts()
+fonts_java = java.awt.GraphicsEnvironment.getLocalGraphicsEnvironment().getAvailableFontFamilyNames()
+
 f = figure;
 plot(x,y)
 xlabel('x-axis')
