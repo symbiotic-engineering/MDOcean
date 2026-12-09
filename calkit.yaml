@@ -64,13 +64,12 @@ requirements:
   - docker
   - kind: setup
     name: configure-font
+    # cp mdocean/plots/non_matlab_figs/mermaid/fonts/CharisSIL-*.ttf ../../_tool/MATLAB/2024.2.999/x64/sys/java/jre/glnxa64/jre/lib/fonts/
     setup_command: |
-      mkdir -p /usr/local/share/fonts/
-      cp mdocean/plots/non_matlab_figs/mermaid/fonts/CharisSIL-*.ttf /usr/local/share/fonts/
-      fc-cache -f -v
+      ./mymatlab "copyfile('mdocean/plots/non_matlab_figs/mermaid/fonts/CharisSIL-*.ttf', fullfile(java.lang.System.getProperty('java.home').toCharArray', 'lib', 'fonts'))"
     check_command: |
-      fc-list | grep -i charis
-    description: Install Charis SIL font to system, for matlab
+      ./mymatlab "dir(fullfile(java.lang.System.getProperty('java.home').toCharArray', 'lib', 'fonts'))" | grep -i charis
+    description: Install Charis SIL font to matlab
   # - matlab
 env_vars:
   QT_QPA_PLATFORM: offscreen
