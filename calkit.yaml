@@ -62,14 +62,14 @@ environments:
     kind: conda
 requirements:
   - docker
-  - kind: setup
-    name: configure-font
-    # cp mdocean/plots/non_matlab_figs/mermaid/fonts/CharisSIL-*.ttf ../../_tool/MATLAB/2024.2.999/x64/sys/java/jre/glnxa64/jre/lib/fonts/
-    setup_command: |
-      ./mymatlab "copyfile('mdocean/plots/non_matlab_figs/mermaid/fonts/CharisSIL-*.ttf', fullfile(java.lang.System.getProperty('java.home').toCharArray', 'lib', 'fonts'))"
-    check_command: |
-      ./mymatlab "dir(fullfile(java.lang.System.getProperty('java.home').toCharArray', 'lib', 'fonts'))" | grep -i charis
-    description: Install Charis SIL font to matlab
+  # - kind: setup
+  #   name: configure-font
+  #   # cp mdocean/plots/non_matlab_figs/mermaid/fonts/CharisSIL-*.ttf ../../_tool/MATLAB/2024.2.999/x64/sys/java/jre/glnxa64/jre/lib/fonts/
+  #   setup_command: |
+  #     ./mymatlab "copyfile('mdocean/plots/non_matlab_figs/mermaid/fonts/CharisSIL-*.ttf', fullfile(java.lang.System.getProperty('java.home').toCharArray', 'lib', 'fonts'))"
+  #   check_command: |
+  #     ./mymatlab "dir(fullfile(java.lang.System.getProperty('java.home').toCharArray', 'lib', 'fonts'))" | grep -i charis
+  #   description: Install Charis SIL font to matlab
   # - matlab
 env_vars:
   QT_QPA_PLATFORM: offscreen
@@ -145,6 +145,10 @@ pipeline:
       inputs:
         - mdocean/plots/matlab_figs/font_Charis.m
         - mdocean/plots/util/save_fig_with_diagnostic.m
+        - mdocean/plots/non_matlab_figs/mermaid/fonts/CharisSIL-Regular.ttf
+        - mdocean/plots/non_matlab_figs/mermaid/fonts/CharisSIL-Bold.ttf
+        - mdocean/plots/non_matlab_figs/mermaid/fonts/CharisSIL-Italic.ttf
+        - mdocean/plots/non_matlab_figs/mermaid/fonts/CharisSIL-BoldItalic.ttf
       outputs:
         - test_charis.pdf
     make-drag-integral:
