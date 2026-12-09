@@ -5,7 +5,7 @@
 ### Changed
 - CI: run the calkit pipeline workflow on Blacksmith runners with Blacksmith's cached checkout action instead of self-hosted runners
 - CI: install pdflatex on the runner for the pyXDSM stage
-- Pin the mermaid Docker environment to mermaid-cli 11.17.1, since mermaid-cli 12 removed the `-f` (pdfFit) option
+- Pin the mermaid Docker environment to mermaid-cli 11.4.2, since later mermaid-cli releases (e.g. 11.17.1) removed the `-f` (pdfFit) option
 
 ## [v1.5.3](https://github.com/symbiotic-engineering/MDOcean/releases/tag/v1.5.3) - 2026-11-10
 ### Added
