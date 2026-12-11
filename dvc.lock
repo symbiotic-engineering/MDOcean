@@ -32970,8 +32970,8 @@ stages:
     deps:
     - path: mdocean/plots/matlab_figs/font_Charis.m
       hash: md5
-      md5: cf042e8e67b95605d7f89676eb410e1e
-      size: 628
+      md5: af01811251ee4de316378508edfe00b6
+      size: 780
     - path: mdocean/plots/non_matlab_figs/mermaid/fonts/CharisSIL-Bold.ttf
       hash: md5
       md5: 05f8f051aa88782c7bff8c1cfa408bee
@@ -32993,9 +32993,36 @@ stages:
       md5: 173e4c2edb2d2a37cca0e6d89b9226e2
       size: 2119
     outs:
+    - path: charis-test-exportgraphics.pdf
+      hash: md5
+      md5: 61640835473391cec9a237c87d581e7f
+      size: 2112
+    - path: charis-test-exportgraphics.png
+      hash: md5
+      md5: 3bb048764290e3691f8201512f559f7f
+      size: 30295
+    - path: test_charis.fig
+      hash: md5
+      md5: 6a1cc8f0c3d9f0f4b46ffc857d3cba6e
+      size: 7328
     - path: test_charis.pdf
       hash: md5
-      md5: a3a75420abc5de3980d3633e4bd70bbc
+      md5: 7f4db703c055c932e141235873aec18e
       size: 2112
   dummy:
     cmd: echo "dummy"
+  charis-pdffonts:
+    cmd: bash --noprofile --norc -c 
+      "/mnt/c/Users/chess/Downloads/Release-26.09.0-0/poppler-26.09.0/Library/bin/pdffonts.exe
+      test_charis.pdf && 
+      /mnt/c/Users/chess/Downloads/Release-26.09.0-0/poppler-26.09.0/Library/bin/pdffonts.exe
+      charis-test-exportgraphics.pdf"
+    deps:
+    - path: charis-test-exportgraphics.pdf
+      hash: md5
+      md5: 61640835473391cec9a237c87d581e7f
+      size: 2112
+    - path: test_charis.pdf
+      hash: md5
+      md5: 7f4db703c055c932e141235873aec18e
+      size: 2112
