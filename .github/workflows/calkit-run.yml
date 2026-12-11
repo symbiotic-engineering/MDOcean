@@ -83,10 +83,6 @@ jobs:
           python-version: '3.x'
       - name: Install python dependencies
         run: pip install ruamel.yaml
-      - name: Install LaTeX (pdflatex for pyXDSM)
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends texlive-latex-extra texlive-pictures preview-latex-style
       - name: Setup matlab
         uses: matlab-actions/setup-matlab@v2
         with:
@@ -136,7 +132,7 @@ jobs:
         id: run_calkit_build
         uses: calkit/run-action@v2
         with:
-          run_args: --keep-going --log build-AOR-paper view-aor-figs view-re-figs build-RE-paper all-viz check-dup-json-keys build-dissertation
+          run_args: --keep-going --log analysis-DescFcns pyxdsm-compile copy-shared-latex -s move-AOR-results -s aor-results-to-latex -s build-AOR-paper #build-AOR-paper view-aor-figs view-re-figs build-RE-paper all-viz check-dup-json-keys build-dissertation
           pull_dvc: false
           save: false
           cache_dvc: false
