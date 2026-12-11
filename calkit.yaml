@@ -7,11 +7,6 @@ environments:
     kind: docker
     image: texlive/texlive:latest-full
     description: TeXlive via Docker.
-  tex-font-only:
-    kind: texlive
-    release: 2025
-    packages:
-      - CharisSIL
   pubs:
     kind: conda
     path: pubs/environment.yaml
@@ -65,14 +60,6 @@ environments:
     path: .calkit/envs/pyfont/pyproject.toml
 requirements:
   - docker
-  # - kind: setup
-  #   name: configure-font
-  #   setup_command: |
-  #     mkdir -p /usr/local/share/fonts/
-  #     cp mdocean/plots/non_matlab_figs/mermaid/fonts/CharisSIL-*.ttf /usr/local/share/fonts/
-  #     fc-cache -f -v
-  #   check_command: fc-list | grep -i charis
-  #   description: Install Charis SIL font to system, for matlab
   - kind: font
     name: Charis SIL
     path: mdocean/plots/non_matlab_figs/mermaid/fonts/CharisSIL-*.ttf
@@ -106,19 +93,13 @@ pipeline:
       environment: _system
       command: echo "dummy"
     svg2pdf:
-      kind: command
+      kind: inkscape-export
       environment: inkscape
-      command: inkscape {name}.svg --export-type=pdf
-        --export-filename={name}.pdf
       iterate_over:
         - arg_name: name
           values:
             - pubs/dissertation/images/neurodiversity_image
             - charis
-      inputs:
-        - ./{name}.svg
-      outputs:
-        - ./{name}.pdf
     mermaid-make-pdfs:
       kind: command
       environment: mermaid-w-font
@@ -169,12 +150,6 @@ pipeline:
         - mdocean/plots/non_matlab_figs/mermaid/fonts/CharisSIL-Italic.ttf
         - mdocean/plots/non_matlab_figs/mermaid/fonts/CharisSIL-BoldItalic.ttf
       outputs:
-        - test_charis.pdf
-        - test_charis.fig
-        - charis-test-exportgraphics.png
-        - charis-test-exportgraphics.pdf
-        - charis-print.pdf
-        - charis-opengl.pdf
         - charis.svg
     charis-pdffonts:
       kind: shell-command
@@ -182,10 +157,6 @@ pipeline:
       iterate_over:
         - arg_name: path
           values:
-            - test_charis.pdf
-            - charis-test-exportgraphics.pdf
-            - charis-print.pdf
-            - charis-opengl.pdf
             - charis.pdf
       command: /mnt/c/Users/chess/Downloads/Release-26.09.0-0/poppler-26.09.0/Library/bin/pdffonts.exe {path}
       inputs:
