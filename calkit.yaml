@@ -106,18 +106,13 @@ pipeline:
       environment: _system
       command: echo "dummy"
     svg2pdf:
-      kind: command
-      environment: inkscape
-      command: inkscape {name}.svg --export-type=pdf
-        --export-filename={name}.pdf
+      kind: inkscape-export
+      source_path: "{name}.svg"
       iterate_over:
         - arg_name: name
           values:
             - pubs/dissertation/images/neurodiversity_image
-      inputs:
-        - ./{name}.svg
-      outputs:
-        - ./{name}.pdf
+            - charis
     mermaid-make-pdfs:
       kind: command
       environment: mermaid-w-font
@@ -174,6 +169,7 @@ pipeline:
         - charis-test-exportgraphics.pdf
         - charis-print.pdf
         - charis-opengl.pdf
+        - charis.svg
     charis-pdffonts:
       kind: shell-command
       environment: _system
