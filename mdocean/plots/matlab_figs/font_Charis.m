@@ -16,20 +16,7 @@ set(gca,'FontName','Charis SIL')
 drawnow;
 gca().FontName
 save_fig_with_diagnostic(f, 'test_charis')
-rendererinfo
-opengl info
-
-exportgraphics(f, 'charis-test-exportgraphics.png', 'Resolution', 150);
-exportgraphics(f, 'charis-test-exportgraphics.pdf', 'ContentType', 'vector');
-exportgraphics(f, 'charis-test-exportgraphics.pdf', 'ContentType', 'vector');
 
 print(gcf, 'charis.svg', '-dsvg');
 
-% Traditional PDF export
-print(f, 'charis-print.pdf', '-dpdf', '-painters');
-
-% Traditional OpenGL PDF export
-print(f, 'charis-opengl.pdf', '-dpdf', '-opengl');
-
-get(groot, 'DefaultFigureRenderer')
 disp("test_charis.m complete")
