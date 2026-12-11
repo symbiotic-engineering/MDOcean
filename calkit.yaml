@@ -106,17 +106,19 @@ pipeline:
       environment: _system
       command: echo "dummy"
     svg2pdf:
-      kind: inkscape-export
-      source_path: "{name}.svg"
+      kind: command
       environment: inkscape
+      command: inkscape {name}.svg --export-type=pdf
+        --export-filename={name}.pdf
       iterate_over:
         - arg_name: name
           values:
             - pubs/dissertation/images/neurodiversity_image
             - charis
+      inputs:
+        - ./{name}.svg
       outputs:
-        - path: "{name}.pdf"
-          storage: dvc
+        - ./{name}.pdf
     mermaid-make-pdfs:
       kind: command
       environment: mermaid-w-font

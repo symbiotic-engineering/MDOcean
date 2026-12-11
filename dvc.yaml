@@ -146,14 +146,13 @@ stages:
     desc: Automatically generated from the 'dummy' stage in calkit.yaml. Changes
       made here will be overwritten.
   svg2pdf:
-    cmd: calkit export inkscape "${item.name}.svg" -o "${item.name}.pdf"
+    cmd: calkit xenv -n inkscape --no-check -- inkscape ${item.name}.svg
+      --export-type=pdf --export-filename=${item.name}.pdf
     deps:
-      - ${item.name}.svg
+      - ./${item.name}.svg
       - .calkit/env-locks/inkscape
     outs:
-      - ${item.name}.pdf:
-          cache: true
-          persist: false
+      - ./${item.name}.pdf
     matrix:
       name:
         - pubs/dissertation/images/neurodiversity_image
