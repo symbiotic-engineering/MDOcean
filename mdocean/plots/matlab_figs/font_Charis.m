@@ -13,5 +13,10 @@ plot(x,y)
 xlabel('Q g')
 ylabel('y-axis')
 set(gca,'FontName','Charis SIL')
+drawnow;
+gca().FontName
 save_fig_with_diagnostic(f, 'test_charis')
+rendererinfo
+opengl info
+get(groot, 'DefaultFigureRenderer')
 disp("test_charis.m complete")
