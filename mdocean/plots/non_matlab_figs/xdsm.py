@@ -1,5 +1,7 @@
+import os
+
+import pyxdsm.XDSM
 from pyxdsm.XDSM import XDSM, OPT, SOLVER, FUNC, LEFT
-import shutil
 
 # Change `use_sfmath` to False to use computer modern
 x = XDSM(use_sfmath=True)
@@ -42,4 +44,15 @@ x.connect("G", "opt", "g")
 x.add_output("opt", "x^*", side=LEFT)
 x.add_output("F", "J^*", side=LEFT)
 x.add_output("G", "g^*", side=LEFT)
-x.write("xdsm",outdir="mdocean/plots/non_matlab_figs", build=False)
+outdir = "mdocean/plots/non_matlab_figs"
+x.write("xdsm", outdir=outdir, build=False)
+
+# pyXDSM hardcodes an absolute path to its installed diagram_styles.tex, which
+# breaks compiling on any other machine or in the tex Docker environment.
+# Point at the vendored copy next to xdsm.tikz instead.
+tikz_path = os.path.join(outdir, "xdsm.tikz")
+styles_path = os.path.join(os.path.dirname(pyxdsm.XDSM.__file__), "diagram_styles").replace("\\", "/")
+with open(tikz_path) as f:
+    tikz = f.read()
+with open(tikz_path, "w") as f:
+    f.write(tikz.replace(styles_path, "diagram_styles"))
