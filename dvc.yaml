@@ -30,6 +30,7 @@ stages:
       - pubs/JFM/glossary/glossary-setup.tex
       - pubs/JFM/glossary/glossary-symbols-jfm.tex
       - pubs/JFM/glossary/glossary-symbols-shared.tex
+      - pubs/JFM/glossary/no-appendix-glossary.tex
       - pubs/JFM/jfm-appendix.tex
       - pubs/JFM/jfm.bib
       - pubs/JFM/jfm.bst
@@ -234,18 +235,23 @@ stages:
       - test_charis.fig
       - charis-test-exportgraphics.png
       - charis-test-exportgraphics.pdf
+      - charis-print.pdf
+      - charis-opengl.pdf
     desc: Automatically generated from the 'test-charis' stage in calkit.yaml.
       Changes made here will be overwritten.
   charis-pdffonts:
     cmd: bash --noprofile --norc -c
       "/mnt/c/Users/chess/Downloads/Release-26.09.0-0/poppler-26.09.0/Library/bin/pdffonts.exe
-      test_charis.pdf &&
-      /mnt/c/Users/chess/Downloads/Release-26.09.0-0/poppler-26.09.0/Library/bin/pdffonts.exe
-      charis-test-exportgraphics.pdf"
+      ${item.path}"
     deps:
-      - test_charis.pdf
-      - charis-test-exportgraphics.pdf
+      - ${item.path}
     outs: []
+    matrix:
+      path:
+        - test_charis.pdf
+        - charis-test-exportgraphics.pdf
+        - charis-print.pdf
+        - charis-opengl.pdf
     desc: Automatically generated from the 'charis-pdffonts' stage in
       calkit.yaml. Changes made here will be overwritten.
   make-drag-integral:

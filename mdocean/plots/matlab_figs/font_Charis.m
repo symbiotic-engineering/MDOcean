@@ -22,5 +22,11 @@ opengl info
 exportgraphics(f, 'charis-test-exportgraphics.png', 'Resolution', 150);
 exportgraphics(f, 'charis-test-exportgraphics.pdf', 'ContentType', 'vector');
 
+% Traditional PDF export
+print(f, 'charis-print.pdf', '-dpdf', '-painters');
+
+% Traditional OpenGL PDF export
+print(f, 'charis-opengl.pdf', '-dpdf', '-opengl');
+
 get(groot, 'DefaultFigureRenderer')
 disp("test_charis.m complete")
