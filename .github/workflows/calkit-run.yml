@@ -117,7 +117,7 @@ jobs:
       #   if: always()
       
       - name: Generate calkit_stages.yaml
-        uses: lntutor/run-action@fix/pull-subprojects
+        uses: calkit/calkit/actions/run@7d5db59518709d3a1f1a03988fda81e1b034fd6b
         with:
           dvc_token: ${{ secrets.CALKIT_DVC_TOKEN }}
           run_args: make-calkit-stages
@@ -130,7 +130,7 @@ jobs:
         
       - name: Run Calkit build publications
         id: run_calkit_build
-        uses: calkit/run-action@v2
+        uses: calkit/calkit/actions/run@7d5db59518709d3a1f1a03988fda81e1b034fd6b
         with:
           run_args: --keep-going --log analysis-DescFcns pyxdsm-compile copy-shared-latex -s move-aor-results -s aor-results-to-latex -s build-AOR-paper #build-AOR-paper view-aor-figs view-re-figs build-RE-paper all-viz check-dup-json-keys build-dissertation
           pull_dvc: false
@@ -176,7 +176,7 @@ jobs:
           
       - name: Run Calkit tests
         id: run_calkit_tests
-        uses: calkit/run-action@v2
+        uses: calkit/calkit/actions/run@7d5db59518709d3a1f1a03988fda81e1b034fd6b
         with:
           run_args: --keep-going --log test-aor test-re
           pull_dvc: false
