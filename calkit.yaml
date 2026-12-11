@@ -156,7 +156,10 @@ pipeline:
     test-charis:
       kind: shell-command
       environment: _system
-      command: ./mymatlab "add_mdocean_path(); font_Charis"
+      command: |
+        ./mymatlab "add_mdocean_path(); font_Charis"
+        /mnt/c/Users/chess/Downloads/Release-26.09.0-0/poppler-26.09.0/Library/bin/pdffonts.exe test_charis.pdf
+        /mnt/c/Users/chess/Downloads/Release-26.09.0-0/poppler-26.09.0/Library/bin/pdffonts.exe charis-test-exportgraphics.pdf
       inputs:
         - mdocean/plots/matlab_figs/font_Charis.m
         - mdocean/plots/util/save_fig_with_diagnostic.m
@@ -166,6 +169,9 @@ pipeline:
         - mdocean/plots/non_matlab_figs/mermaid/fonts/CharisSIL-BoldItalic.ttf
       outputs:
         - test_charis.pdf
+        - test_charis.fig
+        - charis-test-exportgraphics.png
+        - charis-test-exportgraphics.pdf
     make-drag-integral:
       kind: shell-command
       environment: _system

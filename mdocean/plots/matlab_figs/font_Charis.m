@@ -18,5 +18,9 @@ gca().FontName
 save_fig_with_diagnostic(f, 'test_charis')
 rendererinfo
 opengl info
+
+exportgraphics(f, 'charis-test-exportgraphics.png', 'Resolution', 150);
+exportgraphics(f, 'charis-test-exportgraphics.pdf', 'ContentType', 'vector');
+
 get(groot, 'DefaultFigureRenderer')
 disp("test_charis.m complete")
