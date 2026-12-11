@@ -7699,9 +7699,18 @@ stages:
       - mdocean/plots/non_matlab_figs/xdsm.tex:
           cache: false
           persist: false
-      - mdocean/plots/non_matlab_figs/pdf/xdsm.pdf
     desc: Automatically generated from the 'pyxdsm' stage in calkit.yaml.
       Changes made here will be overwritten.
+  pyxdsm-compile:
+    cmd: calkit latex build -e tex --no-check --output-dir
+      mdocean/plots/non_matlab_figs/pdf/ mdocean/plots/non_matlab_figs/xdsm.tex
+    deps:
+      - mdocean/plots/non_matlab_figs/xdsm.tex
+      - .calkit/env-locks/tex
+    outs:
+      - mdocean/plots/non_matlab_figs/pdf/xdsm.pdf
+    desc: Automatically generated from the 'pyxdsm-compile' stage in
+      calkit.yaml. Changes made here will be overwritten.
   move-re-results:
     cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path();
       move_results_to_pubs('RE');\""
