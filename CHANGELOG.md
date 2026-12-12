@@ -1,6 +1,10 @@
 # Changelog
 ## Unreleased
 
+## [v1.5.4](https://github.com/symbiotic-engineering/MDOcean/releases/tag/v1.5.4) - 2026-12-12
+### Added
+- CI: create setup-matlab.yml workflow
+
 ## [v1.5.3](https://github.com/symbiotic-engineering/MDOcean/releases/tag/v1.5.3) - 2026-11-10
 ### Added
 - Readme: remove newlines from license to enable autodetection for license badge on readme
