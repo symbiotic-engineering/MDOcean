@@ -73,7 +73,7 @@ jobs:
         # hosted runners have no GitHub SSH key.
         run: |
           git config --global url."https://github.com/".insteadOf "git@github.com:"
-          uv tool install git+https://github.com/calkit/calkit.git@7d5db59518709d3a1f1a03988fda81e1b034fd6b
+          uv tool install git+https://github.com/calkit/calkit.git@4a67013014639926e9affe2898b9835f1527387a
         #run: uv tool install --upgrade calkit-python
       - name: Setup jq
         uses: dcarbone/install-jq-action@v3
@@ -117,7 +117,7 @@ jobs:
       #   if: always()
       
       - name: Generate calkit_stages.yaml
-        uses: calkit/calkit/actions/run@7d5db59518709d3a1f1a03988fda81e1b034fd6b
+        uses: calkit/calkit/actions/run@4a67013014639926e9affe2898b9835f1527387a
         with:
           dvc_token: ${{ secrets.CALKIT_DVC_TOKEN }}
           run_args: make-calkit-stages
@@ -130,7 +130,7 @@ jobs:
         
       - name: Run Calkit build publications
         id: run_calkit_build
-        uses: calkit/calkit/actions/run@7d5db59518709d3a1f1a03988fda81e1b034fd6b
+        uses: calkit/calkit/actions/run@4a67013014639926e9affe2898b9835f1527387a
         with:
           run_args: --keep-going --log analysis-DescFcns pyxdsm-compile copy-shared-latex -s move-aor-results -s aor-results-to-latex -s build-AOR-paper #build-AOR-paper view-aor-figs view-re-figs build-RE-paper all-viz check-dup-json-keys build-dissertation
           pull_dvc: false
@@ -157,7 +157,6 @@ jobs:
             git config branch."$BRANCH".merge refs/heads/"$BRANCH"
           fi
 
-          calkit hub login
           calkit dvc pull
           calkit save dvc.lock dvc.yaml .calkit/ calkit.yaml calkit_stages.yaml pubs/applied-ocean-research-model/numeric-results.tex pubs/renewable-energy-mdo/numeric-results.tex mdocean/plots/non_matlab_figs/xdsm.tikz mdocean/plots/non_matlab_figs/xdsm.tex results/**/end.json results/**/*.tex -m "Run pipeline" # mdocean/plots/non_matlab_figs/img/taxonomy.svg
           PUSH_STATUS=$?
@@ -177,7 +176,7 @@ jobs:
           
       - name: Run Calkit tests
         id: run_calkit_tests
-        uses: calkit/calkit/actions/run@7d5db59518709d3a1f1a03988fda81e1b034fd6b
+        uses: calkit/calkit/actions/run@4a67013014639926e9affe2898b9835f1527387a
         with:
           run_args: --keep-going --log test-aor test-re
           pull_dvc: false
