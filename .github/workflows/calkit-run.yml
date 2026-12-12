@@ -81,16 +81,7 @@ jobs:
         run: pip install ruamel.yaml
       - name: Add docker to path
         run: echo "/mnt/c/Program Files/Docker/Docker/resources/bin/" >> $GITHUB_PATH
-      
-      - name: Generate calkit_stages.yaml
-        uses: calkit/calkit/actions/run@4a67013014639926e9affe2898b9835f1527387a
-        with:
-          run_args: -s dummy #make-calkit-stages
-          save: false
-          cache_dvc: false
-          install_requirements: true
-      - name: calkit install font
-        run: calkit check reqs --install
+        
       - name: Setup matlab
         uses: matlab-actions/setup-matlab@v2
         with:
@@ -123,6 +114,14 @@ jobs:
       #     echo "::add-mask::$(dig +short ${{ secrets.MATLAB_LICENSE_FILE }} | tail -n 1)" 
       #     curl -v --max-time 5 telnet://${{ env.MLM_LICENSE_FILE }}
       #   if: always()
+
+      - name: Generate calkit_stages.yaml
+        uses: calkit/calkit/actions/run@4a67013014639926e9affe2898b9835f1527387a
+        with:
+          run_args: -s dummy #make-calkit-stages
+          save: false
+          cache_dvc: false
+          install_requirements: true
       # - name: Use calkit_stages.yaml to update calkit.yaml
       #   run: python mdocean/analysis/update_calkit.py
       # - name: add any newly generated .ipynb files to git
