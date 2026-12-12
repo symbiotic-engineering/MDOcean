@@ -13,7 +13,7 @@ environments:
     python: '3.14'
   mermaid:
     kind: docker
-    image: minlag/mermaid-cli:latest
+    image: minlag/mermaid-cli:11.4.2
     description: Mermaid CLI via Docker.
     wdir: /data
     command_mode: entrypoint
@@ -5387,7 +5387,11 @@ pipeline:
           storage: git
         - path: mdocean/plots/non_matlab_figs/xdsm.tex
           storage: git
-        - mdocean/plots/non_matlab_figs/pdf/xdsm.pdf
+    pyxdsm-compile:
+      kind: latex
+      environment: tex
+      target_path: mdocean/plots/non_matlab_figs/xdsm.tex
+      output_dir: mdocean/plots/non_matlab_figs/pdf/
     move-re-results:
       kind: shell-command
       environment: _system
@@ -6089,11 +6093,13 @@ pipeline:
         - path: pubs/defense/quarto/slides.pdf
     merge-ours:
       kind: shell-command
-      command: git fetch origin $UPSTREAM && git merge origin/$UPSTREAM <<< "o"
+      command: git fetch origin $UPSTREAM && git merge origin/$UPSTREAM 
+        <<< "o"
       environment: _system
     merge-theirs:
       kind: shell-command
-      command: git fetch origin $UPSTREAM && git merge origin/$UPSTREAM <<< "t"
+      command: git fetch origin $UPSTREAM && git merge origin/$UPSTREAM 
+        <<< "t"
       environment: _system
 publications:
   - path: pubs/applied-ocean-research-model/main.pdf

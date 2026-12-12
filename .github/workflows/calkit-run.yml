@@ -23,8 +23,8 @@ concurrency:
 jobs:
   main:
     name: Run
-    runs-on: self-hosted
-    timeout-minutes: 1440 # 24 hours
+    runs-on: blacksmith-16vcpu-ubuntu-2604
+    timeout-minutes: 2880 # 48 hours compute time = 24 hours clock time
     steps:
       - name: Setup temp environment
         shell: bash
@@ -42,7 +42,7 @@ jobs:
           git submodule deinit --all --force 2>/dev/null || true
           # Now remove the entire gitdir module cache so the next manual init starts clean.
           rm -rf .git/modules 2>/dev/null || true
-      - uses: actions/checkout@v6
+      - uses: useblacksmith/checkout@v1
         with:
           # For PRs, checkout the head ref to avoid detached HEAD
           ref: ${{ github.head_ref || github.ref_name }}
@@ -69,7 +69,11 @@ jobs:
         with:
           node-version: '24'
       - name: Install Calkit
-        run: uv tool install git+https://github.com/calkit/calkit.git@rmccabe-dvc-pull-warn
+        # Calkit has an SSH-URL submodule (examples/ssh); rewrite to HTTPS since
+        # hosted runners have no GitHub SSH key.
+        run: |
+          git config --global url."https://github.com/".insteadOf "git@github.com:"
+          uv tool install git+https://github.com/calkit/calkit.git@4a67013014639926e9affe2898b9835f1527387a
         #run: uv tool install --upgrade calkit-python
       - name: Setup jq
         uses: dcarbone/install-jq-action@v3
@@ -113,9 +117,8 @@ jobs:
       #   if: always()
       
       - name: Generate calkit_stages.yaml
-        uses: lntutor/run-action@fix/pull-subprojects
+        uses: calkit/calkit/actions/run@4a67013014639926e9affe2898b9835f1527387a
         with:
-          dvc_token: ${{ secrets.CALKIT_DVC_TOKEN }}
           run_args: make-calkit-stages
           save: false
           cache_dvc: false
@@ -126,9 +129,9 @@ jobs:
         
       - name: Run Calkit build publications
         id: run_calkit_build
-        uses: calkit/run-action@v2
+        uses: calkit/calkit/actions/run@4a67013014639926e9affe2898b9835f1527387a
         with:
-          run_args: --keep-going --log build-AOR-paper view-aor-figs view-re-figs build-RE-paper all-viz check-dup-json-keys build-dissertation
+          run_args: --keep-going --log analysis-DescFcns pyxdsm-compile copy-shared-latex -s move-aor-results -s aor-results-to-latex -s build-AOR-paper #build-AOR-paper view-aor-figs view-re-figs build-RE-paper all-viz check-dup-json-keys build-dissertation
           pull_dvc: false
           save: false
           cache_dvc: false
@@ -154,7 +157,7 @@ jobs:
           fi
 
           calkit dvc pull
-          calkit save dvc.lock dvc.yaml .calkit/ calkit.yaml calkit_stages.yaml pubs/applied-ocean-research-model/numeric-results.tex pubs/renewable-energy-mdo/numeric-results.tex mdocean/plots/non_matlab_figs/img/taxonomy.svg mdocean/plots/non_matlab_figs/xdsm.tikz mdocean/plots/non_matlab_figs/xdsm.tex results/**/end.json results/**/*.tex -m "Run pipeline"
+          calkit save dvc.lock dvc.yaml .calkit/ calkit.yaml calkit_stages.yaml pubs/applied-ocean-research-model/numeric-results.tex pubs/renewable-energy-mdo/numeric-results.tex mdocean/plots/non_matlab_figs/xdsm.tikz mdocean/plots/non_matlab_figs/xdsm.tex results/**/end.json results/**/*.tex -m "Run pipeline" # mdocean/plots/non_matlab_figs/img/taxonomy.svg
           PUSH_STATUS=$?
 
           if [ $PUSH_STATUS -ne 0 ]; then
@@ -172,7 +175,7 @@ jobs:
           
       - name: Run Calkit tests
         id: run_calkit_tests
-        uses: calkit/run-action@v2
+        uses: calkit/calkit/actions/run@4a67013014639926e9affe2898b9835f1527387a
         with:
           run_args: --keep-going --log test-aor test-re
           pull_dvc: false

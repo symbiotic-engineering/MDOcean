@@ -5098,8 +5098,8 @@ stages:
       size: 17336
     - path: ./mdocean/inputs/drag_integral.mat
       hash: md5
-      md5: c4ba9e76c49fef9e5ee3ba8b609c07f2
-      size: 28946759
+      md5: 90cf5f6ba085dc1f56ed4f733b050f2a
+      size: 28939023
     - path: ./mdocean/inputs/get_spar_exc.m
       hash: md5
       md5: e27850dd641af7c89ded154c719a1683
@@ -5126,8 +5126,8 @@ stages:
       size: 6067
     - path: ./mdocean/inputs/var_bounds.mat
       hash: md5
-      md5: 2ddbe14527264238a9d596c8e7be0e89
-      size: 4367
+      md5: 6a12e28df1c24ef2b1909e8750de9775
+      size: 4365
     - path: ./mdocean/inputs/wave_conditions/trim_jpd.m
       hash: md5
       md5: 334e777161bb60b960a61190232741d0
@@ -5309,20 +5309,20 @@ stages:
     outs:
     - path: results/DescFcns/intermed.mat
       hash: md5
-      md5: d67529a6f9eaba13cf049cae807802e9
+      md5: 62b8652dc20d06e5b637fc915e8ca01a
       size: 191
     - path: results/DescFcns/intermed_created_figs_1.fig
       hash: md5
-      md5: f99b9f282aa95e4b0b38623bb7537d52
-      size: 13024
+      md5: c982c276df3e812156eaae84b17a21db
+      size: 12989
     - path: results/DescFcns/intermed_created_figs_2.fig
       hash: md5
-      md5: 504e10c995567f5cf044d477e86cdb72
-      size: 9337
+      md5: 16972688decd5991fbee71467e73ed08
+      size: 9345
     - path: results/DescFcns/intermed_created_figs_3.fig
       hash: md5
-      md5: b7f8ef11c2bf8d94cf50415f18a8dec4
-      size: 12739
+      md5: 7e579f35f6c250077a86602c1d2e5939
+      size: 12700
   analysis-DesignSpaceExploration:
     cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path(); 
       obj=DesignSpaceExploration; obj.run_analysis();\""
@@ -11705,28 +11705,36 @@ stages:
       md5: 83824dcfa3b7392dc31ec40c4d0ff9cc
       size: 29710889
   aor-results-to-latex:
-    cmd: "calkit latex from-json 'pubs/applied-ocean-research-model/numbers.json'
-      'results/Parameters/end.json' 'results/RunSingleFigFunc/end.json' 'results/Runtime/end.json'
-      'results/SweepGeoms/end.json' 'results/PtoSweep/end.json' 'results/Wecsim/end.json'
-      --output 'pubs/applied-ocean-research-model/numeric-results.tex' --command resultsAOR
-      --format-json '{\"nominalLCOE\": \"{nominalLCOE:.2f} $/kWh\", \"surgeForceFloatNominal\"\
-      : \"{surgeForceFloatNominal/1e6:.0f} MN\", \"surgeForceSparNominal\": \"{surgeForceSparNominal/1e6:.0f}
-      MN\", \"heaveForceNominal\": \"{heaveForceNominal/1e6:.0f} MN\", \"simRuntime\"\
-      : \"{simRuntime*1000:.0f} ms\", \"MEEMRuntime\": \"{pctRuntimeMEEM/100*simRuntime*1000:.0f}
-      ms\", \"meemSweepTime\": \"{geom_sweep_analysis_time/60:.0f} minutes\", \"meemSweepTimePerCombo\"\
-      : \"{geom_sweep_analysis_time/n_combos*1000:.0f} ms\", \"simRuntimeOld\": \"\
-      {simRuntimeOldSeconds*1000:.0f} ms\", \"multiplierOldRuntime\": \"{simRuntime/simRuntimeOldSeconds:.0f}\"\
-      , \"pctRuntimeMEEM\": \"{pctRuntimeMEEM:.0f}%\", \"pctRuntimeDynamics\": \"\
-      {pctRuntimeDynamics:.0f}%\", \"pctRuntimeOther\": \"{pctRuntimeOther:.0f}%\"\
-      , \"wecsimAvgPowerErrorBestCase\": \"{wecsimAvgPowerErrorBestCase:.2f}%\", \"\
-      wecsimAvgPowerErrorWorstCase\": \"{wecsimAvgPowerErrorWorstCase:.2f}%\", \"\
-      powerScaleFactor\": \"{powerScaleFactor:.2f}\", \"forceScaleFactor\": \"{forceScaleFactor:.2f}\"\
-      , \"massScaleFactor\": \"{massScaleFactor:.2f}\", \"ptoSweepMinLCOE_F_max\"\
-      : \"{ptoSweepMinLCOE_F_max/1e6:.2f} MN\", \"ptoSweepMinLCOE_P_max\": \"{ptoSweepMinLCOE_P_max/1e3:.0f}
-      kW\", \"ptoSweepMinLCOE_power\": \"{ptoSweepMinLCOE_power/1e3:.0f} kW\", \"\
-      ptoSweepMinLCOE_cost\": \"{ptoSweepMinLCOE_cost/1e6:.2f} $M\", \"ptoSweepMinLCOE_LCOE\"\
-      : \"{ptoSweepMinLCOE_LCOE:.2f} $/kWh\", \"meemSweepSize\": \"{n_combos:,}\"\
-      }'"
+    cmd: calkit latex from-json pubs/applied-ocean-research-model/numbers.json 
+      results/Parameters/end.json results/RunSingleFigFunc/end.json 
+      results/Runtime/end.json results/SweepGeoms/end.json 
+      results/PtoSweep/end.json results/Wecsim/end.json --output 
+      pubs/applied-ocean-research-model/numeric-results.tex --command resultsAOR
+      --format-base64 nominalLCOE=e25vbWluYWxMQ09FOi4yZn0gJC9rV2g= --format 
+      "surgeForceFloatNominal={surgeForceFloatNominal/1e6:.0f} MN" --format 
+      "surgeForceSparNominal={surgeForceSparNominal/1e6:.0f} MN" --format 
+      "heaveForceNominal={heaveForceNominal/1e6:.0f} MN" --format 
+      "simRuntime={simRuntime*1000:.0f} ms" --format 
+      "MEEMRuntime={pctRuntimeMEEM/100*simRuntime*1000:.0f} ms" --format 
+      "meemSweepTime={geom_sweep_analysis_time/60:.0f} minutes" --format 
+      "meemSweepTimePerCombo={geom_sweep_analysis_time/n_combos*1000:.0f} ms" 
+      --format "simRuntimeOld={simRuntimeOldSeconds*1000:.0f} ms" --format 
+      "multiplierOldRuntime={simRuntime/simRuntimeOldSeconds:.0f}" --format 
+      "pctRuntimeMEEM={pctRuntimeMEEM:.0f}%" --format 
+      "pctRuntimeDynamics={pctRuntimeDynamics:.0f}%" --format 
+      "pctRuntimeOther={pctRuntimeOther:.0f}%" --format 
+      "wecsimAvgPowerErrorBestCase={wecsimAvgPowerErrorBestCase:.2f}%" --format 
+      "wecsimAvgPowerErrorWorstCase={wecsimAvgPowerErrorWorstCase:.2f}%" 
+      --format "powerScaleFactor={powerScaleFactor:.2f}" --format 
+      "forceScaleFactor={forceScaleFactor:.2f}" --format 
+      "massScaleFactor={massScaleFactor:.2f}" --format 
+      "ptoSweepMinLCOE_F_max={ptoSweepMinLCOE_F_max/1e6:.2f} MN" --format 
+      "ptoSweepMinLCOE_P_max={ptoSweepMinLCOE_P_max/1e3:.0f} kW" --format 
+      "ptoSweepMinLCOE_power={ptoSweepMinLCOE_power/1e3:.0f} kW" --format-base64
+      ptoSweepMinLCOE_cost=e3B0b1N3ZWVwTWluTENPRV9jb3N0LzFlNjouMmZ9ICRN 
+      --format-base64 
+      ptoSweepMinLCOE_LCOE=e3B0b1N3ZWVwTWluTENPRV9MQ09FOi4yZn0gJC9rV2g= --format
+      "meemSweepSize={n_combos:,}"
     deps:
     - path: pubs/applied-ocean-research-model/numbers.json
       hash: md5
@@ -11734,32 +11742,32 @@ stages:
       size: 35
     - path: results/Parameters/end.json
       hash: md5
-      md5: 3b5782f25634b475905d9a08eef41596
+      md5: b2b9f26f2bc076a5740b57ef121cddcf
       size: 142
     - path: results/PtoSweep/end.json
       hash: md5
-      md5: c33b921373b571af42e8c872fd80fd27
-      size: 275
+      md5: 6583078adf9cb50eb893607fbecee242
+      size: 274
     - path: results/RunSingleFigFunc/end.json
       hash: md5
-      md5: dd6b501e42e21ac25c8db96556eafb2b
-      size: 332
+      md5: 05fc92e53df1c1f0465157c10e5e34ae
+      size: 333
     - path: results/Runtime/end.json
       hash: md5
-      md5: 915a31176b983157ef485c721b88662e
-      size: 216
+      md5: 1c32f5b3ea1fec68f0053ace79835457
+      size: 214
     - path: results/SweepGeoms/end.json
       hash: md5
-      md5: 5d836e7c73eef2964796e8c84cf8999b
+      md5: b66b95d6026dd3d500fa785b87ad6e0b
       size: 157
     - path: results/Wecsim/end.json
       hash: md5
-      md5: 1e46134efc6fcdab91fdd044de86d4b0
+      md5: 42ea87ebad5e2f442aca0e823b740c64
       size: 1449
     outs:
     - path: pubs/applied-ocean-research-model/numeric-results.tex
       hash: md5
-      md5: 84a0a92a0e927a4622d509b464cd3269
+      md5: 782e3e97ac73a9bb669a7fc8e2f4095c
       size: 18298
   build-AOR-paper:
     cmd: calkit latex build -e tex --no-check -r 
@@ -12286,30 +12294,10 @@ stages:
       hash: md5
       md5: 2b239e27c2b3fe0e1ff79c16314db608
       size: 47709
-    - path: mdocean/simulation/modules/OpenFLASH/pubs/JFM/zotero-meem-refs.bib
-      hash: md5
-      md5: 2b239e27c2b3fe0e1ff79c16314db608
-      size: 47709
-    - path: mdocean/simulation/modules/OpenFLASH/pubs/JFM/zotero-meem-refs.bib
-      hash: md5
-      md5: 2b239e27c2b3fe0e1ff79c16314db608
-      size: 47709
-    - path: mdocean/simulation/modules/OpenFLASH/pubs/JFM/zotero-meem-refs.bib
-      hash: md5
-      md5: 2b239e27c2b3fe0e1ff79c16314db608
-      size: 47709
     - path: pubs/shared/els-cas/cas-common.sty
       hash: md5
       md5: 33ec0c91fd7e02fb9b10c2abe8498293
       size: 76688
-    - path: pubs/shared/els-cas/cas-common.sty
-      hash: md5
-      md5: 33ec0c91fd7e02fb9b10c2abe8498293
-      size: 76688
-    - path: pubs/shared/els-cas/cas-dc.cls
-      hash: md5
-      md5: 2f95646e7b80682c76fa46acab457365
-      size: 4428
     - path: pubs/shared/els-cas/cas-dc.cls
       hash: md5
       md5: 2f95646e7b80682c76fa46acab457365
@@ -12322,26 +12310,6 @@ stages:
       hash: md5
       md5: b24eb82d1afd0a3fa7d82c6efbe1f559
       size: 28896
-    - path: pubs/shared/elsarticle-num-names.bst
-      hash: md5
-      md5: b24eb82d1afd0a3fa7d82c6efbe1f559
-      size: 28896
-    - path: pubs/shared/glossary/glossary-acronyms.tex
-      hash: md5
-      md5: 3b5ca1496a769fb51f0082cc05b46a02
-      size: 10610
-    - path: pubs/shared/glossary/glossary-acronyms.tex
-      hash: md5
-      md5: 3b5ca1496a769fb51f0082cc05b46a02
-      size: 10610
-    - path: pubs/shared/glossary/glossary-acronyms.tex
-      hash: md5
-      md5: 3b5ca1496a769fb51f0082cc05b46a02
-      size: 10610
-    - path: pubs/shared/glossary/glossary-acronyms.tex
-      hash: md5
-      md5: 3b5ca1496a769fb51f0082cc05b46a02
-      size: 10610
     - path: pubs/shared/glossary/glossary-acronyms.tex
       hash: md5
       md5: 3b5ca1496a769fb51f0082cc05b46a02
@@ -12350,38 +12318,6 @@ stages:
       hash: md5
       md5: 935e45c2bf22bedfe1525ce9e8fd8cdb
       size: 11988
-    - path: pubs/shared/glossary/glossary-setup.tex
-      hash: md5
-      md5: 935e45c2bf22bedfe1525ce9e8fd8cdb
-      size: 11988
-    - path: pubs/shared/glossary/glossary-setup.tex
-      hash: md5
-      md5: 935e45c2bf22bedfe1525ce9e8fd8cdb
-      size: 11988
-    - path: pubs/shared/glossary/glossary-setup.tex
-      hash: md5
-      md5: 935e45c2bf22bedfe1525ce9e8fd8cdb
-      size: 11988
-    - path: pubs/shared/glossary/glossary-setup.tex
-      hash: md5
-      md5: 935e45c2bf22bedfe1525ce9e8fd8cdb
-      size: 11988
-    - path: pubs/shared/glossary/glossary-symbols-shared.tex
-      hash: md5
-      md5: 0ea9cb1c6c924f65bced23c7c0b27937
-      size: 6820
-    - path: pubs/shared/glossary/glossary-symbols-shared.tex
-      hash: md5
-      md5: 0ea9cb1c6c924f65bced23c7c0b27937
-      size: 6820
-    - path: pubs/shared/glossary/glossary-symbols-shared.tex
-      hash: md5
-      md5: 0ea9cb1c6c924f65bced23c7c0b27937
-      size: 6820
-    - path: pubs/shared/glossary/glossary-symbols-shared.tex
-      hash: md5
-      md5: 0ea9cb1c6c924f65bced23c7c0b27937
-      size: 6820
     - path: pubs/shared/glossary/glossary-symbols-shared.tex
       hash: md5
       md5: 0ea9cb1c6c924f65bced23c7c0b27937
@@ -12390,22 +12326,6 @@ stages:
       hash: md5
       md5: 64b6330983ee628b4b8012622df5161c
       size: 541316
-    - path: pubs/shared/references.bib
-      hash: md5
-      md5: 64b6330983ee628b4b8012622df5161c
-      size: 541316
-    - path: pubs/shared/references.bib
-      hash: md5
-      md5: 64b6330983ee628b4b8012622df5161c
-      size: 541316
-    - path: pubs/shared/references.bib
-      hash: md5
-      md5: 64b6330983ee628b4b8012622df5161c
-      size: 541316
-    - path: pubs/shared/shared-pkg.tex
-      hash: md5
-      md5: d3c851db432d95fb3c611949d8989d62
-      size: 5853
     - path: pubs/shared/shared-pkg.tex
       hash: md5
       md5: d3c851db432d95fb3c611949d8989d62
@@ -12559,8 +12479,8 @@ stages:
       nfiles: 94
     - path: mdocean/inputs/
       hash: md5
-      md5: 35529ccc110fa1de673354ba4a265793.dir
-      size: 53196028
+      md5: 177d5a483df79bbe78a84e64da0cfa96.dir
+      size: 53188290
       nfiles: 45
     - path: mdocean/optimization/compare_run.m
       hash: md5
@@ -12695,8 +12615,8 @@ stages:
     outs:
     - path: ./mdocean/inputs/drag_integral.mat
       hash: md5
-      md5: c4ba9e76c49fef9e5ee3ba8b609c07f2
-      size: 28946759
+      md5: 90cf5f6ba085dc1f56ed4f733b050f2a
+      size: 28939023
   make-quarto-yaml:
     cmd: calkit xenv -n pubs --no-check -- python 
       pubs/defense/quarto/make_quarto_yaml.py
@@ -13011,8 +12931,8 @@ stages:
     deps:
     - path: ./mdocean/inputs/drag_integral.mat
       hash: md5
-      md5: c4ba9e76c49fef9e5ee3ba8b609c07f2
-      size: 28946759
+      md5: 90cf5f6ba085dc1f56ed4f733b050f2a
+      size: 28939023
     - path: ./mdocean/inputs/parameters.m
       hash: md5
       md5: 3feff47b0a83d3ad296a80d055e366d2
@@ -13032,8 +12952,8 @@ stages:
     outs:
     - path: ./mdocean/inputs/var_bounds.mat
       hash: md5
-      md5: 2ddbe14527264238a9d596c8e7be0e89
-      size: 4367
+      md5: 6a12e28df1c24ef2b1909e8750de9775
+      size: 4365
   mermaid-make-pdfs@mod_freq_domain_ctrl_combined:
     cmd: calkit xenv -n mermaid --no-check -- -i 
       mdocean/plots/non_matlab_figs/mod_freq_domain_ctrl_combined.mmd -o 
@@ -13259,110 +13179,110 @@ stages:
       size: 2084
     - path: mdocean/plots/non_matlab_figs/pdf/
       hash: md5
-      md5: 77060a0412a08d32f40ee22c9e7cf25f.dir
-      size: 3835410
-      nfiles: 38
+      md5: 2e2daa4bd9c8619fefc6576c1f861124.dir
+      size: 3305750
+      nfiles: 28
     - path: results/Cost/
       hash: md5
-      md5: 1a335b75141456f4627f9fb56fe4e54e.dir
-      size: 2184
-      nfiles: 4
+      md5: 2badf14efb2036a5fffbaeda363e0884.dir
+      size: 253
+      nfiles: 2
     - path: results/DampingPlateStructures/
       hash: md5
-      md5: 4ec33cb8be8d3443332c81b9b8c50513.dir
-      size: 162647
-      nfiles: 12
+      md5: 811b0d5eecc8b7f91d16f63e0202ffc7.dir
+      size: 102
+      nfiles: 1
     - path: results/DescFcns/
       hash: md5
-      md5: eebb1e61c37489f40e38ef481278e9fb.dir
-      size: 107321
-      nfiles: 12
+      md5: db2ba3afc2f73c6dc72b12a6361b139b.dir
+      size: 35323
+      nfiles: 5
     - path: results/DesignSpaceExploration/
       hash: md5
-      md5: 04cfd3852f25d5ed9a4fd8b0c081027a.dir
-      size: 66821
-      nfiles: 6
+      md5: 5414f817f9bf7bcc472213d5097608db.dir
+      size: 259
+      nfiles: 2
     - path: results/DragIntegral/
       hash: md5
-      md5: 4d173dcbc608ccfa74edf9e4d9c24ba8.dir
-      size: 1879891
-      nfiles: 13
+      md5: 08e968775e50fbe22aed6490c6cc8eeb.dir
+      size: 60
+      nfiles: 1
     - path: results/FitOlaya/
       hash: md5
-      md5: 235957bac382196e020cfd6ace731d79.dir
-      size: 2552175
-      nfiles: 107
+      md5: bba52fffcefe5118f0c90ff11c6d76e6.dir
+      size: 99
+      nfiles: 1
     - path: results/ForceSaturationFigFunc/
       hash: md5
-      md5: 28493414cf2b5edea83026fa76ac0545.dir
-      size: 81035
-      nfiles: 9
+      md5: 4f9f66498376bf1efaeb463e84c15366.dir
+      size: 350
+      nfiles: 1
     - path: results/HydroCoeffFigFunc/
       hash: md5
-      md5: 0c562457383e370c20e5df2b5512a442.dir
-      size: 63748
-      nfiles: 6
+      md5: db75fcfa5fa52d2265c080e94eb27c9a.dir
+      size: 101
+      nfiles: 1
     - path: results/Meem/
       hash: md5
-      md5: 87059190e06fc7e89f88c10edcc28c4c.dir
-      size: 267424
-      nfiles: 22
+      md5: 5bf8bd7bd24e11c79c51d216ac2823d9.dir
+      size: 97
+      nfiles: 1
     - path: results/PtoSweep/
       hash: md5
-      md5: f1a1106992d5f890a928fd9c6f115313.dir
-      size: 159560
-      nfiles: 7
+      md5: 5e70ce7a8d8fae054ce93ab9af515c19.dir
+      size: 274
+      nfiles: 1
     - path: results/QPCircles/
       hash: md5
-      md5: 4a9a35dff74de111d61cdcb06229d1e8.dir
-      size: 154854
-      nfiles: 6
+      md5: cee52129cbbb853557cde9635e002b91.dir
+      size: 91
+      nfiles: 1
     - path: results/ReadNonMatlabFigs/
       hash: md5
-      md5: 97f42e32070c222cf9f511309a0c1995.dir
-      size: 3893535
-      nfiles: 27
+      md5: 207c05147151cf3f9c4fbcd3e846c598.dir
+      size: 3268976
+      nfiles: 14
     - path: results/RunSingleFigFunc/
       hash: md5
-      md5: 418511dfc969ea2398409150885775e3.dir
-      size: 30962496
-      nfiles: 31
+      md5: 5ab5d35e95b6ef5c106e23ae511a2c33.dir
+      size: 333
+      nfiles: 1
     - path: results/Runtime/
       hash: md5
-      md5: a135f4e9408302921413503f03971088.dir
-      size: 32983243
-      nfiles: 11
+      md5: 39cf3e87bba3964b06e46eec4e1f7f65.dir
+      size: 214
+      nfiles: 1
     - path: results/Slamming/
       hash: md5
-      md5: 458142475c9b2ac901042721893a2e5b.dir
-      size: 1652417
-      nfiles: 6
+      md5: 58f5b9b4fd450cca0013a06cfdc55e4f.dir
+      size: 98
+      nfiles: 1
     - path: results/SparHydro/
       hash: md5
-      md5: 1c2b9f9e8232529f1804664a072e0b1c.dir
-      size: 33745
-      nfiles: 6
+      md5: 3773ae4c15134ce21a17b18517e95557.dir
+      size: 100
+      nfiles: 1
     - path: results/SweepGeoms/
       hash: md5
-      md5: 11589a5a4bb0ec5d8875c297d93fd8b3.dir
-      size: 163606586
-      nfiles: 29
+      md5: fc581c9bf9ddfd4c869c03bed29dae2c.dir
+      size: 157
+      nfiles: 1
     - path: results/Validation/
       hash: md5
-      md5: e819ae1de7adfebd0a787efd69ba0428.dir
-      size: 98005
-      nfiles: 8
+      md5: 47ab3fff1a451a53d650de1aa9e625ba.dir
+      size: 10055
+      nfiles: 3
     - path: results/Wecsim/
       hash: md5
-      md5: 242d76b37627309067ff43178898ba05.dir
-      size: 471487681
-      nfiles: 401
+      md5: 5b7e7bbbd91e42b229243d4bdf19c241.dir
+      size: 2652
+      nfiles: 3
     outs:
     - path: pubs/applied-ocean-research-model/figs/from-matlab/
       hash: md5
-      md5: c38c7663884e54b34faa75306e1e0049.dir
-      size: 7205895
-      nfiles: 58
+      md5: a6ae07802df7acd75dc00ceea4b1ba6d.dir
+      size: 1590342
+      nfiles: 8
     - path: pubs/applied-ocean-research-model/tables/from-matlab/
       hash: md5
       md5: 64640a658842c62e91a57b8f37fd1f12.dir
@@ -31886,3 +31806,21 @@ stages:
   merge-ours:
     cmd: bash --noprofile --norc -c "git fetch origin $UPSTREAM && git merge 
       origin/$UPSTREAM <<< \"o\""
+  pyxdsm-compile:
+    cmd: calkit latex build -e tex --no-check --output-dir 
+      mdocean/plots/non_matlab_figs/pdf/ mdocean/plots/non_matlab_figs/xdsm.tex
+    deps:
+    - path: .calkit/env-locks/tex
+      hash: md5
+      md5: 1baad93bd0a9cc150be103fe351d3c79.dir
+      size: 2136
+      nfiles: 2
+    - path: mdocean/plots/non_matlab_figs/xdsm.tex
+      hash: md5
+      md5: efd8af7ec1a0862beb2ff2c7a93d52cb
+      size: 747
+    outs:
+    - path: mdocean/plots/non_matlab_figs/pdf/xdsm.pdf
+      hash: md5
+      md5: 164a9e68d269d1c3ceea4fe779d225a0
+      size: 35216
