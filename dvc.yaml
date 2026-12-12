@@ -146,13 +146,15 @@ stages:
     desc: Automatically generated from the 'dummy' stage in calkit.yaml. Changes
       made here will be overwritten.
   svg2pdf:
-    cmd: calkit xenv -n inkscape --no-check -- inkscape ${item.name}.svg
-      --export-type=pdf --export-filename=${item.name}.pdf
+    cmd: calkit export inkscape "${item.name}.svg" -o "${item.name}.pdf" --env
+      inkscape
     deps:
-      - ./${item.name}.svg
+      - ${item.name}.svg
       - .calkit/env-locks/inkscape
     outs:
-      - ./${item.name}.pdf
+      - ${item.name}.pdf:
+          cache: true
+          persist: false
     matrix:
       name:
         - pubs/dissertation/images/neurodiversity_image
@@ -232,12 +234,6 @@ stages:
       - mdocean/plots/non_matlab_figs/mermaid/fonts/CharisSIL-Italic.ttf
       - mdocean/plots/non_matlab_figs/mermaid/fonts/CharisSIL-BoldItalic.ttf
     outs:
-      - test_charis.pdf
-      - test_charis.fig
-      - charis-test-exportgraphics.png
-      - charis-test-exportgraphics.pdf
-      - charis-print.pdf
-      - charis-opengl.pdf
       - charis.svg
     desc: Automatically generated from the 'test-charis' stage in calkit.yaml.
       Changes made here will be overwritten.
@@ -250,10 +246,6 @@ stages:
     outs: []
     matrix:
       path:
-        - test_charis.pdf
-        - charis-test-exportgraphics.pdf
-        - charis-print.pdf
-        - charis-opengl.pdf
         - charis.pdf
     desc: Automatically generated from the 'charis-pdffonts' stage in
       calkit.yaml. Changes made here will be overwritten.

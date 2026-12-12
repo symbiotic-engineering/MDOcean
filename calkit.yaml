@@ -95,11 +95,15 @@ pipeline:
     svg2pdf:
       kind: inkscape-export
       environment: inkscape
+      source_path: "{name}.svg"
       iterate_over:
         - arg_name: name
           values:
             - pubs/dissertation/images/neurodiversity_image
             - charis
+      outputs:
+        - path: "{name}.pdf"
+          storage: dvc
     mermaid-make-pdfs:
       kind: command
       environment: mermaid-w-font
