@@ -7,6 +7,7 @@ stages:
       - .calkit/env-locks/openflash-on-branch
       - .calkit/env-locks/openflash-on-main
       - .calkit/env-locks/tex
+      - .calkit/local/file-parts/calkit.yaml/pipeline.json
       - .calkit/notebooks/cleaned/analysis/convergence-results.ipynb
       - .calkit/notebooks/cleaned/analysis/low_m0_plots.ipynb
       - .calkit/notebooks/cleaned/analysis/slant_data_plots.ipynb
@@ -19,7 +20,6 @@ stages:
       - analysis/data/slants.pkl
       - analysis/data/slope-slants.pkl
       - analysis/sea-lab-utils
-      - calkit.yaml
       - dev/python/limiting-cases/low_m0.py
       - package/src
       - pubs/JFM/FLMguide.tex
@@ -138,54 +138,115 @@ stages:
     desc: Automatically generated wrapper for subproject
       'mdocean/simulation/modules/OpenFLASH'. Changes made here will be
       overwritten.
+  dummy:
+    cmd: echo "dummy"
+    deps: []
+    outs: []
+    desc: Automatically generated from the 'dummy' stage in calkit.yaml. Changes
+      made here will be overwritten.
   svg2pdf:
-    cmd: calkit xenv -n inkscape --no-check -- inkscape ${item.name}.svg
-      --export-type=pdf --export-filename=${item.name}.pdf
+    cmd: calkit export inkscape "${item.name}.svg" -o "${item.name}.pdf" --env
+      inkscape
     deps:
-      - ./${item.name}.svg
+      - ${item.name}.svg
       - .calkit/env-locks/inkscape
     outs:
-      - ./${item.name}.pdf
-    matrix:
-      name:
-        - pubs/dissertation/images/neurodiversity_image
-    desc: Automatically generated from the 'svg2pdf' stage in calkit.yaml.
-      Changes made here will be overwritten.
-  mermaid-make-pdfs:
-    cmd: calkit xenv -n mermaid --no-check -- -i
-      mdocean/plots/non_matlab_figs/${item.name}.mmd -o
-      mdocean/plots/non_matlab_figs/pdf/${item.name}.pdf -f
-    deps:
-      - mdocean/plots/non_matlab_figs/${item.name}.mmd
-      - .calkit/env-locks/mermaid
-    outs:
-      - mdocean/plots/non_matlab_figs/pdf/${item.name}.pdf
-    matrix:
-      name:
-        - taxonomy
-        - mod_freq_domain_ctrl_synthesis
-        - mod_freq_domain_ctrl_evaluation
-        - mod_freq_domain_ctrl_combined
-    desc: Automatically generated from the 'mermaid-make-pdfs' stage in
-      calkit.yaml. Changes made here will be overwritten.
-  mermaid-make-pngs:
-    cmd: calkit xenv -n mermaid --no-check -- -i
-      mdocean/plots/non_matlab_figs/${item.name}.mmd -o
-      mdocean/plots/non_matlab_figs/img/${item.name}.png
-    deps:
-      - mdocean/plots/non_matlab_figs/${item.name}.mmd
-      - .calkit/env-locks/mermaid
-    outs:
-      - mdocean/plots/non_matlab_figs/img/${item.name}.png:
+      - ${item.name}.pdf:
           cache: true
           persist: false
     matrix:
       name:
-        - taxonomy
-        - mod_freq_domain_ctrl_synthesis
-        - mod_freq_domain_ctrl_evaluation
-        - mod_freq_domain_ctrl_combined
-    desc: Automatically generated from the 'mermaid-make-pngs' stage in
+        - pubs/dissertation/images/neurodiversity_image
+        - charis
+    desc: Automatically generated from the 'svg2pdf' stage in calkit.yaml.
+      Changes made here will be overwritten.
+  mermaid-make-pdfs:
+    foreach:
+      assumptions-no-custom-style:
+        name: assumptions
+        css: no-custom-style
+      taxonomy-clear-arrowheads:
+        name: taxonomy
+        css: clear-arrowheads
+      mod_freq_domain_ctrl_synthesis-no-custom-style:
+        name: mod_freq_domain_ctrl_synthesis
+        css: no-custom-style
+      mod_freq_domain_ctrl_evaluation-no-custom-style:
+        name: mod_freq_domain_ctrl_evaluation
+        css: no-custom-style
+      mod_freq_domain_ctrl_combined-no-custom-style:
+        name: mod_freq_domain_ctrl_combined
+        css: no-custom-style
+    do:
+      cmd: calkit xenv -n mermaid-w-font --no-check -- -i
+        mdocean/plots/non_matlab_figs/mermaid/${item.name}.mmd -o
+        mdocean/plots/non_matlab_figs/pdf/${item.name}.pdf --cssFile
+        mdocean/plots/non_matlab_figs/mermaid/${item.css}.css
+      deps:
+        - mdocean/plots/non_matlab_figs/mermaid/${item.name}.mmd
+        - mdocean/plots/non_matlab_figs/mermaid/${item.css}.css
+        - .calkit/env-locks/mermaid-w-font
+      outs:
+        - mdocean/plots/non_matlab_figs/pdf/${item.name}.pdf
+      desc: Automatically generated from the 'mermaid-make-pdfs' stage in
+        calkit.yaml. Changes made here will be overwritten.
+  mermaid-make-pngs:
+    foreach:
+      assumptions-no-custom-style:
+        name: assumptions
+        css: no-custom-style
+      taxonomy-clear-arrowheads:
+        name: taxonomy
+        css: clear-arrowheads
+      mod_freq_domain_ctrl_synthesis-no-custom-style:
+        name: mod_freq_domain_ctrl_synthesis
+        css: no-custom-style
+      mod_freq_domain_ctrl_evaluation-no-custom-style:
+        name: mod_freq_domain_ctrl_evaluation
+        css: no-custom-style
+      mod_freq_domain_ctrl_combined-no-custom-style:
+        name: mod_freq_domain_ctrl_combined
+        css: no-custom-style
+    do:
+      cmd: calkit xenv -n mermaid --no-check -- -i
+        mdocean/plots/non_matlab_figs/mermaid/${item.name}.mmd -o
+        mdocean/plots/non_matlab_figs/img/${item.name}.png --cssFile
+        mdocean/plots/non_matlab_figs/mermaid/${item.css}.css
+      deps:
+        - mdocean/plots/non_matlab_figs/mermaid/${item.name}.mmd
+        - mdocean/plots/non_matlab_figs/mermaid/${item.css}.css
+        - .calkit/env-locks/mermaid
+      outs:
+        - mdocean/plots/non_matlab_figs/img/${item.name}.png:
+            cache: true
+            persist: false
+      desc: Automatically generated from the 'mermaid-make-pngs' stage in
+        calkit.yaml. Changes made here will be overwritten.
+  test-charis:
+    cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path();
+      font_Charis\""
+    deps:
+      - mdocean/plots/matlab_figs/font_Charis.m
+      - mdocean/plots/util/save_fig_with_diagnostic.m
+      - mdocean/plots/non_matlab_figs/mermaid/fonts/CharisSIL-Regular.ttf
+      - mdocean/plots/non_matlab_figs/mermaid/fonts/CharisSIL-Bold.ttf
+      - mdocean/plots/non_matlab_figs/mermaid/fonts/CharisSIL-Italic.ttf
+      - mdocean/plots/non_matlab_figs/mermaid/fonts/CharisSIL-BoldItalic.ttf
+    outs:
+      - charis.svg
+    desc: Automatically generated from the 'test-charis' stage in calkit.yaml.
+      Changes made here will be overwritten.
+  charis-pdffonts:
+    cmd: bash --noprofile --norc -c
+      "/mnt/c/Users/chess/Downloads/Release-26.09.0-0/poppler-26.09.0/Library/bin/pdffonts.exe
+      ${item.path}"
+    deps:
+      - ${item.path}
+    outs: []
+    matrix:
+      path:
+        - charis.pdf
+    desc: Automatically generated from the 'charis-pdffonts' stage in
       calkit.yaml. Changes made here will be overwritten.
   make-drag-integral:
     cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path();
@@ -636,6 +697,7 @@ stages:
       - ./mdocean/plots/matlab_figs/dynamics_results/make_slamming_plot.m
       - ./mdocean/plots/matlab_figs/dynamics_results/plot_drag_convergence.m
       - ./mdocean/plots/matlab_figs/dynamics_results/plot_drag_integral_debug.m
+      - ./mdocean/plots/matlab_figs/module_demos/MDF_vs_SAND.m
       - ./mdocean/plots/util/bluewhitered.m
       - ./mdocean/plots/util/check_fig_size.m
       - ./mdocean/plots/util/contourx.m
@@ -675,6 +737,8 @@ stages:
       - ./mdocean/simulation/simulation.m
       - results/Constraints/intermed.mat
     outs:
+      - results/Constraints/MDF_vs_SAND.pdf
+      - results/Constraints/MDF_vs_SAND.fig
       - results/Constraints/constraints.tex:
           cache: false
           persist: false
@@ -3571,6 +3635,7 @@ stages:
       - results/ReadNonMatlabFigs/taxonomy.pdf
       - results/ReadNonMatlabFigs/trapezoid.pdf
       - results/ReadNonMatlabFigs/xdsm.pdf
+      - results/ReadNonMatlabFigs/assumptions.pdf
       - results/ReadNonMatlabFigs/end.mat
       - results/ReadNonMatlabFigs/end.json:
           cache: false
@@ -5179,6 +5244,8 @@ stages:
       - results/Comparison/optimal_outputs.tex
       - results/Comparison/end.mat
       - results/Comparison/end.json
+      - results/Constraints/MDF_vs_SAND.pdf
+      - results/Constraints/MDF_vs_SAND.fig
       - results/Constraints/constraints.tex
       - results/Constraints/end.mat
       - results/Constraints/end.json
@@ -5651,6 +5718,8 @@ stages:
       - results/Comparison/optimal_outputs.tex
       - results/Comparison/end.mat
       - results/Comparison/end.json
+      - results/Constraints/MDF_vs_SAND.pdf
+      - results/Constraints/MDF_vs_SAND.fig
       - results/Constraints/constraints.tex
       - results/Constraints/end.mat
       - results/Constraints/end.json
@@ -5961,6 +6030,7 @@ stages:
       - results/ReadNonMatlabFigs/taxonomy.pdf
       - results/ReadNonMatlabFigs/trapezoid.pdf
       - results/ReadNonMatlabFigs/xdsm.pdf
+      - results/ReadNonMatlabFigs/assumptions.pdf
       - results/ReadNonMatlabFigs/end.mat
       - results/ReadNonMatlabFigs/end.json
       - results/RunSingleFigFunc/nominal_geometry_viz.pdf
@@ -6611,6 +6681,8 @@ stages:
     deps:
       - .calkit/notebooks/cleaned/results/fig_notebooks/Constraints.ipynb
       - .calkit/env-locks/pubs
+      - results/Constraints/MDF_vs_SAND.pdf
+      - results/Constraints/MDF_vs_SAND.fig
       - results/Constraints/constraints.tex
       - results/Constraints/end.mat
       - results/Constraints/end.json
@@ -7141,6 +7213,7 @@ stages:
       - results/ReadNonMatlabFigs/taxonomy.pdf
       - results/ReadNonMatlabFigs/trapezoid.pdf
       - results/ReadNonMatlabFigs/xdsm.pdf
+      - results/ReadNonMatlabFigs/assumptions.pdf
       - results/ReadNonMatlabFigs/end.mat
       - results/ReadNonMatlabFigs/end.json
     outs:
@@ -7759,28 +7832,36 @@ stages:
     desc: Automatically generated from the 'move-aor-results' stage in
       calkit.yaml. Changes made here will be overwritten.
   aor-results-to-latex:
-    cmd: "calkit latex from-json 'pubs/applied-ocean-research-model/numbers.json'
-      'results/Parameters/end.json' 'results/RunSingleFigFunc/end.json' 'results/Runtime/end.json'
-      'results/SweepGeoms/end.json' 'results/PtoSweep/end.json' 'results/Wecsim/end.json'
-      --output 'pubs/applied-ocean-research-model/numeric-results.tex' --command resultsAOR
-      --format-json '{\"nominalLCOE\": \"{nominalLCOE:.2f} $/kWh\", \"surgeForceFloatNominal\"\
-      : \"{surgeForceFloatNominal/1e6:.0f} MN\", \"surgeForceSparNominal\": \"{surgeForceSparNominal/1e6:.0f}
-      MN\", \"heaveForceNominal\": \"{heaveForceNominal/1e6:.0f} MN\", \"simRuntime\"\
-      : \"{simRuntime*1000:.0f} ms\", \"MEEMRuntime\": \"{pctRuntimeMEEM/100*simRuntime*1000:.0f}
-      ms\", \"meemSweepTime\": \"{geom_sweep_analysis_time/60:.0f} minutes\", \"meemSweepTimePerCombo\"\
-      : \"{geom_sweep_analysis_time/n_combos*1000:.0f} ms\", \"simRuntimeOld\": \"\
-      {simRuntimeOldSeconds*1000:.0f} ms\", \"multiplierOldRuntime\": \"{simRuntime/simRuntimeOldSeconds:.0f}\"\
-      , \"pctRuntimeMEEM\": \"{pctRuntimeMEEM:.0f}%\", \"pctRuntimeDynamics\": \"\
-      {pctRuntimeDynamics:.0f}%\", \"pctRuntimeOther\": \"{pctRuntimeOther:.0f}%\"\
-      , \"wecsimAvgPowerErrorBestCase\": \"{wecsimAvgPowerErrorBestCase:.2f}%\", \"\
-      wecsimAvgPowerErrorWorstCase\": \"{wecsimAvgPowerErrorWorstCase:.2f}%\", \"\
-      powerScaleFactor\": \"{powerScaleFactor:.2f}\", \"forceScaleFactor\": \"{forceScaleFactor:.2f}\"\
-      , \"massScaleFactor\": \"{massScaleFactor:.2f}\", \"ptoSweepMinLCOE_F_max\"\
-      : \"{ptoSweepMinLCOE_F_max/1e6:.2f} MN\", \"ptoSweepMinLCOE_P_max\": \"{ptoSweepMinLCOE_P_max/1e3:.0f}
-      kW\", \"ptoSweepMinLCOE_power\": \"{ptoSweepMinLCOE_power/1e3:.0f} kW\", \"\
-      ptoSweepMinLCOE_cost\": \"{ptoSweepMinLCOE_cost/1e6:.2f} $M\", \"ptoSweepMinLCOE_LCOE\"\
-      : \"{ptoSweepMinLCOE_LCOE:.2f} $/kWh\", \"meemSweepSize\": \"{n_combos:,}\"\
-      }'"
+    cmd: calkit latex from-json pubs/applied-ocean-research-model/numbers.json
+      results/Parameters/end.json results/RunSingleFigFunc/end.json
+      results/Runtime/end.json results/SweepGeoms/end.json
+      results/PtoSweep/end.json results/Wecsim/end.json --output
+      pubs/applied-ocean-research-model/numeric-results.tex --command resultsAOR
+      --format-base64 nominalLCOE=e25vbWluYWxMQ09FOi4yZn0gJC9rV2g= --format
+      "surgeForceFloatNominal={surgeForceFloatNominal/1e6:.0f} MN" --format
+      "surgeForceSparNominal={surgeForceSparNominal/1e6:.0f} MN" --format
+      "heaveForceNominal={heaveForceNominal/1e6:.0f} MN" --format
+      "simRuntime={simRuntime*1000:.0f} ms" --format
+      "MEEMRuntime={pctRuntimeMEEM/100*simRuntime*1000:.0f} ms" --format
+      "meemSweepTime={geom_sweep_analysis_time/60:.0f} minutes" --format
+      "meemSweepTimePerCombo={geom_sweep_analysis_time/n_combos*1000:.0f} ms"
+      --format "simRuntimeOld={simRuntimeOldSeconds*1000:.0f} ms" --format
+      "multiplierOldRuntime={simRuntime/simRuntimeOldSeconds:.0f}" --format
+      "pctRuntimeMEEM={pctRuntimeMEEM:.0f}%" --format
+      "pctRuntimeDynamics={pctRuntimeDynamics:.0f}%" --format
+      "pctRuntimeOther={pctRuntimeOther:.0f}%" --format
+      "wecsimAvgPowerErrorBestCase={wecsimAvgPowerErrorBestCase:.2f}%" --format
+      "wecsimAvgPowerErrorWorstCase={wecsimAvgPowerErrorWorstCase:.2f}%"
+      --format "powerScaleFactor={powerScaleFactor:.2f}" --format
+      "forceScaleFactor={forceScaleFactor:.2f}" --format
+      "massScaleFactor={massScaleFactor:.2f}" --format
+      "ptoSweepMinLCOE_F_max={ptoSweepMinLCOE_F_max/1e6:.2f} MN" --format
+      "ptoSweepMinLCOE_P_max={ptoSweepMinLCOE_P_max/1e3:.0f} kW" --format
+      "ptoSweepMinLCOE_power={ptoSweepMinLCOE_power/1e3:.0f} kW" --format-base64
+      ptoSweepMinLCOE_cost=e3B0b1N3ZWVwTWluTENPRV9jb3N0LzFlNjouMmZ9ICRN
+      --format-base64
+      ptoSweepMinLCOE_LCOE=e3B0b1N3ZWVwTWluTENPRV9MQ09FOi4yZn0gJC9rV2g= --format
+      "meemSweepSize={n_combos:,}"
     deps:
       - pubs/applied-ocean-research-model/numbers.json
       - results/Parameters/end.json
@@ -7807,53 +7888,82 @@ stages:
     desc: Automatically generated from the 'check-dup-json-keys' stage in
       calkit.yaml. Changes made here will be overwritten.
   re-results-to-latex:
-    cmd: "calkit latex from-json 'pubs/renewable-energy-mdo/numbers.json' 'results/Comparison/end.json'
-      'results/Constraints/end.json' 'results/ForceSaturationFigFunc/end.json' 'results/GradientOptimFigFunc/end.json'
-      'results/ParamSensitivities/end.json' 'results/Parameters/end.json' 'results/ParetoFigFunc/end.json'
-      'results/Runtime/end.json' 'results/RunSingleFigFunc/end.json' --output 'pubs/renewable-energy-mdo/numeric-results.tex'
-      --command resultsRE --format-json '{\"nominalLCOE\": \"{nominalLCOE:.2f} $/kWh\"\
-      , \"minLCOE\": \"{minLCOE:.2f} $/kWh\", \"powerAvgNominal\": \"{powerAvgNominal/1000:.0f}
-      kW\", \"powerMaxAtMinLCOE\": \"{powerMaxAtMinLCOE/1000:.0f} kW\", \"powerAvgAtMinLCOE\"\
-      : \"{powerAvgAtMinLCOE/1000:.0f} kW\", \"powerAvgAtMinCapex\": \"{powerAvgAtMinCapex/1000:.0f}
-      kW\", \"powerAvgMaxPower\": \"{powerAvgMaxPower/1000:.0f} kW\", \"powerBalanced\"\
-      : \"{powerBalanced/1000:.0f} kW\", \"powerWhereCusp\": \"{powerWhereCusp/1000:.0f}
-      kW\", \"powerWhereNonconvexEnds\": \"{powerWhereNonconvexEnds/1000:.0f} kW\"\
-      , \"dampingReactivePowerIntersect\": \"{dampingReactivePowerIntersect/1000:.0f}
-      kW\", \"structMassAtMinLCOE\": \"{structMassAtMinLCOE/1000:.0f} Mg\", \"DfoptMinLCOE\"\
-      : \"{DfoptMinLCOE:.1f} m\", \"forceMaxAtMinLCOE\": \"{forceMaxAtMinLCOE/1e6:.0f}
-      MN\", \"surgeForceFloatAtMinLCOE\": \"{surgeForceFloatAtMinLCOE/1e6:.0f} MN\"\
-      , \"surgeForceSparAtMinLCOE\": \"{surgeForceSparAtMinLCOE/1e6:.0f} MN\", \"\
-      surgeForceFloatNominal\": \"{surgeForceFloatNominal/1e6:.0f} MN\", \"surgeForceSparNominal\"\
-      : \"{surgeForceSparNominal/1e6:.0f} MN\", \"capexAtMinLCOE\": \"{capexAtMinLCOE/1e6:.0f}
-      $M\", \"capexDesignAtMinLCOE\": \"{capexDesignAtMinLCOE/1e6:.2f} $M\", \"capexDesignNominal\"\
-      : \"{capexDesignNominal/1e6:.2f} $M\", \"capexDesignMinCapex\": \"{capexDesignMinCapex/1e6:.2f}
-      $M\", \"capexDesignMaxPower\": \"{capexDesignMaxPower/1e6:.2f} $M\", \"simRuntime\"\
-      : \"{simRuntime*1000:.0f} ms\", \"MEEMRuntime\": \"{pctRuntimeMEEM/100*simRuntime*1000:.0f}
-      ms\", \"singleObjRuntime\": \"{singleObjRuntime/60:.1f} min\", \"paretoRuntime\"\
-      : \"{paretoRuntime/60:.0f} min\", \"gradientSensRuntime\": \"{runtime_post_optim/60:.1f}
-      min\", \"reoptimSensRuntime\": \"{runtime_re_optim/60:.0f} min\", \"pctImproveLCOEMinLCOE\"\
-      : \"{(nominalLCOE - minLCOE)/nominalLCOE*100:.0f}%\", \"pctImproveDesignCostMinLCOE\"\
-      : \"{(capexDesignNominal - capexDesignAtMinLCOE)/capexDesignNominal*100:.0f}%\"\
-      , \"pctImprovePowerMinLCOE\": \"{(powerAvgAtMinLCOE - powerAvgNominal)/powerAvgNominal*100:.0f}%\"\
-      , \"pctImproveDesignCostMinCapex\": \"{(capexDesignNominal - capexDesignMinCapex)/capexDesignNominal*100:.0f}%\"\
-      , \"pctWorsePowerMinCapex\": \"{(powerAvgNominal - powerAvgAtMinCapex)/powerAvgNominal*100:.0f}%\"\
-      , \"pctImprovePowerMaxPower\": \"{(powerAvgMaxPower - powerAvgNominal)/powerAvgNominal*100:.0f}%\"\
-      , \"pctWorseDesignCostMaxPower\": \"{(capexDesignNominal - capexDesignMaxPower)/capexDesignNominal*100:.0f}%\"\
-      , \"pctCostSavingsFromPTO\": \"{pctCostSavingsFromPTO:.0f}%\", \"lowestFmaxFactorMinLCOE\"\
-      : \"{lowestFmaxFactorMinLCOE*100:.0f}%\", \"percentParamsRightSign\": \"{percentParamsRightSign:.0f}%\"\
-      , \"percentMeanAbsErrorParamSens\": \"{percentMeanAbsErrorParamSens:.0f}%\"\
-      , \"powerLossForceSatMinLCOE\": \"{powerLossForceSatMinLCOE:.1f} W\", \"pctPowerLossForceSatMinLCOE\"\
-      : \"{pctPowerLossForceSatMinLCOE:.3f}%\", \"pctPTOSavingsForceSatMinLCOE\":
-      \"{pctPTOSavingsForceSatMinLCOE:.0f}%\", \"pctImproveLCOEForceSatMinLCOE\":
-      \"{pctImproveLCOEForceSatMinLCOE:.0f}%\", \"pctPowerGainForceSatOptMinLCOE\"\
-      : \"{pctPowerGainForceSatOptMinLCOE:.1f}%\", \"pctPTOCostIncreaseForceSatOptMinLCOE\"\
-      : \"{pctPTOCostIncreaseForceSatOptMinLCOE:.0f}%\", \"pctStructCostIncreaseForceSatOptMinLCOE\"\
-      : \"{pctStructCostIncreaseForceSatOptMinLCOE:.0f}%\", \"pctLCOEIncreaseForceSatOptMinLCOE\"\
-      : \"{pctLCOEIncreaseForceSatOptMinLCOE:.0f}%\", \"singleObjIters\": \"{singleObjIters:.0f}\"\
-      , \"singleObjFcnEvals\": \"{singleObjFcnEvals:,.0f}\", \"numReoptims\": \"{numReoptims:.0f}\"\
-      , \"paretoFcnEvals\": \"{paretoFcnEvals:,.0f}\", \"paretoPctTimeSeeds\": \"\
-      {paretoPctTimeSeeds*100:.0f}%\", \"paretoPctTimePatternSearch\": \"{paretoPctTimePatternSearch*100:.0f}%\"\
-      }'"
+    cmd: calkit latex from-json pubs/renewable-energy-mdo/numbers.json
+      results/Comparison/end.json results/Constraints/end.json
+      results/ForceSaturationFigFunc/end.json
+      results/GradientOptimFigFunc/end.json results/ParamSensitivities/end.json
+      results/Parameters/end.json results/ParetoFigFunc/end.json
+      results/Runtime/end.json results/RunSingleFigFunc/end.json --output
+      pubs/renewable-energy-mdo/numeric-results.tex --command resultsRE
+      --format-base64 nominalLCOE=e25vbWluYWxMQ09FOi4yZn0gJC9rV2g=
+      --format-base64 minLCOE=e21pbkxDT0U6LjJmfSAkL2tXaA== --format
+      "powerAvgNominal={powerAvgNominal/1000:.0f} kW" --format
+      "powerMaxAtMinLCOE={powerMaxAtMinLCOE/1000:.0f} kW" --format
+      "powerAvgAtMinLCOE={powerAvgAtMinLCOE/1000:.0f} kW" --format
+      "powerAvgAtMinCapex={powerAvgAtMinCapex/1000:.0f} kW" --format
+      "powerAvgMaxPower={powerAvgMaxPower/1000:.0f} kW" --format
+      "powerBalanced={powerBalanced/1000:.0f} kW" --format
+      "powerWhereCusp={powerWhereCusp/1000:.0f} kW" --format
+      "powerWhereNonconvexEnds={powerWhereNonconvexEnds/1000:.0f} kW" --format
+      "dampingReactivePowerIntersect={dampingReactivePowerIntersect/1000:.0f}
+      kW" --format "structMassAtMinLCOE={structMassAtMinLCOE/1000:.0f} Mg"
+      --format "DfoptMinLCOE={DfoptMinLCOE:.1f} m" --format
+      "forceMaxAtMinLCOE={forceMaxAtMinLCOE/1e6:.0f} MN" --format
+      "surgeForceFloatAtMinLCOE={surgeForceFloatAtMinLCOE/1e6:.0f} MN" --format
+      "surgeForceSparAtMinLCOE={surgeForceSparAtMinLCOE/1e6:.0f} MN" --format
+      "surgeForceFloatNominal={surgeForceFloatNominal/1e6:.0f} MN" --format
+      "surgeForceSparNominal={surgeForceSparNominal/1e6:.0f} MN" --format-base64
+      capexAtMinLCOE=e2NhcGV4QXRNaW5MQ09FLzFlNjouMGZ9ICRN --format-base64
+      capexDesignAtMinLCOE=e2NhcGV4RGVzaWduQXRNaW5MQ09FLzFlNjouMmZ9ICRN
+      --format-base64
+      capexDesignNominal=e2NhcGV4RGVzaWduTm9taW5hbC8xZTY6LjJmfSAkTQ==
+      --format-base64
+      capexDesignMinCapex=e2NhcGV4RGVzaWduTWluQ2FwZXgvMWU2Oi4yZn0gJE0=
+      --format-base64
+      capexDesignMaxPower=e2NhcGV4RGVzaWduTWF4UG93ZXIvMWU2Oi4yZn0gJE0= --format
+      "simRuntime={simRuntime*1000:.0f} ms" --format
+      "MEEMRuntime={pctRuntimeMEEM/100*simRuntime*1000:.0f} ms" --format
+      "singleObjRuntime={singleObjRuntime/60:.1f} min" --format
+      "paretoRuntime={paretoRuntime/60:.0f} min" --format
+      "gradientSensRuntime={runtime_post_optim/60:.1f} min" --format
+      "reoptimSensRuntime={runtime_re_optim/60:.0f} min" --format
+      "pctImproveLCOEMinLCOE={(nominalLCOE - minLCOE)/nominalLCOE*100:.0f}%"
+      --format "pctImproveDesignCostMinLCOE={(capexDesignNominal -
+      capexDesignAtMinLCOE)/capexDesignNominal*100:.0f}%" --format
+      "pctImprovePowerMinLCOE={(powerAvgAtMinLCOE -
+      powerAvgNominal)/powerAvgNominal*100:.0f}%" --format
+      "pctImproveDesignCostMinCapex={(capexDesignNominal -
+      capexDesignMinCapex)/capexDesignNominal*100:.0f}%" --format
+      "pctWorsePowerMinCapex={(powerAvgNominal -
+      powerAvgAtMinCapex)/powerAvgNominal*100:.0f}%" --format
+      "pctImprovePowerMaxPower={(powerAvgMaxPower -
+      powerAvgNominal)/powerAvgNominal*100:.0f}%" --format
+      "pctWorseDesignCostMaxPower={(capexDesignNominal -
+      capexDesignMaxPower)/capexDesignNominal*100:.0f}%" --format
+      "pctCostSavingsFromPTO={pctCostSavingsFromPTO:.0f}%" --format
+      "lowestFmaxFactorMinLCOE={lowestFmaxFactorMinLCOE*100:.0f}%" --format
+      "percentParamsRightSign={percentParamsRightSign:.0f}%" --format
+      "percentMeanAbsErrorParamSens={percentMeanAbsErrorParamSens:.0f}%"
+      --format "powerLossForceSatMinLCOE={powerLossForceSatMinLCOE:.1f} W"
+      --format "pctPowerLossForceSatMinLCOE={pctPowerLossForceSatMinLCOE:.3f}%"
+      --format
+      "pctPTOSavingsForceSatMinLCOE={pctPTOSavingsForceSatMinLCOE:.0f}%"
+      --format
+      "pctImproveLCOEForceSatMinLCOE={pctImproveLCOEForceSatMinLCOE:.0f}%"
+      --format
+      "pctPowerGainForceSatOptMinLCOE={pctPowerGainForceSatOptMinLCOE:.1f}%"
+      --format
+      "pctPTOCostIncreaseForceSatOptMinLCOE={pctPTOCostIncreaseForceSatOptMinLCOE:.0f}%"
+      --format
+      "pctStructCostIncreaseForceSatOptMinLCOE={pctStructCostIncreaseForceSatOptMinLCOE:.0f}%"
+      --format
+      "pctLCOEIncreaseForceSatOptMinLCOE={pctLCOEIncreaseForceSatOptMinLCOE:.0f}%"
+      --format "singleObjIters={singleObjIters:.0f}" --format
+      "singleObjFcnEvals={singleObjFcnEvals:,.0f}" --format
+      "numReoptims={numReoptims:.0f}" --format
+      "paretoFcnEvals={paretoFcnEvals:,.0f}" --format
+      "paretoPctTimeSeeds={paretoPctTimeSeeds*100:.0f}%" --format
+      "paretoPctTimePatternSearch={paretoPctTimePatternSearch*100:.0f}%"
     deps:
       - pubs/renewable-energy-mdo/numbers.json
       - results/Comparison/end.json
@@ -7919,6 +8029,14 @@ stages:
       --file-to-file
       "pubs/shared/shared-pkg.tex->pubs/renewable-energy-mdo/shared-pkg.tex"
       --file-to-file
+      "pubs/shared/figure-widths.tex->pubs/applied-ocean-research-model/figure-widths.tex"
+      --file-to-file
+      "pubs/shared/figure-widths.tex->pubs/renewable-energy-mdo/figure-widths.tex"
+      --file-to-file
+      "pubs/shared/table-column-specs.tex->pubs/applied-ocean-research-model/table-column-specs.tex"
+      --file-to-file
+      "pubs/shared/table-column-specs.tex->pubs/renewable-energy-mdo/table-column-specs.tex"
+      --file-to-file
       "pubs/shared/els-cas/cas-dc.cls->pubs/applied-ocean-research-model/cas-dc.cls"
       --file-to-file
       "pubs/shared/els-cas/cas-dc.cls->pubs/renewable-energy-mdo/cas-dc.cls"
@@ -7958,39 +8076,28 @@ stages:
       "pubs/shared/glossary/glossary-setup.tex->pubs/dissertation/glossary/glossary-setup.tex"
       --file-to-file
       "pubs/shared/glossary/glossary-setup.tex->mdocean/simulation/modules/OpenFLASH/pubs/JFM/glossary/glossary-setup.tex"
+      --file-to-file
+      "pubs/shared/glossary/no-appendix-glossary.tex->pubs/applied-ocean-research-model/glossary/no-appendix-glossary.tex"
+      --file-to-file
+      "pubs/shared/glossary/no-appendix-glossary.tex->pubs/renewable-energy-mdo/glossary/no-appendix-glossary.tex"
+      --file-to-file
+      "pubs/shared/glossary/no-appendix-glossary.tex->pubs/UMERC-2025-grid-value/glossary/no-appendix-glossary.tex"
+      --file-to-file
+      "pubs/shared/glossary/no-appendix-glossary.tex->mdocean/simulation/modules/OpenFLASH/pubs/JFM/glossary/no-appendix-glossary.tex"
     deps:
       - pubs/shared/references.bib
-      - pubs/shared/references.bib
-      - pubs/shared/references.bib
-      - pubs/shared/references.bib
-      - mdocean/simulation/modules/OpenFLASH/pubs/JFM/zotero-meem-refs.bib
-      - mdocean/simulation/modules/OpenFLASH/pubs/JFM/zotero-meem-refs.bib
-      - mdocean/simulation/modules/OpenFLASH/pubs/JFM/zotero-meem-refs.bib
       - mdocean/simulation/modules/OpenFLASH/pubs/JFM/zotero-meem-refs.bib
       - pubs/shared/elsarticle-num-names.bst
-      - pubs/shared/elsarticle-num-names.bst
       - pubs/shared/shared-pkg.tex
-      - pubs/shared/shared-pkg.tex
-      - pubs/shared/els-cas/cas-dc.cls
+      - pubs/shared/figure-widths.tex
+      - pubs/shared/table-column-specs.tex
       - pubs/shared/els-cas/cas-dc.cls
       - pubs/shared/els-cas/cas-sc.cls
       - pubs/shared/els-cas/cas-common.sty
-      - pubs/shared/els-cas/cas-common.sty
-      - pubs/shared/glossary/glossary-symbols-shared.tex
-      - pubs/shared/glossary/glossary-symbols-shared.tex
-      - pubs/shared/glossary/glossary-symbols-shared.tex
-      - pubs/shared/glossary/glossary-symbols-shared.tex
       - pubs/shared/glossary/glossary-symbols-shared.tex
       - pubs/shared/glossary/glossary-acronyms.tex
-      - pubs/shared/glossary/glossary-acronyms.tex
-      - pubs/shared/glossary/glossary-acronyms.tex
-      - pubs/shared/glossary/glossary-acronyms.tex
-      - pubs/shared/glossary/glossary-acronyms.tex
       - pubs/shared/glossary/glossary-setup.tex
-      - pubs/shared/glossary/glossary-setup.tex
-      - pubs/shared/glossary/glossary-setup.tex
-      - pubs/shared/glossary/glossary-setup.tex
-      - pubs/shared/glossary/glossary-setup.tex
+      - pubs/shared/glossary/no-appendix-glossary.tex
     outs:
       - pubs/applied-ocean-research-model/references.bib:
           cache: false
@@ -8026,6 +8133,18 @@ stages:
           cache: false
           persist: true
       - pubs/renewable-energy-mdo/shared-pkg.tex:
+          cache: false
+          persist: true
+      - pubs/applied-ocean-research-model/figure-widths.tex:
+          cache: false
+          persist: true
+      - pubs/renewable-energy-mdo/figure-widths.tex:
+          cache: false
+          persist: true
+      - pubs/applied-ocean-research-model/table-column-specs.tex:
+          cache: false
+          persist: true
+      - pubs/renewable-energy-mdo/table-column-specs.tex:
           cache: false
           persist: true
       - pubs/applied-ocean-research-model/cas-dc.cls:
@@ -8088,12 +8207,25 @@ stages:
       - mdocean/simulation/modules/OpenFLASH/pubs/JFM/glossary/glossary-setup.tex:
           cache: false
           persist: true
+      - pubs/applied-ocean-research-model/glossary/no-appendix-glossary.tex:
+          cache: false
+          persist: true
+      - pubs/renewable-energy-mdo/glossary/no-appendix-glossary.tex:
+          cache: false
+          persist: true
+      - pubs/UMERC-2025-grid-value/glossary/no-appendix-glossary.tex:
+          cache: false
+          persist: true
+      - mdocean/simulation/modules/OpenFLASH/pubs/JFM/glossary/no-appendix-glossary.tex:
+          cache: false
+          persist: true
     desc: Automatically generated from the 'copy-shared-latex' stage in
       calkit.yaml. Changes made here will be overwritten.
   paperlint-aor:
     cmd: calkit xenv -n pubs --no-check -- python
       dev/latex/Paper-Linter/paperlint.py
-      pubs/applied-ocean-research-model/main.tex --settings
+      pubs/applied-ocean-research-model/main.tex --ignore
+      pubs/applied-ocean-research-model/numeric-results.tex --settings
       dev/latex/Paper-Linter/settings.txt --params
       dev/latex/Paper-Linter/params-aor.txt
     deps:
@@ -8215,6 +8347,10 @@ stages:
       - pubs/renewable-energy-mdo/glossary/
       - pubs/renewable-energy-mdo/cas-common.sty
       - .calkit/env-locks/tex
+      - pubs/renewable-energy-mdo/cas-model2-names.bst
+      - pubs/renewable-energy-mdo/figs/methodology_flowchart_dissertation.pdf
+      - pubs/renewable-energy-mdo/figure-widths.tex
+      - pubs/renewable-energy-mdo/table-column-specs.tex
       - pubs/renewable-energy-mdo/.latexmkrc
     outs:
       - pubs/renewable-energy-mdo/mdocean.pdf
@@ -8222,6 +8358,17 @@ stages:
           cache: false
           persist: true
     desc: Automatically generated from the 'build-RE-paper' stage in
+      calkit.yaml. Changes made here will be overwritten.
+  build-AOR-review-response:
+    cmd: calkit latex build -e tex --no-check
+      pubs/applied-ocean-research-model/reviewer_response.tex
+    deps:
+      - pubs/applied-ocean-research-model/reviewer_response.tex
+      - pubs/applied-ocean-research-model/aux/main.aux
+      - .calkit/env-locks/tex
+    outs:
+      - pubs/applied-ocean-research-model/reviewer_response.pdf
+    desc: Automatically generated from the 'build-AOR-review-response' stage in
       calkit.yaml. Changes made here will be overwritten.
   build-AOR-paper:
     cmd: calkit latex build -e tex --no-check -r
@@ -8234,7 +8381,6 @@ stages:
       - pubs/applied-ocean-research-model/figs/manual/
       - pubs/applied-ocean-research-model/figs/tikz/
       - pubs/applied-ocean-research-model/tables/
-      - pubs/applied-ocean-research-model/main.tex
       - pubs/applied-ocean-research-model/numeric-results.tex
       - pubs/applied-ocean-research-model/elsarticle-num-names.bst
       - pubs/applied-ocean-research-model/references.bib
@@ -8243,8 +8389,13 @@ stages:
       - pubs/applied-ocean-research-model/shared-pkg.tex
       - pubs/applied-ocean-research-model/cas-dc.cls
       - pubs/applied-ocean-research-model/cas-common.sty
+      - pubs/applied-ocean-research-model/stars-cc-by-sa.tex
       - pubs/applied-ocean-research-model/glossary/
       - .calkit/env-locks/tex
+      - pubs/applied-ocean-research-model/appendices.tex
+      - pubs/applied-ocean-research-model/content.tex
+      - pubs/applied-ocean-research-model/figure-widths.tex
+      - pubs/applied-ocean-research-model/table-column-specs.tex
       - pubs/applied-ocean-research-model/.latexmkrc
     outs:
       - pubs/applied-ocean-research-model/main.pdf
@@ -8253,6 +8404,112 @@ stages:
           persist: true
     desc: Automatically generated from the 'build-AOR-paper' stage in
       calkit.yaml. Changes made here will be overwritten.
+  build-AOR-paper-diff-aor-submitted:
+    cmd: calkit latex diff -e tex --no-check --from aor-submitted --revision-key
+      3196d3124d09 -r pubs/applied-ocean-research-model/.latexmkrc --input
+      pubs/applied-ocean-research-model/sections/ --input
+      pubs/applied-ocean-research-model/figs/from-matlab/ --input
+      pubs/applied-ocean-research-model/figs/manual/ --input
+      pubs/applied-ocean-research-model/figs/tikz/ --input
+      pubs/applied-ocean-research-model/tables/ --input
+      pubs/applied-ocean-research-model/numeric-results.tex --input
+      pubs/applied-ocean-research-model/elsarticle-num-names.bst --input
+      pubs/applied-ocean-research-model/references.bib --input
+      pubs/applied-ocean-research-model/zotero-meem-refs.bib --input
+      pubs/applied-ocean-research-model/commands-aor.tex --input
+      pubs/applied-ocean-research-model/shared-pkg.tex --input
+      pubs/applied-ocean-research-model/cas-dc.cls --input
+      pubs/applied-ocean-research-model/cas-common.sty --input
+      pubs/applied-ocean-research-model/stars-cc-by-sa.tex --input
+      pubs/applied-ocean-research-model/glossary/ --input
+      pubs/applied-ocean-research-model/appendices.tex --input
+      pubs/applied-ocean-research-model/content.tex --input
+      pubs/applied-ocean-research-model/figure-widths.tex --input
+      pubs/applied-ocean-research-model/table-column-specs.tex --output-dir
+      .calkit/latex-diffs/aor-submitted
+      pubs/applied-ocean-research-model/main.tex
+    deps:
+      - pubs/applied-ocean-research-model/main.tex
+      - pubs/applied-ocean-research-model/sections/
+      - pubs/applied-ocean-research-model/figs/from-matlab/
+      - pubs/applied-ocean-research-model/figs/manual/
+      - pubs/applied-ocean-research-model/figs/tikz/
+      - pubs/applied-ocean-research-model/tables/
+      - pubs/applied-ocean-research-model/numeric-results.tex
+      - pubs/applied-ocean-research-model/elsarticle-num-names.bst
+      - pubs/applied-ocean-research-model/references.bib
+      - pubs/applied-ocean-research-model/zotero-meem-refs.bib
+      - pubs/applied-ocean-research-model/commands-aor.tex
+      - pubs/applied-ocean-research-model/shared-pkg.tex
+      - pubs/applied-ocean-research-model/cas-dc.cls
+      - pubs/applied-ocean-research-model/cas-common.sty
+      - pubs/applied-ocean-research-model/stars-cc-by-sa.tex
+      - pubs/applied-ocean-research-model/glossary/
+      - .calkit/env-locks/tex
+      - pubs/applied-ocean-research-model/appendices.tex
+      - pubs/applied-ocean-research-model/content.tex
+      - pubs/applied-ocean-research-model/figure-widths.tex
+      - pubs/applied-ocean-research-model/table-column-specs.tex
+      - pubs/applied-ocean-research-model/.latexmkrc
+    outs:
+      - .calkit/latex-diffs/aor-submitted/pubs/applied-ocean-research-model/main.pdf
+    desc: Automatically generated from the 'build-AOR-paper' stage in
+      calkit.yaml. Changes made here will be overwritten.
+  make-AOR-diff-manual:
+    cmd: bash --noprofile --norc -c "calkit latex diff -e tex --no-check --from
+      ac5af6bc652a9390e5cb68043b6a4b6ad7c7aa2a --to HEAD --revision-key
+      ecd622a0fa34..522308fb4033 -r pubs/applied-ocean-research-model/.latexmkrc
+      --input pubs/applied-ocean-research-model/sections/ --input
+      pubs/applied-ocean-research-model/figs/from-matlab/ --input
+      pubs/applied-ocean-research-model/figs/manual/ --input
+      pubs/applied-ocean-research-model/figs/tikz/ --input
+      pubs/applied-ocean-research-model/tables/ --input
+      pubs/applied-ocean-research-model/numeric-results.tex --input
+      pubs/applied-ocean-research-model/elsarticle-num-names.bst --input
+      pubs/applied-ocean-research-model/references.bib --input
+      pubs/applied-ocean-research-model/zotero-meem-refs.bib --input
+      pubs/applied-ocean-research-model/commands-aor.tex --input
+      pubs/applied-ocean-research-model/shared-pkg.tex --input
+      pubs/applied-ocean-research-model/cas-dc.cls --input
+      pubs/applied-ocean-research-model/cas-common.sty --input
+      pubs/applied-ocean-research-model/stars-cc-by-sa.tex --input
+      pubs/applied-ocean-research-model/glossary/ --output-dir
+      .calkit/latex-diffs/aor-submitted
+      pubs/applied-ocean-research-model/main.tex --keep-tex ; tail -n +3
+      pubs/applied-ocean-research-model/main-diff.tex | python
+      dev/latex/latexdiff/glossary-latexdiff-filter.py >
+      pubs/applied-ocean-research-model/main-diff-manual.tex"
+    deps: []
+    outs: []
+    desc: Automatically generated from the 'make-AOR-diff-manual' stage in
+      calkit.yaml. Changes made here will be overwritten.
+  build-AOR-paper-diff-manual:
+    cmd: calkit latex build -e tex --no-check -r
+      pubs/applied-ocean-research-model/.latexmkrc
+      pubs/applied-ocean-research-model/main-diff-manual.tex
+    deps:
+      - pubs/applied-ocean-research-model/main-diff-manual.tex
+      - pubs/applied-ocean-research-model/sections/
+      - pubs/applied-ocean-research-model/figs/from-matlab/
+      - pubs/applied-ocean-research-model/figs/manual/
+      - pubs/applied-ocean-research-model/figs/tikz/
+      - pubs/applied-ocean-research-model/tables/
+      - pubs/applied-ocean-research-model/numeric-results.tex
+      - pubs/applied-ocean-research-model/elsarticle-num-names.bst
+      - pubs/applied-ocean-research-model/references.bib
+      - pubs/applied-ocean-research-model/zotero-meem-refs.bib
+      - pubs/applied-ocean-research-model/commands-aor.tex
+      - pubs/applied-ocean-research-model/shared-pkg.tex
+      - pubs/applied-ocean-research-model/cas-dc.cls
+      - pubs/applied-ocean-research-model/cas-common.sty
+      - pubs/applied-ocean-research-model/stars-cc-by-sa.tex
+      - pubs/applied-ocean-research-model/glossary/
+      - .calkit/env-locks/tex
+      - pubs/applied-ocean-research-model/.latexmkrc
+    outs:
+      - pubs/applied-ocean-research-model/main-diff-manual.pdf
+    desc: Automatically generated from the 'build-AOR-paper-diff-manual' stage
+      in calkit.yaml. Changes made here will be overwritten.
   build-UMERC-paper:
     cmd: calkit latex build -e tex --no-check --aux-dir
       pubs/UMERC-2025-grid-value/aux/
@@ -8289,6 +8546,7 @@ stages:
       - pubs/applied-ocean-research-model/tables/
       - pubs/applied-ocean-research-model/appendices.tex
       - pubs/applied-ocean-research-model/commands-aor.tex
+      - pubs/applied-ocean-research-model/stars-cc-by-sa.tex
       - pubs/renewable-energy-mdo/numeric-results.tex
       - pubs/renewable-energy-mdo/sections/
       - pubs/renewable-energy-mdo/figs/
@@ -8309,13 +8567,62 @@ stages:
       - mdocean/simulation/modules/OpenFLASH/pubs/JFM/jfm.bib
       - mdocean/simulation/modules/OpenFLASH/pubs/JFM/zotero-meem-refs.bib
       - .calkit/env-locks/tex
-      - pubs/dissertation/.latexmkrc
+      - mdocean/simulation/modules/OpenFLASH/pubs/JFM/glossary/glossary-symbols-jfm.tex
     outs:
       - pubs/dissertation/sampleThesis.pdf
       - pubs/dissertation/aux/:
           cache: true
           persist: true
     desc: Automatically generated from the 'build-dissertation' stage in
+      calkit.yaml. Changes made here will be overwritten.
+  get-aor-latexdiff-dvc-deps:
+    cmd: calkit xenv -n yq-conda --no-check -- bash --noprofile --norc -c "bash
+      dev/latex/latexdiff/get-aor-latexdiff-dvc-deps.sh aor-submitted HEAD"
+    deps:
+      - dev/latex/latexdiff/get-aor-latexdiff-dvc-deps.sh
+      - .calkit/env-locks/yq-conda
+    outs:
+      - dev/latex/latexdiff/aor-latexdiff-dvc-deps.json:
+          cache: false
+          persist: false
+    desc: Automatically generated from the 'get-aor-latexdiff-dvc-deps' stage in
+      calkit.yaml. Changes made here will be overwritten.
+  make-aor-latexdiff:
+    cmd: calkit xenv -n tex --no-check -- bash --noprofile --norc -c "rm -rf
+      git-latexdiff.* && DVC_REPO_ROOT=\"/work\"
+      DVC_CACHE_DIR=\"/work/.dvc/cache\"
+      DVC_DEPS_JSON=\"/work/dev/latex/latexdiff/aor-latexdiff-dvc-deps.json\"
+      git latexdiff --no-view --tmpdirprefix . --main
+      pubs/applied-ocean-research-model/main.tex --whole-tree
+      --ignore-latex-errors --latexmk --latexpand --makeatletter
+      --graphics-markup=both --filter
+      'dev/latex/latexdiff/latexdiff-link-figs.sh' --prepare 'python3
+      ../new/dev/latex/latexdiff/latexdiff-prepare.py' -o
+      pubs/applied-ocean-research-model/main-diff.pdf aor-submitted -- <
+      /dev/null"
+    deps:
+      - pubs/applied-ocean-research-model/sections/
+      - pubs/applied-ocean-research-model/figs/from-matlab/
+      - pubs/applied-ocean-research-model/figs/manual/
+      - pubs/applied-ocean-research-model/figs/tikz/
+      - pubs/applied-ocean-research-model/tables/
+      - pubs/applied-ocean-research-model/main.tex
+      - pubs/applied-ocean-research-model/numeric-results.tex
+      - pubs/applied-ocean-research-model/elsarticle-num-names.bst
+      - pubs/applied-ocean-research-model/references.bib
+      - pubs/applied-ocean-research-model/zotero-meem-refs.bib
+      - pubs/applied-ocean-research-model/commands-aor.tex
+      - pubs/applied-ocean-research-model/shared-pkg.tex
+      - pubs/applied-ocean-research-model/cas-dc.cls
+      - pubs/applied-ocean-research-model/cas-common.sty
+      - pubs/applied-ocean-research-model/.latexmkrc
+      - dev/latex/latexdiff/latexdiff-link-figs.sh
+      - dev/latex/latexdiff/latexdiff-prepare.py
+      - dev/latex/latexdiff/aor-latexdiff-dvc-deps.json
+      - .calkit/env-locks/tex
+    outs:
+      - pubs/applied-ocean-research-model/main-diff.pdf
+    desc: Automatically generated from the 'make-aor-latexdiff' stage in
       calkit.yaml. Changes made here will be overwritten.
   view-aor-figs:
     cmd: calkit nb execute --environment pubs --no-check
@@ -8450,30 +8757,17 @@ stages:
       - pubs/defense/quarto/slides_files/
     desc: Automatically generated from the 'render-quarto-html' stage in
       calkit.yaml. Changes made here will be overwritten.
-  render-quarto-pdf:
-    cmd: calkit xenv -n playwright --no-check -- bash --noprofile --norc -c
-      "python pubs/defense/quarto/html_to_pdf.py"
-    deps:
-      - pubs/defense/quarto/slides.html
-      - pubs/defense/quarto/html_to_pdf.py
-      - .calkit/env-locks/playwright
-    outs:
-      - pubs/defense/quarto/slides.pdf:
-          cache: true
-          persist: false
-    desc: Automatically generated from the 'render-quarto-pdf' stage in
-      calkit.yaml. Changes made here will be overwritten.
   merge-ours:
-    cmd: bash --noprofile --norc -c "git fetch origin $UPSTREAM && git merge
-      origin/$UPSTREAM <<< \"o\""
-    deps: []
+    cmd: bash --noprofile --norc .calkit/stage-commands/merge-ours.sh
+    deps:
+      - .calkit/stage-commands/merge-ours.sh
     outs: []
     desc: Automatically generated from the 'merge-ours' stage in calkit.yaml.
       Changes made here will be overwritten.
   merge-theirs:
-    cmd: bash --noprofile --norc -c "git fetch origin $UPSTREAM && git merge
-      origin/$UPSTREAM <<< \"t\""
-    deps: []
+    cmd: bash --noprofile --norc .calkit/stage-commands/merge-theirs.sh
+    deps:
+      - .calkit/stage-commands/merge-theirs.sh
     outs: []
     desc: Automatically generated from the 'merge-theirs' stage in calkit.yaml.
       Changes made here will be overwritten.

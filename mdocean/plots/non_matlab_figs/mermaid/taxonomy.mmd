@@ -1,11 +1,15 @@
-%%{init: {
-  "flowchart": {
-    "curve": "linear"
-    },
-  "themeVariables": {
-    "fontSize": "48px"
-  }
-}}%%
+---
+config:
+  theme: base
+  themeVariables:
+    fontSize: "48px"
+    fontFamily: '"CharisSIL", serif'
+  flowchart:
+    curve: linear
+    pointEnd:
+      stroke: "#fff"
+      fill: "#fff"
+---
 flowchart TB
     Parent["WEC Modeling Choices"]
 
@@ -27,11 +31,11 @@ flowchart TB
 subgraph device[" "]
     Device["Device type"]
 
-    PA["N-PA: N-body point absorber"] --> Device
+    PA["N-PA: \nN-body point absorber"] --> Device
     ATN["ATN: Attenuator"] --> Device
     TRM["TRM: Terminator"] --> Device
     OSW["OSW: Oscillating surge WEC"] --> Device
-    OTP["OTP: Overtopping"] --> Device
+    OTP["OTP: Over-topping"] --> Device
     OWC["OWC: Oscillating  water column"] --> Device
 end
 
@@ -39,16 +43,16 @@ end
 subgraph mooring[" "]
     Mooring["Mooring"]
 
-    Mooring --> DYN["DY: mooring dynamics"]
-    Mooring --> DES["DE: mooring physical design"]
+    Mooring --> DYN["DY: Mooring dynamics"]
+    Mooring --> DES["DE: Mooring physical design"]
 end
 
 %% powertrain
 subgraph pto[" "]
     PTO["Power take-off"]
 
-    PTO --> EFF["EF: efficiency only"]
-    PTO --> PTODYN["DY: dynamics"]
+    PTO --> EFF["EF: Efficiency only"]
+    PTO --> PTODYN["DY: Dynamics"]
 end
 
 %% HYDRODYNAMICS (top subgraph, arrows corrected upward)
@@ -56,28 +60,28 @@ subgraph H[" "]
     ChildA["Hydrodynamics"]
 
     B1["Linear potential flow"] --> ChildA
-    B3["Nonlinear forces"] --> ChildA
+    B3["Nonlin. forces"] --> ChildA
 
     BEM["BEM: Boundary element method"] --> B1
     MEEM["MEEM: Matched eigenfunction expansion method"] --> B1
-    ALG["ALG: Algebraic approximation"] --> B1
+    ALG["ALG: Algebraic approx."] --> B1
     FIT["FIT: Fit to data"] --> B1
 
-    CFD["CFD: Computational fluid dynamics"] --> B3
+    CFD["CFD: Comp. fluid dynamics"] --> B3
     M["M: Morison strip theory"] --> B3
     Q["Q: Quadratic drag"] --> B3
     LD["LD: Linear drag"] --> B3
     DF["DF: Describing function drag"] --> B3
-    NPF["NPF: Nonlinear potential flow"] --> B3
+    NPF["NPF: Nonlin. potential flow"] --> B3
 end
 
 %% DYNAMICS (top subgraph, arrows corrected upward)
 subgraph DY[" "]
     ChildB["Dynamics"]
 
-    ChildB --> A1["F: Frequency domain"]
+    ChildB --> A1["F: Freq. domain"]
     ChildB --> A2["T: Time domain"]
-    ChildB --> Fplus["F+: Frequency domain extension"]
+    ChildB --> Fplus["F+: Freq. domain extension"]
     ChildB --> A4["PS: Pseudo-spectral"]
 end
 
@@ -85,10 +89,10 @@ end
 subgraph C[" "]
     Controls["Controls"]
     
-    Controls --> CPI["P/PI: Proportional Integral"] 
+    Controls --> CPI["P/PI: Proport. Integral"] 
     Controls --> Pplus["P/PI+: P/PI with constraints"]
-    Controls --> NL["NL: Nonlinear structured"]
-    Controls --> US["US: Nonlinear unstructured"]
+    Controls --> NL["NL: Nonlin. structured"]
+    Controls --> US["US: Nonlin. unstructured"]
 end
 
 %% STRUCTURES (bottom subgraph, flow top-to-bottom)
@@ -116,7 +120,7 @@ subgraph SS[" "]
 
     ChildE --> REG["REG: Regular waves"]
     ChildE --> IRR["IRR: Irregular spectrum"]
-    ChildE --> JOINT["REG+/IRR+: wave probabilities"]
+    ChildE --> JOINT["REG+/IRR+: Wave probabilities"]
     ChildE --> STO["STO: Storm"]
 end
 

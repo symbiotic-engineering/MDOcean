@@ -2,6 +2,7 @@
 \usepackage{amssymb}
 \usepackage{soul}       % for highlighting text with \hl 
 \usepackage{multirow}   % for multi row/col tables
+\usepackage{multicol}
 \usepackage{tikz}
 \usepackage{array}      % required for text wrapping in tables
 \usepackage{pdflscape}  % for landscape table
@@ -79,22 +80,28 @@
 \usepackage{cleveref}
 
 % glossary - must come after hyperref
-\usepackage[nopostdot,automake,acronym,abbreviations,symbols,nogroupskip,toc=false,sanitizesort=false,section=subsection]{glossaries-extra}
+% the shell escape conditional is because arxiv disables shell escape, so automake will fail
+\ifnum\pdfshellescape>0
+    \usepackage[nopostdot,automake,nogroupskip,nomain,acronym,toc=false,sanitizesort=false,section=subsection]{glossaries-extra}
+    % patch to fix quoting of makeindex command from glossaries automake when auxdir is used
+  \makeatletter
+  \ExplSyntaxOn
+  \cs_set:Npn \@gls@run@output@file #1
+    {
+      \glsquote
+        { \l_glossaries_output_dir_tl / #1 }
+    }
+  \ExplSyntaxOff
+  \makeatother
+\else
+    \usepackage[nopostdot         ,nogroupskip,nomain,acronym,toc=false,sanitizesort=false,section=subsection]{glossaries-extra}
+\fi
 \usepackage{morewrites}
+\usepackage{glossary-mcols}
 \input{glossary/glossary-setup.tex}
 
 \newcommand*\rot{\rotatebox{90}} % for rotated table headers
 \newcommand{\phant}{\vphantom{\frac{-1}{\rho_M/\rho_w - 1}}} % to make inequality stacks the right height
-
-\newcommand{\summarytexcount}[1]{\textbf{Word Count}
-  \immediate\write18{texcount -nosub -inc -sum=[1,0,0,0,0,0,0] -q -brief -template="{title}:\\n   {sum} words, {float} figs/tables, {dsmath} full equations, {inline} inline equations.\\n" #1.tex > #1.wcsum }%
-  \verbatiminput{#1.wcsum}%
-}
-
-\newcommand{\detailtexcount}[2]{\textbf{Section Breakdown #1}
-  \immediate\write18{texcount -sub=#2 -inc -sum=[1,1,1,0,0,0,0] -q -brief -template="{SUB?{title}:\\n {sum} words, {float} figs/tables, {dsmath} full equations, {inline} inline equations.\\n?SUB}\\n" #1.tex > #1.wcdetail }%
-  \verbatiminput{#1.wcdetail}
-}%
 
 \def\fillandplacepagenumber{% for landscape page numbers
  \par\thispagestyle{empty}%
@@ -171,18 +178,18 @@
 \makeatother
 
 % references to appendix sections should be called "appendix" instead of "section"
-\AddToHook{cmd/appendices/before}{%
-  \crefalias{section}{suppsec}%
-  \crefalias{subsection}{suppsec}
-  \crefalias{subsubsection}{suppsec}
-  \crefalias{chapter}{suppsec}
-}
-\AddToHook{cmd/subappendices/before}{%
-  \crefalias{section}{suppsec}%
-  \crefalias{subsection}{suppsec}
-  \crefalias{subsubsection}{suppsec}
-  \crefalias{chapter}{suppsec}
-}
+% \AddToHook{cmd/appendices/before}{%
+%   \crefalias{section}{suppsec}%
+%   \crefalias{subsection}{suppsec}
+%   \crefalias{subsubsection}{suppsec}
+%   \crefalias{chapter}{suppsec}
+% }
+% \AddToHook{cmd/subappendices/before}{%
+%   \crefalias{section}{suppsec}%
+%   \crefalias{subsection}{suppsec}
+%   \crefalias{subsubsection}{suppsec}
+%   \crefalias{chapter}{suppsec}
+% }
 \crefname{suppsec}{appendix}{appendices}
 
 
