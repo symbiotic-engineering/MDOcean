@@ -17,6 +17,6 @@ drawnow;
 gca().FontName
 save_fig_with_diagnostic(f, 'test_charis')
 
-print(gcf, 'charis.svg', '-dsvg');
+print(gcf, 'charis.svg', '-dsvg', '-painters');
 
 disp("test_charis.m complete")
