@@ -70,6 +70,13 @@ requirements:
     check_command: |
       ./mymatlab "java.awt.GraphicsEnvironment.getLocalGraphicsEnvironment().getAvailableFontFamilyNames()" | grep -i charis
     description: Install Charis SIL font to matlab
+  - kind: setup
+    name: github-cli-login
+    setup_command: |
+      gh auth login && export GITHUB_TOKEN=$(gh auth token)
+    check_command: |
+      bash --noprofile --norc -c "gh auth status"
+
   # - matlab
 env_vars:
   QT_QPA_PLATFORM: offscreen

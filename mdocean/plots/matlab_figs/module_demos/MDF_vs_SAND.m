@@ -7,7 +7,7 @@ function fig = MDF_vs_SAND()
     [t_dynam_over_t_other_mesh, factor_mesh] = meshgrid(t_dynam_over_t_other, factor);
 
     fig = figure;
-    t = tiledchartlayout(length(N_dyn_vec), length(N_mdf_vec));
+    t = tiledlayout(length(N_dyn_vec), length(N_mdf_vec));
 
     for i_Ndyn = 1:length(N_dyn_vec)
       for i_Nmdf = 1:length(N_mdf_vec)
@@ -19,7 +19,7 @@ function fig = MDF_vs_SAND()
 
         N_sand_mesh = N_sand_min + factor_mesh * (N_sand_max - N_sand_min);
         
-        t_mdf_over_t_sand_mesh = N_mdf ./ N_sand_mesh * (N_dyn * t_dynam_over_t_other_mesh + 1) ./ (t_dynam_over_t_other_mesh + 1);
+        t_mdf_over_t_sand_mesh = N_mdf ./ N_sand_mesh .* (N_dyn * t_dynam_over_t_other_mesh + 1) ./ (t_dynam_over_t_other_mesh + 1);
 
         t_dynam_over_t_total_mesh = 1./(1+ 1./t_dynam_over_t_other_mesh);
         nexttile;
@@ -36,5 +36,5 @@ function fig = MDF_vs_SAND()
 
     cb = colorbar;
     colormap(bluewhitered)
-    cb.Layout.Tile = 'eastoutside';
+    cb.Layout.Tile = 'east';
 end
