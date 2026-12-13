@@ -58,74 +58,75 @@ figs_in_AOR = cell([1,num_figs_AOR]);
 % 1: introduction
 figs_in_AOR{1}  = 'ReadNonMatlabFigs.taxonomy';
 % 2: model structure
-figs_in_AOR{2}  = 'ReadNonMatlabFigs.xdsm';
-figs_in_AOR{3}  = 'ReadNonMatlabFigs.control_analysis_flowcharts';
+figs_in_AOR{2}  = 'ReadNonMatlabFigs.two_port_dimension_coeff_chain';
+figs_in_AOR{3}  = 'ReadNonMatlabFigs.xdsm';
+figs_in_AOR{4}  = 'ReadNonMatlabFigs.control_analysis_flowcharts';
 % 3: module details
-figs_in_AOR{4}  = 'ReadNonMatlabFigs.dimensions';
-figs_in_AOR{5}  = 'ReadNonMatlabFigs.MEEM_geometry';
-figs_in_AOR{6}  = 'ReadNonMatlabFigs.assumptions';
-figs_in_AOR{7}  = 'ReadNonMatlabFigs.control_method_venn_diagram';
-figs_in_AOR{8}  = 'ReadNonMatlabFigs.mod_freq_domain_ctrl_synthesis';
-figs_in_AOR{9}  = 'ReadNonMatlabFigs.circuit_intrinsic';
-figs_in_AOR{10}  = 'DescFcns.saturation_desc_fcn'; % subfig (a), combined with {50}
-figs_in_AOR{11}  = 'RunSingleFigFunc.nominal_power_matrix';
-figs_in_AOR{12}  = 'ReadNonMatlabFigs.FBD';
+figs_in_AOR{5}  = 'ReadNonMatlabFigs.dimensions';
+figs_in_AOR{6}  = 'ReadNonMatlabFigs.MEEM_geometry';
+figs_in_AOR{7}  = 'ReadNonMatlabFigs.assumptions';
+figs_in_AOR{8}  = 'ReadNonMatlabFigs.control_method_venn_diagram';
+figs_in_AOR{9}  = 'ReadNonMatlabFigs.mod_freq_domain_ctrl_synthesis';
+figs_in_AOR{10}  = 'ReadNonMatlabFigs.circuit_intrinsic';
+figs_in_AOR{11}  = 'DescFcns.saturation_desc_fcn'; % subfig (a), combined with {50}
+figs_in_AOR{12}  = 'RunSingleFigFunc.nominal_power_matrix';
+figs_in_AOR{13}  = 'ReadNonMatlabFigs.FBD';
 % 4: validation and benchmarking
-figs_in_AOR{13} = 'Wecsim.wecsim_wcsm_multi__histogram';
-figs_in_AOR{14} = 'Runtime.sim_runtime';
-figs_in_AOR{15} = 'Runtime.hydro_runtime_logscale';
-figs_in_AOR{16} = 'Runtime.dynamics_runtime';
+figs_in_AOR{14} = 'Wecsim.wecsim_wcsm_multi__histogram';
+figs_in_AOR{15} = 'Runtime.sim_runtime';
+figs_in_AOR{16} = 'Runtime.hydro_runtime_logscale';
+figs_in_AOR{17} = 'Runtime.dynamics_runtime';
 % 5: insights and discussion
-figs_in_AOR{17} = 'SweepGeoms.sweep_geoms_line'; % subfig (a), combined with {51}
-figs_in_AOR{18} = 'SweepGeoms.sweep_geoms_pareto_nondim';
-figs_in_AOR{19} = 'DampingPlateStructures.damping_plate_aspect_ratio';
-figs_in_AOR{20} = 'ForceSaturationFigFunc.power_force_sensitivity';
-figs_in_AOR{21} = 'PtoSweep.pto_sweep';
-figs_in_AOR{22} = 'DesignSpaceExploration.experiments_ratios';
-figs_in_AOR{23} = 'RunSingleFigFunc.nominal_power_matrix';
+figs_in_AOR{18} = 'SweepGeoms.sweep_geoms_line'; % subfig (a), combined with {52}
+figs_in_AOR{19} = 'SweepGeoms.sweep_geoms_pareto_nondim';
+figs_in_AOR{20} = 'DampingPlateStructures.damping_plate_aspect_ratio';
+figs_in_AOR{21} = 'ForceSaturationFigFunc.power_force_sensitivity';
+figs_in_AOR{22} = 'PtoSweep.pto_sweep';
+figs_in_AOR{23} = 'DesignSpaceExploration.experiments_ratios';
+figs_in_AOR{24} = 'RunSingleFigFunc.nominal_power_matrix';
 % appendix A - hydro
-figs_in_AOR{24} = 'ReadNonMatlabFigs.meem_dims';
-figs_in_AOR{25} = 'Meem.meem_sparsity';
-figs_in_AOR{26} = 'Meem.meem_validation';
-figs_in_AOR{27} = 'Meem.meem_matching';
-figs_in_AOR{28} = 'Meem.meem_convergence_vs_omega';
-figs_in_AOR{29} = 'Meem.asymptotic_b_vector';
-figs_in_AOR{30} = 'FitOlaya.case4_v1_auto_case2_overlay_loglog_khRxRpa2b_fv1';
+figs_in_AOR{25} = 'ReadNonMatlabFigs.meem_dims';
+figs_in_AOR{26} = 'Meem.meem_sparsity';
+figs_in_AOR{27} = 'Meem.meem_validation';
+figs_in_AOR{28} = 'Meem.meem_matching';
+figs_in_AOR{29} = 'Meem.meem_convergence_vs_omega';
+figs_in_AOR{30} = 'Meem.asymptotic_b_vector';
+figs_in_AOR{31} = 'FitOlaya.case4_v1_auto_case2_overlay_loglog_khRxRpa2b_fv1';
 % appendix B - dynamics (PTO kinematics, PTO circuit, QP, drag, slamming, WECSim)
-figs_in_AOR{31} = 'ReadNonMatlabFigs.circuit_kinematics';
-figs_in_AOR{32} = 'ReadNonMatlabFigs.circuit_pto';
-figs_in_AOR{33} = 'QPCircles.qp_circles';
-figs_in_AOR{34} = 'DragIntegral.drag_integral_B';     % subfig (a), combined with {52},{53}
-figs_in_AOR{35} = 'Slamming.slamming_amplitude';
-figs_in_AOR{36} = 'RunSingleFigFunc.slamming_model_comparison_float';
-figs_in_AOR{37} = 'Wecsim.wecsim_wcsm_multi_drag_off_meem_off__power_mech_unsat'; % subfig, combined with {54},{55},{56}
-figs_in_AOR{38} = 'Wecsim.wecsim_wcsm_multi_drag_on_meem_off__float_drag_force_fund'; % subfig, combined with {57},{58},{59}
-figs_in_AOR{39} = 'Wecsim.position_THD_contour';
-figs_in_AOR{40} = 'Wecsim.drag_force_desc_fcn';
-figs_in_AOR{41} = 'Wecsim.wecsim_rpt_multi_drag_on_meem_on__power_mech_unsat';
+figs_in_AOR{32} = 'ReadNonMatlabFigs.circuit_kinematics';
+figs_in_AOR{33} = 'ReadNonMatlabFigs.circuit_pto';
+figs_in_AOR{34} = 'QPCircles.qp_circles';
+figs_in_AOR{35} = 'DragIntegral.drag_integral_B';     % subfig (a), combined with {53},{54}
+figs_in_AOR{36} = 'Slamming.slamming_amplitude';
+figs_in_AOR{37} = 'RunSingleFigFunc.slamming_model_comparison_float';
+figs_in_AOR{38} = 'Wecsim.wecsim_wcsm_multi_drag_off_meem_off__power_mech_unsat'; % subfig, combined with {55},{56},{57}
+figs_in_AOR{39} = 'Wecsim.wecsim_wcsm_multi_drag_on_meem_off__float_drag_force_fund'; % subfig, combined with {58},{59},{60}
+figs_in_AOR{40} = 'Wecsim.position_THD_contour';
+figs_in_AOR{41} = 'Wecsim.drag_force_desc_fcn';
+figs_in_AOR{42} = 'Wecsim.wecsim_rpt_multi_drag_on_meem_on__power_mech_unsat';
 % appendix C - economic validation
-figs_in_AOR{42} = 'Validation.cost_vs_N_WEC';
+figs_in_AOR{43} = 'Validation.cost_vs_N_WEC';
 % appendix D - structures
-figs_in_AOR{43} = 'ReadNonMatlabFigs.equivalent_stiffness';
-figs_in_AOR{44} = 'ReadNonMatlabFigs.trapezoid';
-figs_in_AOR{45} = 'ReadNonMatlabFigs.damping_plate_flowchart';
-figs_in_AOR{46} = 'DampingPlateStructures.damping_plate_moment';  % subfig (a), combined with {60}
+figs_in_AOR{44} = 'ReadNonMatlabFigs.equivalent_stiffness';
+figs_in_AOR{45} = 'ReadNonMatlabFigs.trapezoid';
+figs_in_AOR{46} = 'ReadNonMatlabFigs.damping_plate_flowchart';
+figs_in_AOR{47} = 'DampingPlateStructures.damping_plate_moment';  % subfig (a), combined with {61}
 % graphical abstract (unnumbered so at the end)
-figs_in_AOR{47} = 'ReadNonMatlabFigs.graphical_abstract_modeling';
+figs_in_AOR{48} = 'ReadNonMatlabFigs.graphical_abstract_modeling';
 % extra subplot entries (additional MATLAB outputs for multi-panel figures)
-figs_in_AOR{48} = 'ReadNonMatlabFigs.mod_freq_domain_ctrl_evaluation'; % fig 9 subfig (b)
-figs_in_AOR{49} = 'ReadNonMatlabFigs.mod_freq_domain_ctrl_combined'; % fig 9 subfig (c)
-figs_in_AOR{50} = 'DescFcns.drag_desc_fcn';                         % fig 10 subfig (b)
-figs_in_AOR{51} = 'SweepGeoms.sweep_geoms_line_cwr_sa';                 % fig 17 subfig (b)
-figs_in_AOR{52} = 'DragIntegral.drag_integral_G_m';                  % fig 34 subfig (b)
-figs_in_AOR{53} = 'DragIntegral.drag_integral_G_p';                  % fig 34 subfig (c)
-figs_in_AOR{54} = 'Wecsim.wecsim_wcsm_multi_drag_on_meem_off__power_mech_unsat';  % fig 37 subfig
-figs_in_AOR{55} = 'Wecsim.wecsim_wcsm_multi_drag_off_meem_on__power_mech_unsat';  % fig 37 subfig
-figs_in_AOR{56} = 'Wecsim.wecsim_wcsm_multi_drag_on_meem_on__power_mech_unsat';   % fig 37 subfig
-figs_in_AOR{57} = 'Wecsim.wecsim_wcsm_multi_drag_on_meem_off__spar_drag_force_fund';  % fig 38 subfig
-figs_in_AOR{58} = 'Wecsim.wecsim_wcsm_multi_drag_on_meem_off__spar_drag_force_phase';  % fig 38 subfig
-figs_in_AOR{59} = 'Wecsim.wecsim_wcsm_multi_drag_on_meem_off__float_drag_force_phase'; % fig 38 subfig
-figs_in_AOR{60} = 'DampingPlateStructures.damping_plate_deflection'; % fig 46 subfig (b)
+figs_in_AOR{49} = 'ReadNonMatlabFigs.mod_freq_domain_ctrl_evaluation'; % fig 10 subfig (b)
+figs_in_AOR{50} = 'ReadNonMatlabFigs.mod_freq_domain_ctrl_combined'; % fig 10 subfig (c)
+figs_in_AOR{51} = 'DescFcns.drag_desc_fcn';                         % fig 11 subfig (b)
+figs_in_AOR{52} = 'SweepGeoms.sweep_geoms_line_cwr_sa';                 % fig 18 subfig (b)
+figs_in_AOR{53} = 'DragIntegral.drag_integral_G_m';                  % fig 35 subfig (b)
+figs_in_AOR{54} = 'DragIntegral.drag_integral_G_p';                  % fig 35 subfig (c)
+figs_in_AOR{55} = 'Wecsim.wecsim_wcsm_multi_drag_on_meem_off__power_mech_unsat';  % fig 38 subfig
+figs_in_AOR{56} = 'Wecsim.wecsim_wcsm_multi_drag_off_meem_on__power_mech_unsat';  % fig 38 subfig
+figs_in_AOR{57} = 'Wecsim.wecsim_wcsm_multi_drag_on_meem_on__power_mech_unsat';   % fig 38 subfig
+figs_in_AOR{58} = 'Wecsim.wecsim_wcsm_multi_drag_on_meem_off__spar_drag_force_fund';  % fig 39 subfig
+figs_in_AOR{59} = 'Wecsim.wecsim_wcsm_multi_drag_on_meem_off__spar_drag_force_phase';  % fig 39 subfig
+figs_in_AOR{60} = 'Wecsim.wecsim_wcsm_multi_drag_on_meem_off__float_drag_force_phase'; % fig 39 subfig
+figs_in_AOR{61} = 'DampingPlateStructures.damping_plate_deflection'; % fig 47 subfig (b)
 
 %% TABLES
 

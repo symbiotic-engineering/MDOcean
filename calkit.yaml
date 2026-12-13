@@ -73,9 +73,13 @@ requirements:
   - kind: setup
     name: github-cli-login
     setup_command: |
-      gh auth login && export GITHUB_TOKEN=$(gh auth token)
+      gh auth status || gh auth login
     check_command: |
       bash --noprofile --norc -c "gh auth status"
+  - kind: setup
+    name: GITHUB_TOKEN
+    setup_command: calkit set-env-var GITHUB_TOKEN "$(gh auth token)"
+    check_command: cat .env | grep GITHUB_TOKEN
 
   # - matlab
 env_vars:
