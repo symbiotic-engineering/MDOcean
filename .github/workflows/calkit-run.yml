@@ -23,7 +23,7 @@ concurrency:
 jobs:
   main:
     name: Run
-    runs-on: self-hosted
+    runs-on: github-hosted
     timeout-minutes: 1440 # 24 hours
     steps:
       - name: Setup temp environment
@@ -121,6 +121,82 @@ jobs:
       #     curl -v --max-time 5 telnet://${{ env.MLM_LICENSE_FILE }}
       #   if: always()
       
+      - name: Obtain Kerberos ticket
+        env:
+          KERBEROS_PRINCIPAL: ${{ secrets.UNIQNAME }}@UMICH.EDU
+          KERBEROS_PASSWORD: ${{ secrets.KERBEROS_PASSWORD }}
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          if ! command -v expect >/dev/null 2>&1; then
+            sudo apt-get install -y expect
+          fi
+          if ! command -v kinit >/dev/null 2>&1; then
+            sudo apt install -y krb5-user
+          fi
+          expect <<'EOF'
+          set timeout 30
+          spawn kinit $env(KERBEROS_PRINCIPAL)
+          expect {
+            -re "(?i)password.*:" {
+              send -- "$env(KERBEROS_PASSWORD)\r"
+            }
+            timeout {
+              puts stderr "Timed out waiting for Kerberos password prompt"
+              exit 1
+            }
+            eof {
+              puts stderr "kinit exited before prompting for a password"
+              exit 1
+            }
+          }
+          expect eof
+          catch wait result
+          exit [lindex $result 3]
+          EOF
+
+      - name: Create job.sh script
+        shell: bash
+        run: |
+          cat << 'EOF' > job.sh
+          #!/bin/bash
+          #SBATCH --job-name=hello-world
+          #SBATCH --time=00:01:00
+          #SBATCH --output=hello-%j.out
+
+          echo "Hello, world!"
+          echo "Job ID: $SLURM_JOB_ID"
+          echo "Running on: $(hostname)"
+          echo "Finished at: $(date)"
+          EOF
+
+      - name: Configure Great Lakes SSH host public key
+      # from https://documentation.its.umich.edu/node/5145
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          cat << 'EOF' >> ~/.ssh/known_hosts
+          greatlakes.arc-ts.umich.edu,greatlakes-oncampus.arc-ts.umich.edu,gl-login?.arc-ts.umich.edu,141.211.192.38,141.211.192.39,141.211.192.40,141.211.192.41 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICwaAq9LI48vVO4qbt35Xfz1pi+RE1Krq1iIeJQqoFEw
+          EOF
+          chmod 644 ~/.ssh/known_hosts
+
+      - name: Upload job.sh to Great Lakes
+        shell: bash
+        env:
+          UNIQNAME: ${{ secrets.UNIQNAME }}
+        run: |
+          set -euo pipefail
+          scp job.sh "$UNIQNAME@greatlakes.arc-ts.umich.edu:job.sh"
+
+      - name: Submit Slurm job
+        shell: bash
+        env:
+          UNIQNAME: ${{ secrets.UNIQNAME }}
+        run: |
+          set -euo pipefail
+          ssh "$UNIQNAME@greatlakes.arc-ts.umich.edu" \
+            'sbatch "$HOME/job.sh"'
+
       - name: Generate calkit_stages.yaml
         uses: lntutor/run-action@fix/pull-subprojects
         with:
