@@ -298,21 +298,6 @@ stages:
           persist: false
     desc: Automatically generated from the 'make-calkit-stages' stage in
       calkit.yaml. Changes made here will be overwritten.
-  build-symbol-glossary-shared:
-    cmd: calkit xenv -n pubs --no-check -- python
-      dev/latex/merge_symbol_glossaries.py
-    deps:
-      - dev/latex/merge_symbol_glossaries.py
-      - pubs/applied-ocean-research-model/symbol-glossary-aor.tex
-      - pubs/renewable-energy-mdo/symbol-glossary-re.tex
-      - mdocean/simulation/modules/OpenFLASH/pubs/JFM/symbol-glossary-jfm.tex
-      - .calkit/env-locks/pubs
-    outs:
-      - pubs/dissertation/symbol-glossary-dissertation.tex:
-          cache: false
-          persist: false
-    desc: Automatically generated from the 'build-symbol-glossary-shared' stage
-      in calkit.yaml. Changes made here will be overwritten.
   analysis-AllFigCompare:
     cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path();
       obj=AllFigCompare; obj.run_analysis();\""
@@ -6710,17 +6695,6 @@ stages:
           persist: true
     desc: Automatically generated from the 'copy-dissertation-only-figs' stage
       in calkit.yaml. Changes made here will be overwritten.
-  copy-dissertation-only-figs-2:
-    cmd: calkit map-paths --file-to-file
-      "mdocean/plots/non_matlab_figs/pdf/two_port_dimension_coeff_chain.pdf->pubs/dissertation/figs/two_port_dimension_coeff_chain.pdf"
-    deps:
-      - mdocean/plots/non_matlab_figs/pdf/two_port_dimension_coeff_chain.pdf
-    outs:
-      - pubs/dissertation/figs/two_port_dimension_coeff_chain.pdf:
-          cache: false
-          persist: true
-    desc: Automatically generated from the 'copy-dissertation-only-figs-2' stage
-      in calkit.yaml. Changes made here will be overwritten.
   copy-shared-latex:
     cmd: calkit map-paths --file-to-file
       "pubs/shared/references.bib->pubs/applied-ocean-research-model/references.bib"
@@ -7284,6 +7258,7 @@ stages:
       - mdocean/simulation/modules/OpenFLASH/pubs/JFM/jfm-appendix.tex
       - mdocean/simulation/modules/OpenFLASH/pubs/JFM/jfm.bib
       - mdocean/simulation/modules/OpenFLASH/pubs/JFM/zotero-meem-refs.bib
+      - pubs/dissertation/glossary/
       - .calkit/env-locks/tex
       - mdocean/simulation/modules/OpenFLASH/pubs/JFM/glossary/glossary-symbols-jfm.tex
     outs:

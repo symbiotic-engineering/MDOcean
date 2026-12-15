@@ -216,18 +216,6 @@ pipeline:
       outputs:
         - path: calkit_stages.yaml
           storage: git
-    build-symbol-glossary-shared:
-      kind: python-script
-      environment: pubs
-      script_path: dev/latex/merge_symbol_glossaries.py
-      inputs:
-        - pubs/applied-ocean-research-model/symbol-glossary-aor.tex
-        - pubs/renewable-energy-mdo/symbol-glossary-re.tex
-        - mdocean/simulation/modules/OpenFLASH/pubs/JFM/symbol-glossary-jfm.tex
-        # - pubs/UMERC-2025-grid-value/symbol-glossary-umerc.tex
-      outputs:
-        - path: pubs/dissertation/symbol-glossary-dissertation.tex
-          storage: git
     analysis-AllFigCompare:
       kind: shell-command
       environment: _system
@@ -5628,14 +5616,6 @@ pipeline:
         - src: results/SparHydro/spar_added_mass.pdf
           dest: pubs/dissertation/figs/from-matlab/spar_added_mass.pdf
           kind: file-to-file
-    copy-dissertation-only-figs-2:
-      kind: map-paths
-      paths:
-        - src: 
-            mdocean/plots/non_matlab_figs/pdf/two_port_dimension_coeff_chain.pdf
-          dest: 
-            pubs/dissertation/figs/two_port_dimension_coeff_chain.pdf
-          kind: file-to-file
     copy-shared-latex:
       kind: map-paths
       paths:
@@ -6052,7 +6032,7 @@ pipeline:
         - mdocean/simulation/modules/OpenFLASH/pubs/JFM/jfm-appendix.tex
         - mdocean/simulation/modules/OpenFLASH/pubs/JFM/jfm.bib
         - mdocean/simulation/modules/OpenFLASH/pubs/JFM/zotero-meem-refs.bib
-        # - pubs/dissertation/glossary/
+        - pubs/dissertation/glossary/
       outputs:
         - pubs/dissertation/sampleThesis.pdf
         - path: pubs/dissertation/aux/
