@@ -1,6 +1,6 @@
 name: mdocean
 title: MDOcean
-description: Multidisciplinary Design Optimization (MDO) to optimize an
+description: Multidisciplinary Design Optimization (MDO) to optimize an 
   ocean wave energy converter (WEC).
 environments:
   tex:
@@ -58,6 +58,9 @@ environments:
   pyfont:
     kind: uv
     path: .calkit/envs/pyfont/pyproject.toml
+  ruamel:
+    kind: uv
+    path: .calkit/envs/ruamel/pyproject.toml
 requirements:
   - docker
   - kind: font
@@ -117,8 +120,8 @@ pipeline:
     mermaid-make-pdfs:
       kind: command
       environment: mermaid-w-font
-      command: -i mdocean/plots/non_matlab_figs/mermaid/{name}.mmd -o
-        mdocean/plots/non_matlab_figs/pdf/{name}.pdf --cssFile
+      command: -i mdocean/plots/non_matlab_figs/mermaid/{name}.mmd -o 
+        mdocean/plots/non_matlab_figs/pdf/{name}.pdf --cssFile 
         mdocean/plots/non_matlab_figs/mermaid/{css}.css
       iterate_over:
         - arg_name: [name, css]
@@ -136,8 +139,8 @@ pipeline:
     mermaid-make-pngs:
       kind: command
       environment: mermaid
-      command: -i mdocean/plots/non_matlab_figs/mermaid/{name}.mmd -o
-        mdocean/plots/non_matlab_figs/img/{name}.png --cssFile
+      command: -i mdocean/plots/non_matlab_figs/mermaid/{name}.mmd -o 
+        mdocean/plots/non_matlab_figs/img/{name}.png --cssFile 
         mdocean/plots/non_matlab_figs/mermaid/{css}.css
       iterate_over:
         - arg_name: [name, css]
@@ -178,7 +181,7 @@ pipeline:
     make-var-bounds:
       kind: shell-command
       environment: _system
-      command: ./mymatlab "add_mdocean_path(); b = var_bounds();
+      command: ./mymatlab "add_mdocean_path(); b = var_bounds(); 
         save('./mdocean/inputs/var_bounds.mat','b');"
       inputs:
         - ./mdocean/inputs/var_bounds.m
@@ -228,7 +231,7 @@ pipeline:
     analysis-AllFigCompare:
       kind: shell-command
       environment: _system
-      command: ./mymatlab "add_mdocean_path(); obj=AllFigCompare;
+      command: ./mymatlab "add_mdocean_path(); obj=AllFigCompare; 
         obj.run_analysis();"
       inputs:
         - ./mdocean/inputs/validation/RM3-CBS.xlsx
@@ -290,7 +293,7 @@ pipeline:
     postpro-AllFigCompare:
       kind: shell-command
       environment: _system
-      command: ./mymatlab "add_mdocean_path(); obj=AllFigCompare;
+      command: ./mymatlab "add_mdocean_path(); obj=AllFigCompare; 
         obj.run_all_from_load();"
       inputs:
         - from_stage_outputs: analysis-AllFigCompare
@@ -358,7 +361,7 @@ pipeline:
     analysis-Comparison:
       kind: shell-command
       environment: _system
-      command: ./mymatlab "add_mdocean_path(); obj=Comparison;
+      command: ./mymatlab "add_mdocean_path(); obj=Comparison; 
         obj.run_analysis();"
       inputs:
         - ./mdocean/inputs/validation/RM3-CBS.xlsx
@@ -430,7 +433,7 @@ pipeline:
     postpro-Comparison:
       kind: shell-command
       environment: _system
-      command: ./mymatlab "add_mdocean_path(); obj=Comparison;
+      command: ./mymatlab "add_mdocean_path(); obj=Comparison; 
         obj.run_all_from_load();"
       inputs:
         - from_stage_outputs: analysis-Comparison
@@ -516,7 +519,7 @@ pipeline:
     analysis-Constraints:
       kind: shell-command
       environment: _system
-      command: ./mymatlab "add_mdocean_path(); obj=Constraints;
+      command: ./mymatlab "add_mdocean_path(); obj=Constraints; 
         obj.run_analysis();"
       inputs:
         - ./mdocean/inputs/validation/RM3-CBS.xlsx
@@ -578,7 +581,7 @@ pipeline:
     postpro-Constraints:
       kind: shell-command
       environment: _system
-      command: ./mymatlab "add_mdocean_path(); obj=Constraints;
+      command: ./mymatlab "add_mdocean_path(); obj=Constraints; 
         obj.run_all_from_load();"
       inputs:
         - from_stage_outputs: analysis-Constraints
@@ -649,7 +652,7 @@ pipeline:
     analysis-Cost:
       kind: shell-command
       environment: _system
-      command: ./mymatlab "add_mdocean_path(); obj=Cost;
+      command: ./mymatlab "add_mdocean_path(); obj=Cost; 
         obj.run_analysis();"
       inputs:
         - ./mdocean/inputs/validation/RM3-CBS.xlsx
@@ -711,7 +714,7 @@ pipeline:
     postpro-Cost:
       kind: shell-command
       environment: _system
-      command: ./mymatlab "add_mdocean_path(); obj=Cost;
+      command: ./mymatlab "add_mdocean_path(); obj=Cost; 
         obj.run_all_from_load();"
       inputs:
         - from_stage_outputs: analysis-Cost
@@ -779,7 +782,7 @@ pipeline:
     analysis-DampingPlateStructures:
       kind: shell-command
       environment: _system
-      command: ./mymatlab "add_mdocean_path();
+      command: ./mymatlab "add_mdocean_path(); 
         obj=DampingPlateStructures; obj.run_analysis();"
       inputs:
         - ./mdocean/inputs/validation/RM3-CBS.xlsx
@@ -846,7 +849,7 @@ pipeline:
     postpro-DampingPlateStructures:
       kind: shell-command
       environment: _system
-      command: ./mymatlab "add_mdocean_path();
+      command: ./mymatlab "add_mdocean_path(); 
         obj=DampingPlateStructures; obj.run_all_from_load();"
       inputs:
         - from_stage_outputs: analysis-DampingPlateStructures
@@ -918,7 +921,7 @@ pipeline:
     analysis-DescFcns:
       kind: shell-command
       environment: _system
-      command: ./mymatlab "add_mdocean_path(); obj=DescFcns;
+      command: ./mymatlab "add_mdocean_path(); obj=DescFcns; 
         obj.run_analysis();"
       inputs:
         - ./mdocean/inputs/validation/RM3-CBS.xlsx
@@ -984,7 +987,7 @@ pipeline:
     postpro-DescFcns:
       kind: shell-command
       environment: _system
-      command: ./mymatlab "add_mdocean_path(); obj=DescFcns;
+      command: ./mymatlab "add_mdocean_path(); obj=DescFcns; 
         obj.run_all_from_load();"
       inputs:
         - from_stage_outputs: analysis-DescFcns
@@ -1056,7 +1059,7 @@ pipeline:
     analysis-DesignSpaceExploration:
       kind: shell-command
       environment: _system
-      command: ./mymatlab "add_mdocean_path();
+      command: ./mymatlab "add_mdocean_path(); 
         obj=DesignSpaceExploration; obj.run_analysis();"
       inputs:
         - ./mdocean/inputs/validation/RM3-CBS.xlsx
@@ -1121,7 +1124,7 @@ pipeline:
     postpro-DesignSpaceExploration:
       kind: shell-command
       environment: _system
-      command: ./mymatlab "add_mdocean_path();
+      command: ./mymatlab "add_mdocean_path(); 
         obj=DesignSpaceExploration; obj.run_all_from_load();"
       inputs:
         - from_stage_outputs: analysis-DesignSpaceExploration
@@ -1199,7 +1202,7 @@ pipeline:
     analysis-DesignVars:
       kind: shell-command
       environment: _system
-      command: ./mymatlab "add_mdocean_path(); obj=DesignVars;
+      command: ./mymatlab "add_mdocean_path(); obj=DesignVars; 
         obj.run_analysis();"
       inputs:
         - ./mdocean/inputs/validation/RM3-CBS.xlsx
@@ -1261,7 +1264,7 @@ pipeline:
     postpro-DesignVars:
       kind: shell-command
       environment: _system
-      command: ./mymatlab "add_mdocean_path(); obj=DesignVars;
+      command: ./mymatlab "add_mdocean_path(); obj=DesignVars; 
         obj.run_all_from_load();"
       inputs:
         - from_stage_outputs: analysis-DesignVars
@@ -1329,7 +1332,7 @@ pipeline:
     analysis-DragIntegral:
       kind: shell-command
       environment: _system
-      command: ./mymatlab "add_mdocean_path(); obj=DragIntegral;
+      command: ./mymatlab "add_mdocean_path(); obj=DragIntegral; 
         obj.run_analysis();"
       inputs:
         - ./mdocean/inputs/validation/RM3-CBS.xlsx
@@ -1392,7 +1395,7 @@ pipeline:
     postpro-DragIntegral:
       kind: shell-command
       environment: _system
-      command: ./mymatlab "add_mdocean_path(); obj=DragIntegral;
+      command: ./mymatlab "add_mdocean_path(); obj=DragIntegral; 
         obj.run_all_from_load();"
       inputs:
         - from_stage_outputs: analysis-DragIntegral
@@ -1468,7 +1471,7 @@ pipeline:
     analysis-FitOlaya:
       kind: shell-command
       environment: _system
-      command: ./mymatlab "add_mdocean_path(); obj=FitOlaya;
+      command: ./mymatlab "add_mdocean_path(); obj=FitOlaya; 
         obj.run_analysis();"
       inputs:
         - ./mdocean/inputs/validation/RM3-CBS.xlsx
@@ -1548,7 +1551,7 @@ pipeline:
     postpro-FitOlaya:
       kind: shell-command
       environment: _system
-      command: ./mymatlab "add_mdocean_path(); obj=FitOlaya;
+      command: ./mymatlab "add_mdocean_path(); obj=FitOlaya; 
         obj.run_all_from_load();"
       inputs:
         - from_stage_outputs: analysis-FitOlaya
@@ -1718,7 +1721,7 @@ pipeline:
     analysis-ForceSaturationFigFunc:
       kind: shell-command
       environment: _system
-      command: ./mymatlab "add_mdocean_path();
+      command: ./mymatlab "add_mdocean_path(); 
         obj=ForceSaturationFigFunc; obj.run_analysis();"
       inputs:
         - ./mdocean/inputs/validation/RM3-CBS.xlsx
@@ -1791,7 +1794,7 @@ pipeline:
     postpro-ForceSaturationFigFunc:
       kind: shell-command
       environment: _system
-      command: ./mymatlab "add_mdocean_path();
+      command: ./mymatlab "add_mdocean_path(); 
         obj=ForceSaturationFigFunc; obj.run_all_from_load();"
       inputs:
         - from_stage_outputs: analysis-ForceSaturationFigFunc
@@ -2016,7 +2019,7 @@ pipeline:
         - results/GradientOptimFigFunc/lagrange_multipliers.fig
         - results/GradientOptimFigFunc/delta_x.fig
         - results/GradientOptimFigFunc/single_obj_convergence.fig
-        - path:
+        - path: 
             results/GradientOptimFigFunc/single_obj_optim_results.tex
           storage: git
         - results/GradientOptimFigFunc/end.mat
@@ -2025,7 +2028,7 @@ pipeline:
     analysis-HydroCoeffFigFunc:
       kind: shell-command
       environment: _system
-      command: ./mymatlab "add_mdocean_path(); obj=HydroCoeffFigFunc;
+      command: ./mymatlab "add_mdocean_path(); obj=HydroCoeffFigFunc; 
         obj.run_analysis();"
       inputs:
         - ./mdocean/inputs/validation/RM3-CBS.xlsx
@@ -2089,7 +2092,7 @@ pipeline:
     postpro-HydroCoeffFigFunc:
       kind: shell-command
       environment: _system
-      command: ./mymatlab "add_mdocean_path(); obj=HydroCoeffFigFunc;
+      command: ./mymatlab "add_mdocean_path(); obj=HydroCoeffFigFunc; 
         obj.run_all_from_load();"
       inputs:
         - from_stage_outputs: analysis-HydroCoeffFigFunc
@@ -2157,7 +2160,7 @@ pipeline:
     analysis-LocationSensitivity:
       kind: shell-command
       environment: _system
-      command: ./mymatlab "add_mdocean_path(); obj=LocationSensitivity;
+      command: ./mymatlab "add_mdocean_path(); obj=LocationSensitivity; 
         obj.run_analysis();"
       inputs:
         - ./mdocean/inputs/validation/RM3-CBS.xlsx
@@ -2237,7 +2240,7 @@ pipeline:
     postpro-LocationSensitivity:
       kind: shell-command
       environment: _system
-      command: ./mymatlab "add_mdocean_path(); obj=LocationSensitivity;
+      command: ./mymatlab "add_mdocean_path(); obj=LocationSensitivity; 
         obj.run_all_from_load();"
       inputs:
         - from_stage_outputs: analysis-LocationSensitivity
@@ -2316,7 +2319,7 @@ pipeline:
     analysis-Meem:
       kind: shell-command
       environment: _system
-      command: ./mymatlab "add_mdocean_path(); obj=Meem;
+      command: ./mymatlab "add_mdocean_path(); obj=Meem; 
         obj.run_analysis();"
       inputs:
         - ./mdocean/inputs/validation/RM3-CBS.xlsx
@@ -2389,7 +2392,7 @@ pipeline:
     postpro-Meem:
       kind: shell-command
       environment: _system
-      command: ./mymatlab "add_mdocean_path(); obj=Meem;
+      command: ./mymatlab "add_mdocean_path(); obj=Meem; 
         obj.run_all_from_load();"
       inputs:
         - from_stage_outputs: analysis-Meem
@@ -2467,7 +2470,7 @@ pipeline:
     analysis-Multistart:
       kind: shell-command
       environment: _system
-      command: ./mymatlab "add_mdocean_path(); obj=Multistart;
+      command: ./mymatlab "add_mdocean_path(); obj=Multistart; 
         obj.run_analysis();"
       inputs:
         - ./mdocean/inputs/validation/RM3-CBS.xlsx
@@ -2540,7 +2543,7 @@ pipeline:
     postpro-Multistart:
       kind: shell-command
       environment: _system
-      command: ./mymatlab "add_mdocean_path(); obj=Multistart;
+      command: ./mymatlab "add_mdocean_path(); obj=Multistart; 
         obj.run_all_from_load();"
       inputs:
         - from_stage_outputs: analysis-Multistart
@@ -2623,7 +2626,7 @@ pipeline:
     analysis-ParamSensitivities:
       kind: shell-command
       environment: _system
-      command: ./mymatlab "add_mdocean_path(); obj=ParamSensitivities;
+      command: ./mymatlab "add_mdocean_path(); obj=ParamSensitivities; 
         obj.run_analysis();"
       inputs:
         - ./mdocean/inputs/validation/RM3-CBS.xlsx
@@ -2696,7 +2699,7 @@ pipeline:
     postpro-ParamSensitivities:
       kind: shell-command
       environment: _system
-      command: ./mymatlab "add_mdocean_path(); obj=ParamSensitivities;
+      command: ./mymatlab "add_mdocean_path(); obj=ParamSensitivities; 
         obj.run_all_from_load();"
       inputs:
         - from_stage_outputs: analysis-ParamSensitivities
@@ -2813,7 +2816,7 @@ pipeline:
     analysis-Parameters:
       kind: shell-command
       environment: _system
-      command: ./mymatlab "add_mdocean_path(); obj=Parameters;
+      command: ./mymatlab "add_mdocean_path(); obj=Parameters; 
         obj.run_analysis();"
       inputs:
         - ./mdocean/inputs/validation/RM3-CBS.xlsx
@@ -2875,7 +2878,7 @@ pipeline:
     postpro-Parameters:
       kind: shell-command
       environment: _system
-      command: ./mymatlab "add_mdocean_path(); obj=Parameters;
+      command: ./mymatlab "add_mdocean_path(); obj=Parameters; 
         obj.run_all_from_load();"
       inputs:
         - from_stage_outputs: analysis-Parameters
@@ -2943,7 +2946,7 @@ pipeline:
     analysis-ParetoFigFunc:
       kind: shell-command
       environment: _system
-      command: ./mymatlab "add_mdocean_path(); obj=ParetoFigFunc;
+      command: ./mymatlab "add_mdocean_path(); obj=ParetoFigFunc; 
         obj.run_analysis();"
       inputs:
         - ./mdocean/inputs/validation/RM3-CBS.xlsx
@@ -3017,7 +3020,7 @@ pipeline:
     postpro-ParetoFigFunc:
       kind: shell-command
       environment: _system
-      command: ./mymatlab "add_mdocean_path(); obj=ParetoFigFunc;
+      command: ./mymatlab "add_mdocean_path(); obj=ParetoFigFunc; 
         obj.run_all_from_load();"
       inputs:
         - from_stage_outputs: analysis-ParetoFigFunc
@@ -3099,7 +3102,7 @@ pipeline:
     analysis-ParetoSweep:
       kind: shell-command
       environment: _system
-      command: ./mymatlab "add_mdocean_path(); obj=ParetoSweep;
+      command: ./mymatlab "add_mdocean_path(); obj=ParetoSweep; 
         obj.run_analysis();"
       inputs:
         - ./mdocean/inputs/validation/RM3-CBS.xlsx
@@ -3161,7 +3164,7 @@ pipeline:
     postpro-ParetoSweep:
       kind: shell-command
       environment: _system
-      command: ./mymatlab "add_mdocean_path(); obj=ParetoSweep;
+      command: ./mymatlab "add_mdocean_path(); obj=ParetoSweep; 
         obj.run_all_from_load();"
       inputs:
         - from_stage_outputs: analysis-ParetoSweep
@@ -3229,7 +3232,7 @@ pipeline:
     analysis-PtoSweep:
       kind: shell-command
       environment: _system
-      command: ./mymatlab "add_mdocean_path(); obj=PtoSweep;
+      command: ./mymatlab "add_mdocean_path(); obj=PtoSweep; 
         obj.run_analysis();"
       inputs:
         - ./mdocean/inputs/validation/RM3-CBS.xlsx
@@ -3291,7 +3294,7 @@ pipeline:
     postpro-PtoSweep:
       kind: shell-command
       environment: _system
-      command: ./mymatlab "add_mdocean_path(); obj=PtoSweep;
+      command: ./mymatlab "add_mdocean_path(); obj=PtoSweep; 
         obj.run_all_from_load();"
       inputs:
         - from_stage_outputs: analysis-PtoSweep
@@ -3361,7 +3364,7 @@ pipeline:
     analysis-ReadNonMatlabFigs:
       kind: shell-command
       environment: _system
-      command: ./mymatlab "add_mdocean_path(); obj=ReadNonMatlabFigs;
+      command: ./mymatlab "add_mdocean_path(); obj=ReadNonMatlabFigs; 
         obj.run_analysis();"
       inputs:
         - ./mdocean/inputs/validation/RM3-CBS.xlsx
@@ -3423,7 +3426,7 @@ pipeline:
     postpro-ReadNonMatlabFigs:
       kind: shell-command
       environment: _system
-      command: ./mymatlab "add_mdocean_path(); obj=ReadNonMatlabFigs;
+      command: ./mymatlab "add_mdocean_path(); obj=ReadNonMatlabFigs; 
         obj.run_all_from_load();"
       inputs:
         - from_stage_outputs: analysis-ReadNonMatlabFigs
@@ -3508,6 +3511,7 @@ pipeline:
         - results/ReadNonMatlabFigs/sim_runtime.pdf
         - results/ReadNonMatlabFigs/taxonomy.pdf
         - results/ReadNonMatlabFigs/trapezoid.pdf
+        - results/ReadNonMatlabFigs/two_port_dimension_coeff_chain.pdf
         - results/ReadNonMatlabFigs/xdsm.pdf
         - results/ReadNonMatlabFigs/assumptions.pdf
         - results/ReadNonMatlabFigs/end.mat
@@ -3516,7 +3520,7 @@ pipeline:
     analysis-QPCircles:
       kind: shell-command
       environment: _system
-      command: ./mymatlab "add_mdocean_path(); obj=QPCircles;
+      command: ./mymatlab "add_mdocean_path(); obj=QPCircles; 
         obj.run_analysis();"
       inputs:
         - ./mdocean/inputs/validation/RM3-CBS.xlsx
@@ -3580,7 +3584,7 @@ pipeline:
     postpro-QPCircles:
       kind: shell-command
       environment: _system
-      command: ./mymatlab "add_mdocean_path(); obj=QPCircles;
+      command: ./mymatlab "add_mdocean_path(); obj=QPCircles; 
         obj.run_all_from_load();"
       inputs:
         - from_stage_outputs: analysis-QPCircles
@@ -3648,7 +3652,7 @@ pipeline:
     analysis-RunSingleFigFunc:
       kind: shell-command
       environment: _system
-      command: ./mymatlab "add_mdocean_path(); obj=RunSingleFigFunc;
+      command: ./mymatlab "add_mdocean_path(); obj=RunSingleFigFunc; 
         obj.run_analysis();"
       inputs:
         - ./mdocean/inputs/validation/RM3-CBS.xlsx
@@ -3732,7 +3736,7 @@ pipeline:
     postpro-RunSingleFigFunc:
       kind: shell-command
       environment: _system
-      command: ./mymatlab "add_mdocean_path(); obj=RunSingleFigFunc;
+      command: ./mymatlab "add_mdocean_path(); obj=RunSingleFigFunc; 
         obj.run_all_from_load();"
       inputs:
         - from_stage_outputs: analysis-RunSingleFigFunc
@@ -3819,7 +3823,7 @@ pipeline:
     analysis-Runtime:
       kind: shell-command
       environment: _system
-      command: ./mymatlab "add_mdocean_path(); obj=Runtime;
+      command: ./mymatlab "add_mdocean_path(); obj=Runtime; 
         obj.run_analysis();"
       inputs:
         - ./mdocean/inputs/validation/RM3-CBS.xlsx
@@ -3885,7 +3889,7 @@ pipeline:
     postpro-Runtime:
       kind: shell-command
       environment: _system
-      command: ./mymatlab "add_mdocean_path(); obj=Runtime;
+      command: ./mymatlab "add_mdocean_path(); obj=Runtime; 
         obj.run_all_from_load();"
       inputs:
         - from_stage_outputs: analysis-Runtime
@@ -3960,7 +3964,7 @@ pipeline:
     analysis-Slamming:
       kind: shell-command
       environment: _system
-      command: ./mymatlab "add_mdocean_path(); obj=Slamming;
+      command: ./mymatlab "add_mdocean_path(); obj=Slamming; 
         obj.run_analysis();"
       inputs:
         - ./mdocean/inputs/validation/RM3-CBS.xlsx
@@ -4025,7 +4029,7 @@ pipeline:
     postpro-Slamming:
       kind: shell-command
       environment: _system
-      command: ./mymatlab "add_mdocean_path(); obj=Slamming;
+      command: ./mymatlab "add_mdocean_path(); obj=Slamming; 
         obj.run_all_from_load();"
       inputs:
         - from_stage_outputs: analysis-Slamming
@@ -4093,7 +4097,7 @@ pipeline:
     analysis-SparHydro:
       kind: shell-command
       environment: _system
-      command: ./mymatlab "add_mdocean_path(); obj=SparHydro;
+      command: ./mymatlab "add_mdocean_path(); obj=SparHydro; 
         obj.run_analysis();"
       inputs:
         - ./mdocean/inputs/validation/RM3-CBS.xlsx
@@ -4157,7 +4161,7 @@ pipeline:
     postpro-SparHydro:
       kind: shell-command
       environment: _system
-      command: ./mymatlab "add_mdocean_path(); obj=SparHydro;
+      command: ./mymatlab "add_mdocean_path(); obj=SparHydro; 
         obj.run_all_from_load();"
       inputs:
         - from_stage_outputs: analysis-SparHydro
@@ -4225,7 +4229,7 @@ pipeline:
     analysis-SweepGeoms:
       kind: shell-command
       environment: _system
-      command: ./mymatlab "add_mdocean_path(); obj=SweepGeoms;
+      command: ./mymatlab "add_mdocean_path(); obj=SweepGeoms; 
         obj.run_analysis();"
       inputs:
         - ./mdocean/inputs/validation/RM3-CBS.xlsx
@@ -4297,7 +4301,7 @@ pipeline:
     postpro-SweepGeoms:
       kind: shell-command
       environment: _system
-      command: ./mymatlab "add_mdocean_path(); obj=SweepGeoms;
+      command: ./mymatlab "add_mdocean_path(); obj=SweepGeoms; 
         obj.run_all_from_load();"
       inputs:
         - from_stage_outputs: analysis-SweepGeoms
@@ -4392,7 +4396,7 @@ pipeline:
     analysis-Validation:
       kind: shell-command
       environment: _system
-      command: ./mymatlab "add_mdocean_path(); obj=Validation;
+      command: ./mymatlab "add_mdocean_path(); obj=Validation; 
         obj.run_analysis();"
       inputs:
         - ./mdocean/inputs/validation/RM3-CBS.xlsx
@@ -4460,7 +4464,7 @@ pipeline:
     postpro-Validation:
       kind: shell-command
       environment: _system
-      command: ./mymatlab "add_mdocean_path(); obj=Validation;
+      command: ./mymatlab "add_mdocean_path(); obj=Validation; 
         obj.run_all_from_load();"
       inputs:
         - from_stage_outputs: analysis-Validation
@@ -4534,11 +4538,11 @@ pipeline:
     analysis-Wecsim:
       kind: shell-command
       environment: _system
-      command: ./mymatlab "add_mdocean_path(); obj=Wecsim;
+      command: ./mymatlab "add_mdocean_path(); obj=Wecsim; 
         obj.run_analysis();"
       inputs:
         - ./mdocean/inputs/validation/RM3-CBS.xlsx
-        - ./mdocean/inputs/wave_conditions/Humboldt_California_Wave
+        - ./mdocean/inputs/wave_conditions/Humboldt_California_Wave 
           Resource _SAM CSV.csv
         - ./mdocean/analysis/@Wecsim/Wecsim.m
         - ./mdocean/analysis/@Wecsim/analysis_fcn.m
@@ -4615,7 +4619,7 @@ pipeline:
     postpro-Wecsim:
       kind: shell-command
       environment: _system
-      command: ./mymatlab "add_mdocean_path(); obj=Wecsim;
+      command: ./mymatlab "add_mdocean_path(); obj=Wecsim; 
         obj.run_all_from_load();"
       inputs:
         - from_stage_outputs: analysis-Wecsim
@@ -4631,7 +4635,7 @@ pipeline:
         - ./mdocean/inputs/validation/WECSim/wecsim_var_names.m
         - ./mdocean/inputs/var_bounds.m
         - ./mdocean/inputs/var_bounds.mat
-        - ./mdocean/inputs/wave_conditions/Humboldt_California_Wave
+        - ./mdocean/inputs/wave_conditions/Humboldt_California_Wave 
           Resource _SAM CSV.csv
         - ./mdocean/inputs/wave_conditions/trim_jpd.m
         - ./mdocean/optimization/find_nominal_inputs.m
@@ -5068,61 +5072,10 @@ pipeline:
         - results/Wecsim/wecsim_sparcd0_floatcd0_multibody_1_meem_10_geom_report.pdf
         - results/Wecsim/wecsim_sparcd1_floatcd1_multibody_1_meem_off_geom_report.pdf
         - results/Wecsim/wecsim_sparcd1_floatcd1_multibody_1_meem_10_geom_report.pdf
-    postpro-WithTables:
-      kind: shell-command
-      environment: _system
-      command: echo "Running postprocessing for all stages with tables."
-      inputs:
-        - from_stage_outputs: postpro-Comparison
-        - from_stage_outputs: postpro-Constraints
-        - from_stage_outputs: postpro-Cost
-        - from_stage_outputs: postpro-DesignSpaceExploration
-        - from_stage_outputs: postpro-DesignVars
-        - from_stage_outputs: postpro-GradientOptimFigFunc
-        - from_stage_outputs: postpro-LocationSensitivity
-        - from_stage_outputs: postpro-Multistart
-        - from_stage_outputs: postpro-Parameters
-        - from_stage_outputs: postpro-Validation
-        - from_stage_outputs: postpro-Wecsim
-    all-postpro:
-      kind: shell-command
-      environment: _system
-      command: echo "Running postprocessing for all stages."
-      inputs:
-        - from_stage_outputs: postpro-AllFigCompare
-        - from_stage_outputs: postpro-Comparison
-        - from_stage_outputs: postpro-Constraints
-        - from_stage_outputs: postpro-Cost
-        - from_stage_outputs: postpro-DampingPlateStructures
-        - from_stage_outputs: postpro-DescFcns
-        - from_stage_outputs: postpro-DesignSpaceExploration
-        - from_stage_outputs: postpro-DesignVars
-        - from_stage_outputs: postpro-DragIntegral
-        - from_stage_outputs: postpro-FitOlaya
-        - from_stage_outputs: postpro-ForceSaturationFigFunc
-        - from_stage_outputs: postpro-GradientOptimFigFunc
-        - from_stage_outputs: postpro-HydroCoeffFigFunc
-        - from_stage_outputs: postpro-LocationSensitivity
-        - from_stage_outputs: postpro-Meem
-        - from_stage_outputs: postpro-Multistart
-        - from_stage_outputs: postpro-ParamSensitivities
-        - from_stage_outputs: postpro-Parameters
-        - from_stage_outputs: postpro-ParetoFigFunc
-        - from_stage_outputs: postpro-ParetoSweep
-        - from_stage_outputs: postpro-PtoSweep
-        - from_stage_outputs: postpro-QPCircles
-        - from_stage_outputs: postpro-ReadNonMatlabFigs
-        - from_stage_outputs: postpro-RunSingleFigFunc
-        - from_stage_outputs: postpro-Runtime
-        - from_stage_outputs: postpro-Slamming
-        - from_stage_outputs: postpro-SparHydro
-        - from_stage_outputs: postpro-SweepGeoms
-        - from_stage_outputs: postpro-Validation
-        - from_stage_outputs: postpro-Wecsim
     test-aor:
       kind: shell-command
       environment: _system
-      command: ./mymatlab "add_mdocean_path(); addpath('tests');
+      command: ./mymatlab "add_mdocean_path(); addpath('tests'); 
         run_tests('AOR')"
       inputs:
         - from_stage_outputs: analysis-Comparison
@@ -5151,7 +5104,7 @@ pipeline:
     test-re:
       kind: shell-command
       environment: _system
-      command: ./mymatlab "add_mdocean_path(); addpath('tests');
+      command: ./mymatlab "add_mdocean_path(); addpath('tests'); 
         run_tests('RE')"
       inputs:
         - from_stage_outputs: analysis-AllFigCompare
@@ -5180,7 +5133,7 @@ pipeline:
       notebook_path: results/fig_notebooks/AllFigCompare.ipynb
       inputs:
         - from_stage_outputs: postpro-AllFigCompare
-      html_storage:
+      html_storage: null
       executed_ipynb_storage: git
       outputs: []
     viz-Comparison:
@@ -5189,7 +5142,7 @@ pipeline:
       notebook_path: results/fig_notebooks/Comparison.ipynb
       inputs:
         - from_stage_outputs: postpro-Comparison
-      html_storage:
+      html_storage: null
       executed_ipynb_storage: git
       outputs: []
     viz-Constraints:
@@ -5198,7 +5151,7 @@ pipeline:
       notebook_path: results/fig_notebooks/Constraints.ipynb
       inputs:
         - from_stage_outputs: postpro-Constraints
-      html_storage:
+      html_storage: null
       executed_ipynb_storage: git
       outputs: []
     viz-Cost:
@@ -5207,7 +5160,7 @@ pipeline:
       notebook_path: results/fig_notebooks/Cost.ipynb
       inputs:
         - from_stage_outputs: postpro-Cost
-      html_storage:
+      html_storage: null
       executed_ipynb_storage: git
       outputs: []
     viz-DampingPlateStructures:
@@ -5216,7 +5169,7 @@ pipeline:
       notebook_path: results/fig_notebooks/DampingPlateStructures.ipynb
       inputs:
         - from_stage_outputs: postpro-DampingPlateStructures
-      html_storage:
+      html_storage: null
       executed_ipynb_storage: git
       outputs: []
     viz-DescFcns:
@@ -5225,7 +5178,7 @@ pipeline:
       notebook_path: results/fig_notebooks/DescFcns.ipynb
       inputs:
         - from_stage_outputs: postpro-DescFcns
-      html_storage:
+      html_storage: null
       executed_ipynb_storage: git
       outputs: []
     viz-DesignSpaceExploration:
@@ -5234,7 +5187,7 @@ pipeline:
       notebook_path: results/fig_notebooks/DesignSpaceExploration.ipynb
       inputs:
         - from_stage_outputs: postpro-DesignSpaceExploration
-      html_storage:
+      html_storage: null
       executed_ipynb_storage: git
       outputs: []
     viz-DesignVars:
@@ -5243,7 +5196,7 @@ pipeline:
       notebook_path: results/fig_notebooks/DesignVars.ipynb
       inputs:
         - from_stage_outputs: postpro-DesignVars
-      html_storage:
+      html_storage: null
       executed_ipynb_storage: git
       outputs: []
     viz-DragIntegral:
@@ -5252,7 +5205,7 @@ pipeline:
       notebook_path: results/fig_notebooks/DragIntegral.ipynb
       inputs:
         - from_stage_outputs: postpro-DragIntegral
-      html_storage:
+      html_storage: null
       executed_ipynb_storage: git
       outputs: []
     viz-FitOlaya:
@@ -5261,7 +5214,7 @@ pipeline:
       notebook_path: results/fig_notebooks/FitOlaya.ipynb
       inputs:
         - from_stage_outputs: postpro-FitOlaya
-      html_storage:
+      html_storage: null
       executed_ipynb_storage: git
       outputs: []
     viz-ForceSaturationFigFunc:
@@ -5270,7 +5223,7 @@ pipeline:
       notebook_path: results/fig_notebooks/ForceSaturationFigFunc.ipynb
       inputs:
         - from_stage_outputs: postpro-ForceSaturationFigFunc
-      html_storage:
+      html_storage: null
       executed_ipynb_storage: git
       outputs: []
     viz-GradientOptimFigFunc:
@@ -5279,7 +5232,7 @@ pipeline:
       notebook_path: results/fig_notebooks/GradientOptimFigFunc.ipynb
       inputs:
         - from_stage_outputs: postpro-GradientOptimFigFunc
-      html_storage:
+      html_storage: null
       executed_ipynb_storage: git
       outputs: []
     viz-HydroCoeffFigFunc:
@@ -5288,7 +5241,7 @@ pipeline:
       notebook_path: results/fig_notebooks/HydroCoeffFigFunc.ipynb
       inputs:
         - from_stage_outputs: postpro-HydroCoeffFigFunc
-      html_storage:
+      html_storage: null
       executed_ipynb_storage: git
       outputs: []
     viz-LocationSensitivity:
@@ -5297,7 +5250,7 @@ pipeline:
       notebook_path: results/fig_notebooks/LocationSensitivity.ipynb
       inputs:
         - from_stage_outputs: postpro-LocationSensitivity
-      html_storage:
+      html_storage: null
       executed_ipynb_storage: git
       outputs: []
     viz-Meem:
@@ -5306,7 +5259,7 @@ pipeline:
       notebook_path: results/fig_notebooks/Meem.ipynb
       inputs:
         - from_stage_outputs: postpro-Meem
-      html_storage:
+      html_storage: null
       executed_ipynb_storage: git
       outputs: []
     viz-Multistart:
@@ -5315,7 +5268,7 @@ pipeline:
       notebook_path: results/fig_notebooks/Multistart.ipynb
       inputs:
         - from_stage_outputs: postpro-Multistart
-      html_storage:
+      html_storage: null
       executed_ipynb_storage: git
       outputs: []
     viz-ParamSensitivities:
@@ -5324,7 +5277,7 @@ pipeline:
       notebook_path: results/fig_notebooks/ParamSensitivities.ipynb
       inputs:
         - from_stage_outputs: postpro-ParamSensitivities
-      html_storage:
+      html_storage: null
       executed_ipynb_storage: git
       outputs: []
     viz-Parameters:
@@ -5333,7 +5286,7 @@ pipeline:
       notebook_path: results/fig_notebooks/Parameters.ipynb
       inputs:
         - from_stage_outputs: postpro-Parameters
-      html_storage:
+      html_storage: null
       executed_ipynb_storage: git
       outputs: []
     viz-ParetoFigFunc:
@@ -5342,7 +5295,7 @@ pipeline:
       notebook_path: results/fig_notebooks/ParetoFigFunc.ipynb
       inputs:
         - from_stage_outputs: postpro-ParetoFigFunc
-      html_storage:
+      html_storage: null
       executed_ipynb_storage: git
       outputs: []
     viz-ParetoSweep:
@@ -5351,7 +5304,7 @@ pipeline:
       notebook_path: results/fig_notebooks/ParetoSweep.ipynb
       inputs:
         - from_stage_outputs: postpro-ParetoSweep
-      html_storage:
+      html_storage: null
       executed_ipynb_storage: git
       outputs: []
     viz-PtoSweep:
@@ -5360,7 +5313,7 @@ pipeline:
       notebook_path: results/fig_notebooks/PtoSweep.ipynb
       inputs:
         - from_stage_outputs: postpro-PtoSweep
-      html_storage:
+      html_storage: null
       executed_ipynb_storage: git
       outputs: []
     viz-QPCircles:
@@ -5369,7 +5322,7 @@ pipeline:
       notebook_path: results/fig_notebooks/QPCircles.ipynb
       inputs:
         - from_stage_outputs: postpro-QPCircles
-      html_storage:
+      html_storage: null
       executed_ipynb_storage: git
       outputs: []
     viz-ReadNonMatlabFigs:
@@ -5378,7 +5331,7 @@ pipeline:
       notebook_path: results/fig_notebooks/ReadNonMatlabFigs.ipynb
       inputs:
         - from_stage_outputs: postpro-ReadNonMatlabFigs
-      html_storage:
+      html_storage: null
       executed_ipynb_storage: git
       outputs: []
     viz-RunSingleFigFunc:
@@ -5387,7 +5340,7 @@ pipeline:
       notebook_path: results/fig_notebooks/RunSingleFigFunc.ipynb
       inputs:
         - from_stage_outputs: postpro-RunSingleFigFunc
-      html_storage:
+      html_storage: null
       executed_ipynb_storage: git
       outputs: []
     viz-Runtime:
@@ -5396,7 +5349,7 @@ pipeline:
       notebook_path: results/fig_notebooks/Runtime.ipynb
       inputs:
         - from_stage_outputs: postpro-Runtime
-      html_storage:
+      html_storage: null
       executed_ipynb_storage: git
       outputs: []
     viz-Slamming:
@@ -5405,7 +5358,7 @@ pipeline:
       notebook_path: results/fig_notebooks/Slamming.ipynb
       inputs:
         - from_stage_outputs: postpro-Slamming
-      html_storage:
+      html_storage: null
       executed_ipynb_storage: git
       outputs: []
     viz-SparHydro:
@@ -5414,7 +5367,7 @@ pipeline:
       notebook_path: results/fig_notebooks/SparHydro.ipynb
       inputs:
         - from_stage_outputs: postpro-SparHydro
-      html_storage:
+      html_storage: null
       executed_ipynb_storage: git
       outputs: []
     viz-SweepGeoms:
@@ -5423,7 +5376,7 @@ pipeline:
       notebook_path: results/fig_notebooks/SweepGeoms.ipynb
       inputs:
         - from_stage_outputs: postpro-SweepGeoms
-      html_storage:
+      html_storage: null
       executed_ipynb_storage: git
       outputs: []
     viz-Validation:
@@ -5432,7 +5385,7 @@ pipeline:
       notebook_path: results/fig_notebooks/Validation.ipynb
       inputs:
         - from_stage_outputs: postpro-Validation
-      html_storage:
+      html_storage: null
       executed_ipynb_storage: git
       outputs: []
     viz-Wecsim:
@@ -5441,7 +5394,7 @@ pipeline:
       notebook_path: results/fig_notebooks/Wecsim.ipynb
       inputs:
         - from_stage_outputs: postpro-Wecsim
-      html_storage:
+      html_storage: null
       executed_ipynb_storage: git
       outputs: []
     pyxdsm:
@@ -5477,7 +5430,7 @@ pipeline:
       outputs:
         - pubs/renewable-energy-mdo/figs/from-matlab/
         - pubs/renewable-energy-mdo/tables/from-matlab/
-      command: ./mymatlab "add_mdocean_path();
+      command: ./mymatlab "add_mdocean_path(); 
         move_results_to_pubs('RE');"
     move-aor-results:
       kind: shell-command
@@ -5509,7 +5462,7 @@ pipeline:
       outputs:
         - pubs/applied-ocean-research-model/figs/from-matlab/
         - pubs/applied-ocean-research-model/tables/from-matlab/
-      command: ./mymatlab "add_mdocean_path();
+      command: ./mymatlab "add_mdocean_path(); 
         move_results_to_pubs('AOR');"
     aor-results-to-latex:
       kind: json-to-latex
@@ -5678,9 +5631,9 @@ pipeline:
     copy-dissertation-only-figs-2:
       kind: map-paths
       paths:
-        - src:
+        - src: 
             mdocean/plots/non_matlab_figs/pdf/two_port_dimension_coeff_chain.pdf
-          dest:
+          dest: 
             pubs/dissertation/figs/two_port_dimension_coeff_chain.pdf
           kind: file-to-file
     copy-shared-latex:
@@ -5699,25 +5652,25 @@ pipeline:
         - src: pubs/shared/references.bib
           dest: pubs/UMERC-2025-grid-value/references.bib
           kind: file-to-file
-        - src:
+        - src: 
             mdocean/simulation/modules/OpenFLASH/pubs/JFM/zotero-meem-refs.bib
           dest: pubs/applied-ocean-research-model/zotero-meem-refs.bib
           kind: file-to-file
-        - src:
+        - src: 
             mdocean/simulation/modules/OpenFLASH/pubs/JFM/zotero-meem-refs.bib
           dest: pubs/renewable-energy-mdo/zotero-meem-refs.bib
           kind: file-to-file
-        - src:
+        - src: 
             mdocean/simulation/modules/OpenFLASH/pubs/JFM/zotero-meem-refs.bib
           dest: pubs/UMERC-2025-grid-value/zotero-meem-refs.bib
           kind: file-to-file
-        - src:
+        - src: 
             mdocean/simulation/modules/OpenFLASH/pubs/JFM/zotero-meem-refs.bib
           dest: pubs/applied-ocean-research-model/zotero-meem-refs.bib
           kind: file-to-file
         # bib style file
         - src: pubs/shared/elsarticle-num-names.bst
-          dest:
+          dest: 
             pubs/applied-ocean-research-model/elsarticle-num-names.bst
           kind: file-to-file
         - src: pubs/shared/elsarticle-num-names.bst
@@ -5762,46 +5715,46 @@ pipeline:
           kind: file-to-file
         # glossary shared
         - src: pubs/shared/glossary/glossary-symbols-shared.tex
-          dest:
+          dest: 
             pubs/applied-ocean-research-model/glossary/glossary-symbols-shared.tex
           kind: file-to-file
         - src: pubs/shared/glossary/glossary-symbols-shared.tex
-          dest:
+          dest: 
             pubs/renewable-energy-mdo/glossary/glossary-symbols-shared.tex
           kind: file-to-file
         - src: pubs/shared/glossary/glossary-symbols-shared.tex
-          dest:
+          dest: 
             pubs/UMERC-2025-grid-value/glossary/glossary-symbols-shared.tex
           kind: file-to-file
         - src: pubs/shared/glossary/glossary-symbols-shared.tex
           dest: pubs/dissertation/glossary/glossary-symbols-shared.tex
           kind: file-to-file
         - src: pubs/shared/glossary/glossary-symbols-shared.tex
-          dest:
+          dest: 
             mdocean/simulation/modules/OpenFLASH/pubs/JFM/glossary/glossary-symbols-shared.tex
           kind: file-to-file
         # glossary acronyms
         - src: pubs/shared/glossary/glossary-acronyms.tex
-          dest:
+          dest: 
             pubs/applied-ocean-research-model/glossary/glossary-acronyms.tex
           kind: file-to-file
         - src: pubs/shared/glossary/glossary-acronyms.tex
           dest: pubs/renewable-energy-mdo/glossary/glossary-acronyms.tex
           kind: file-to-file
         - src: pubs/shared/glossary/glossary-acronyms.tex
-          dest:
+          dest: 
             pubs/UMERC-2025-grid-value/glossary/glossary-acronyms.tex
           kind: file-to-file
         - src: pubs/shared/glossary/glossary-acronyms.tex
           dest: pubs/dissertation/glossary/glossary-acronyms.tex
           kind: file-to-file
         - src: pubs/shared/glossary/glossary-acronyms.tex
-          dest:
+          dest: 
             mdocean/simulation/modules/OpenFLASH/pubs/JFM/glossary/glossary-acronyms.tex
           kind: file-to-file
         # glossary setup
         - src: pubs/shared/glossary/glossary-setup.tex
-          dest:
+          dest: 
             pubs/applied-ocean-research-model/glossary/glossary-setup.tex
           kind: file-to-file
         - src: pubs/shared/glossary/glossary-setup.tex
@@ -5814,24 +5767,24 @@ pipeline:
           dest: pubs/dissertation/glossary/glossary-setup.tex
           kind: file-to-file
         - src: pubs/shared/glossary/glossary-setup.tex
-          dest:
+          dest: 
             mdocean/simulation/modules/OpenFLASH/pubs/JFM/glossary/glossary-setup.tex
           kind: file-to-file
           # no appendix glossary
         - src: pubs/shared/glossary/no-appendix-glossary.tex
-          dest:
+          dest: 
             pubs/applied-ocean-research-model/glossary/no-appendix-glossary.tex
           kind: file-to-file
         - src: pubs/shared/glossary/no-appendix-glossary.tex
-          dest:
+          dest: 
             pubs/renewable-energy-mdo/glossary/no-appendix-glossary.tex
           kind: file-to-file
         - src: pubs/shared/glossary/no-appendix-glossary.tex
-          dest:
+          dest: 
             pubs/UMERC-2025-grid-value/glossary/no-appendix-glossary.tex
           kind: file-to-file
         - src: pubs/shared/glossary/no-appendix-glossary.tex
-          dest:
+          dest: 
             mdocean/simulation/modules/OpenFLASH/pubs/JFM/glossary/no-appendix-glossary.tex
           kind: file-to-file
     paperlint-aor:
@@ -5907,7 +5860,7 @@ pipeline:
       outputs:
         - path: dev/latex/Paper-Linter/lint-umerc.txt
           storage: git
-        - path:
+        - path: 
             pubs/shared/glossary/glossary-symbols-umerc-generated.tex
           storage: git
     paperlint-jfm:
@@ -5954,11 +5907,11 @@ pipeline:
       outputs:
         - pubs/renewable-energy-mdo/mdocean.pdf
         - path: pubs/renewable-energy-mdo/aux/
-          storage:
+          storage: null
           delete_before_run: false
     build-AOR-review-response:
       kind: latex
-      target_path:
+      target_path: 
         pubs/applied-ocean-research-model/reviewer_response.tex
       environment: tex
       inputs:
@@ -5987,7 +5940,7 @@ pipeline:
       outputs:
         - pubs/applied-ocean-research-model/main.pdf
         - path: pubs/applied-ocean-research-model/aux/
-          storage:
+          storage: null
           delete_before_run: false
       diffs:
         - aor-submitted # first submission
@@ -5995,34 +5948,34 @@ pipeline:
     make-AOR-diff-manual:
       kind: shell-command
       environment: _system
-      command: calkit latex diff -e tex --no-check --from
-        ac5af6bc652a9390e5cb68043b6a4b6ad7c7aa2a --to HEAD
-        --revision-key ecd622a0fa34..522308fb4033 -r
-        pubs/applied-ocean-research-model/.latexmkrc --input
-        pubs/applied-ocean-research-model/sections/ --input
-        pubs/applied-ocean-research-model/figs/from-matlab/ --input
-        pubs/applied-ocean-research-model/figs/manual/ --input
-        pubs/applied-ocean-research-model/figs/tikz/ --input
-        pubs/applied-ocean-research-model/tables/ --input
-        pubs/applied-ocean-research-model/numeric-results.tex --input
-        pubs/applied-ocean-research-model/elsarticle-num-names.bst
+      command: calkit latex diff -e tex --no-check --from 
+        ac5af6bc652a9390e5cb68043b6a4b6ad7c7aa2a --to HEAD 
+        --revision-key ecd622a0fa34..522308fb4033 -r 
+        pubs/applied-ocean-research-model/.latexmkrc --input 
+        pubs/applied-ocean-research-model/sections/ --input 
+        pubs/applied-ocean-research-model/figs/from-matlab/ --input 
+        pubs/applied-ocean-research-model/figs/manual/ --input 
+        pubs/applied-ocean-research-model/figs/tikz/ --input 
+        pubs/applied-ocean-research-model/tables/ --input 
+        pubs/applied-ocean-research-model/numeric-results.tex --input 
+        pubs/applied-ocean-research-model/elsarticle-num-names.bst 
         --input pubs/applied-ocean-research-model/references.bib --input
-        pubs/applied-ocean-research-model/zotero-meem-refs.bib --input
-        pubs/applied-ocean-research-model/commands-aor.tex --input
-        pubs/applied-ocean-research-model/shared-pkg.tex --input
-        pubs/applied-ocean-research-model/cas-dc.cls --input
-        pubs/applied-ocean-research-model/cas-common.sty --input
-        pubs/applied-ocean-research-model/stars-cc-by-sa.tex --input
-        pubs/applied-ocean-research-model/glossary/ --output-dir
-        .calkit/latex-diffs/aor-submitted
-        pubs/applied-ocean-research-model/main.tex --keep-tex ; tail -n
-        +3 pubs/applied-ocean-research-model/main-diff.tex | python
-        dev/latex/latexdiff/glossary-latexdiff-filter.py >
+        pubs/applied-ocean-research-model/zotero-meem-refs.bib --input 
+        pubs/applied-ocean-research-model/commands-aor.tex --input 
+        pubs/applied-ocean-research-model/shared-pkg.tex --input 
+        pubs/applied-ocean-research-model/cas-dc.cls --input 
+        pubs/applied-ocean-research-model/cas-common.sty --input 
+        pubs/applied-ocean-research-model/stars-cc-by-sa.tex --input 
+        pubs/applied-ocean-research-model/glossary/ --output-dir 
+        .calkit/latex-diffs/aor-submitted 
+        pubs/applied-ocean-research-model/main.tex --keep-tex ; tail -n 
+        +3 pubs/applied-ocean-research-model/main-diff.tex | python 
+        dev/latex/latexdiff/glossary-latexdiff-filter.py > 
         pubs/applied-ocean-research-model/main-diff-manual.tex
         #--latexdiff-arg '--filter-script="/work/dev/latex/latexdiff/de-macro-wrapper.sh"'
     build-AOR-paper-diff-manual:
       kind: latex
-      target_path:
+      target_path: 
         pubs/applied-ocean-research-model/main-diff-manual.tex
       environment: tex
       latexmkrc_path: pubs/applied-ocean-research-model/.latexmkrc
@@ -6108,7 +6061,7 @@ pipeline:
     get-aor-latexdiff-dvc-deps:
       kind: shell-command
       environment: yq-conda
-      command: bash dev/latex/latexdiff/get-aor-latexdiff-dvc-deps.sh
+      command: bash dev/latex/latexdiff/get-aor-latexdiff-dvc-deps.sh 
         aor-submitted HEAD
       inputs:
         - dev/latex/latexdiff/get-aor-latexdiff-dvc-deps.sh
@@ -6118,15 +6071,15 @@ pipeline:
     make-aor-latexdiff:
       kind: shell-command
       environment: tex
-      command: rm -rf git-latexdiff.* && DVC_REPO_ROOT="/work"
-        DVC_CACHE_DIR="/work/.dvc/cache"
+      command: rm -rf git-latexdiff.* && DVC_REPO_ROOT="/work" 
+        DVC_CACHE_DIR="/work/.dvc/cache" 
         DVC_DEPS_JSON="/work/dev/latex/latexdiff/aor-latexdiff-dvc-deps.json"
-        git latexdiff --no-view --tmpdirprefix . --main
-        pubs/applied-ocean-research-model/main.tex --whole-tree
-        --ignore-latex-errors --latexmk --latexpand --makeatletter
-        --graphics-markup=both --filter
-        'dev/latex/latexdiff/latexdiff-link-figs.sh' --prepare 'python3
-        ../new/dev/latex/latexdiff/latexdiff-prepare.py' -o
+        git latexdiff --no-view --tmpdirprefix . --main 
+        pubs/applied-ocean-research-model/main.tex --whole-tree 
+        --ignore-latex-errors --latexmk --latexpand --makeatletter 
+        --graphics-markup=both --filter 
+        'dev/latex/latexdiff/latexdiff-link-figs.sh' --prepare 'python3 
+        ../new/dev/latex/latexdiff/latexdiff-prepare.py' -o 
         pubs/applied-ocean-research-model/main-diff.pdf aor-submitted --
         < /dev/null
       inputs:
@@ -6165,7 +6118,7 @@ pipeline:
       notebook_path: pubs/applied-ocean-research-model/view_figs.ipynb
       inputs:
         - pubs/applied-ocean-research-model/figs/
-      html_storage:
+      html_storage: null
       executed_ipynb_storage: git
     view-re-figs:
       kind: jupyter-notebook
@@ -6173,7 +6126,7 @@ pipeline:
       notebook_path: pubs/renewable-energy-mdo/view_figs.ipynb
       inputs:
         - pubs/renewable-energy-mdo/figs/
-      html_storage:
+      html_storage: null
       executed_ipynb_storage: git
     all-viz:
       kind: shell-command
@@ -6293,32 +6246,32 @@ pipeline:
     #     - path: pubs/defense/quarto/slides.pdf
     merge-ours:
       kind: shell-command
-      command: git fetch origin $UPSTREAM && git merge origin/$UPSTREAM
+      command: git fetch origin $UPSTREAM && git merge origin/$UPSTREAM 
         <<< "o"
       environment: _system
       always_run: false
     merge-theirs:
       kind: shell-command
-      command: git fetch origin $UPSTREAM && git merge origin/$UPSTREAM
+      command: git fetch origin $UPSTREAM && git merge origin/$UPSTREAM 
         <<< "t"
       environment: _system
       always_run: false
 publications:
   - path: pubs/applied-ocean-research-model/main.pdf
     title: Modeling - Journal (Applied Ocean Research)
-    description: Development, Validation, and Benchmarking of a
+    description: Development, Validation, and Benchmarking of a 
       Multidisciplinary Semi-Analytical Model for Wave Energy Converters
     kind: journal-article
     stage: build-AOR-paper
   - path: pubs/renewable-energy-mdo/mdocean.pdf
     title: Optimization - Journal (Renewable Energy)
-    description: Leveraging Multidisciplinary Design Optimization to
+    description: Leveraging Multidisciplinary Design Optimization to 
       Advance Wave Energy Converter Viability
     kind: journal-article
     stage: build-RE-paper
   - path: pubs/UMERC-2025-grid-value/UMERC_2025_grid_value.pdf
     title: Grid Value - Conference (UMERC)
-    description: WEC optimization to maximize grid economic value and
+    description: WEC optimization to maximize grid economic value and 
       avoided emissions
     kind: conference-paper
     stage: build-pubs-umerc-2025-grid-value
@@ -6390,8 +6343,8 @@ releases:
     record_id: 22713459
     doi: 10.5281/zenodo.22713459
     url: https://doi.org/10.5281/zenodo.22713459
-    description:
+    description: null
     internal: false
-    stored_path:
+    stored_path: null
 references:
   - path: references.bib
