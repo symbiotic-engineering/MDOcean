@@ -139,12 +139,14 @@ stages:
     desc: Automatically generated wrapper for subproject
       'mdocean/simulation/modules/OpenFLASH'. Changes made here will be
       overwritten.
-  dummy:
-    cmd: echo "dummy"
-    deps: []
-    outs: []
-    desc: Automatically generated from the 'dummy' stage in calkit.yaml. Changes
-      made here will be overwritten.
+  copy-mdocean-version:
+    cmd: cp mdocean/__version__.py mdocean/__version__.toml
+    deps:
+      - mdocean/__version__.py
+    outs:
+      - mdocean/__version__.toml
+    desc: Automatically generated from the 'copy-mdocean-version' stage in
+      calkit.yaml. Changes made here will be overwritten.
   svg2pdf:
     cmd: calkit export inkscape "${item.name}.svg" -o "${item.name}.pdf" --env
       inkscape
@@ -5204,8 +5206,10 @@ stages:
       addpath('tests'); run_tests('AOR')\""
     deps:
       - tests/
+      - mdocean/.gitignore
       - mdocean/SAFE/
       - mdocean/__version__.py
+      - mdocean/__version__.toml
       - mdocean/analysis/
       - mdocean/inputs/
       - mdocean/optimization/
@@ -5290,8 +5294,10 @@ stages:
       addpath('tests'); run_tests('RE')\""
     deps:
       - tests/
+      - mdocean/.gitignore
       - mdocean/SAFE/
       - mdocean/__version__.py
+      - mdocean/__version__.toml
       - mdocean/analysis/
       - mdocean/inputs/
       - mdocean/optimization/
@@ -7039,10 +7045,13 @@ stages:
       - pubs/renewable-energy-mdo/glossary/
       - pubs/renewable-energy-mdo/cas-common.sty
       - .calkit/env-locks/tex
+      - pubs/dissertation/figs/methodology_flowchart_dissertation.pdf
+      - pubs/renewable-energy-mdo/figs/from-matlab
       - pubs/renewable-energy-mdo/cas-model2-names.bst
-      - pubs/renewable-energy-mdo/figs/methodology_flowchart_dissertation.pdf
       - pubs/renewable-energy-mdo/figure-widths.tex
       - pubs/renewable-energy-mdo/table-column-specs.tex
+      - pubs/renewable-energy-mdo/calkit.sty
+      - pubs/renewable-energy-mdo/_calkit/values.tex
       - pubs/renewable-energy-mdo/.latexmkrc
     outs:
       - pubs/renewable-energy-mdo/mdocean.pdf
@@ -7084,10 +7093,13 @@ stages:
       - pubs/applied-ocean-research-model/stars-cc-by-sa.tex
       - pubs/applied-ocean-research-model/glossary/
       - .calkit/env-locks/tex
+      - mdocean/__version__.toml
       - pubs/applied-ocean-research-model/appendices.tex
       - pubs/applied-ocean-research-model/content.tex
       - pubs/applied-ocean-research-model/figure-widths.tex
       - pubs/applied-ocean-research-model/table-column-specs.tex
+      - pubs/applied-ocean-research-model/calkit.sty
+      - pubs/applied-ocean-research-model/_calkit/values.tex
       - pubs/applied-ocean-research-model/.latexmkrc
     outs:
       - pubs/applied-ocean-research-model/main.pdf
@@ -7114,6 +7126,7 @@ stages:
       pubs/applied-ocean-research-model/cas-common.sty --input
       pubs/applied-ocean-research-model/stars-cc-by-sa.tex --input
       pubs/applied-ocean-research-model/glossary/ --input
+      mdocean/__version__.toml --input
       pubs/applied-ocean-research-model/appendices.tex --input
       pubs/applied-ocean-research-model/content.tex --input
       pubs/applied-ocean-research-model/figure-widths.tex --input
@@ -7138,10 +7151,13 @@ stages:
       - pubs/applied-ocean-research-model/stars-cc-by-sa.tex
       - pubs/applied-ocean-research-model/glossary/
       - .calkit/env-locks/tex
+      - mdocean/__version__.toml
       - pubs/applied-ocean-research-model/appendices.tex
       - pubs/applied-ocean-research-model/content.tex
       - pubs/applied-ocean-research-model/figure-widths.tex
       - pubs/applied-ocean-research-model/table-column-specs.tex
+      - pubs/applied-ocean-research-model/calkit.sty
+      - pubs/applied-ocean-research-model/_calkit/values.tex
       - pubs/applied-ocean-research-model/.latexmkrc
     outs:
       - .calkit/latex-diffs/aor-submitted/pubs/applied-ocean-research-model/main.pdf
@@ -7261,6 +7277,8 @@ stages:
       - pubs/dissertation/glossary/
       - .calkit/env-locks/tex
       - mdocean/simulation/modules/OpenFLASH/pubs/JFM/glossary/glossary-symbols-jfm.tex
+      - pubs/dissertation/calkit.sty
+      - pubs/dissertation/_calkit/values.tex
     outs:
       - pubs/dissertation/sampleThesis.pdf
       - pubs/dissertation/aux/:

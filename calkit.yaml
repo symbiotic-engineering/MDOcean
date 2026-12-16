@@ -101,10 +101,14 @@ subprojects:
   - path: mdocean/simulation/modules/OpenFLASH
 pipeline:
   stages:
-    dummy:
+    copy-mdocean-version:
       kind: command
       environment: _system
-      command: echo "dummy"
+      command: cp mdocean/__version__.py mdocean/__version__.toml
+      inputs:
+        - mdocean/__version__.py
+      outputs:
+        - mdocean/__version__.toml
     svg2pdf:
       kind: inkscape-export
       environment: inkscape
