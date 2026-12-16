@@ -17,6 +17,18 @@ environments:
     description: Mermaid CLI via Docker.
     wdir: /data
     command_mode: entrypoint
+  mermaid-w-font:
+    kind: docker
+    path: mdocean/plots/non_matlab_figs/mermaid/mermaid.Dockerfile
+    description: Mermaid CLI with custom fonts via Docker.
+    image: mermaid-w-font
+    command_mode: entrypoint
+    wdir: /data
+    inputs:
+      - mdocean/plots/non_matlab_figs/mermaid/fonts/CharisSIL-Regular.ttf
+      - mdocean/plots/non_matlab_figs/mermaid/fonts/CharisSIL-Italic.ttf
+      - mdocean/plots/non_matlab_figs/mermaid/fonts/CharisSIL-Bold.ttf
+      - mdocean/plots/non_matlab_figs/mermaid/fonts/CharisSIL-BoldItalic.ttf
   inkscape:
     kind: docker
     image: minidocks/inkscape:latest
@@ -32,27 +44,52 @@ environments:
     image: ghcr.io/quarto-dev/quarto:latest
     description: Quarto via Docker.
     wdir: /data
-  playwright:
-    kind: docker
-    path: pubs/defense/quarto/Dockerfile
-    description: Playwright via Docker.
-    image: playwright
+  # playwright:
+  #   kind: docker
+  #   path: pubs/defense/quarto/Dockerfile
+  #   description: Playwright via Docker.
+  #   image: playwright
   bibtex-conda:
     path: dev/latex/environment.yml
     kind: conda
+  yq-conda:
+    path: dev/latex/latexdiff/environment.yml
+    kind: conda
+  pyfont:
+    kind: uv
+    path: .calkit/envs/pyfont/pyproject.toml
+  ruamel:
+    kind: uv
+    path: .calkit/envs/ruamel/pyproject.toml
 requirements:
   - docker
+  - kind: font
+    name: Charis SIL
+    path: mdocean/plots/non_matlab_figs/mermaid/fonts/CharisSIL-*.ttf
+  - kind: setup
+    name: charis-font-matlab
+    setup_command: |
+      ./mymatlab "copyfile('mdocean/plots/non_matlab_figs/mermaid/fonts/CharisSIL-*.ttf', fullfile( char(java.lang.System.getProperty('java.home')), 'lib', 'fonts'))"
+    check_command: |
+      ./mymatlab "java.awt.GraphicsEnvironment.getLocalGraphicsEnvironment().getAvailableFontFamilyNames()" | grep -i charis
+    description: Install Charis SIL font to matlab
+  - kind: setup
+    name: github-cli-login
+    setup_command: |
+      gh auth token || gh auth status || gh auth login
+    check_command: |
+      bash --noprofile --norc -c "gh auth status"
+  - kind: setup
+    name: GITHUB_TOKEN
+    setup_command: calkit set-env-var GITHUB_TOKEN "$(gh auth token)"
+    check_command: cat .env | grep GITHUB_TOKEN
+
   # - matlab
 env_vars:
   QT_QPA_PLATFORM: offscreen
   HOME: /tmp # for inkscape container, to avoid permission issues
   UPSTREAM: main # for dvc merge
 parameters:
-  mermaid_name:
-    - taxonomy
-    - mod_freq_domain_ctrl_synthesis
-    - mod_freq_domain_ctrl_evaluation
-    - mod_freq_domain_ctrl_combined
   latex_standalone_name:
     - circuit_intrinsic
     - circuit_pto
@@ -64,45 +101,77 @@ subprojects:
   - path: mdocean/simulation/modules/OpenFLASH
 pipeline:
   stages:
-    svg2pdf:
+    copy-mdocean-version:
       kind: command
+      environment: _system
+      command: cp mdocean/__version__.py mdocean/__version__.toml
+      inputs:
+        - mdocean/__version__.py
+      outputs:
+        - mdocean/__version__.toml
+    svg2pdf:
+      kind: inkscape-export
       environment: inkscape
-      command: inkscape {name}.svg --export-type=pdf 
-        --export-filename={name}.pdf
+      source_path: "{name}.svg"
       iterate_over:
         - arg_name: name
           values:
             - pubs/dissertation/images/neurodiversity_image
-      inputs:
-        - ./{name}.svg
+            - charis
       outputs:
-        - ./{name}.pdf
+        - path: "{name}.pdf"
+          storage: dvc
     mermaid-make-pdfs:
       kind: command
-      environment: mermaid
-      command: -i mdocean/plots/non_matlab_figs/{name}.mmd -o 
-        mdocean/plots/non_matlab_figs/pdf/{name}.pdf -f
+      environment: mermaid-w-font
+      command: -i mdocean/plots/non_matlab_figs/mermaid/{name}.mmd -o 
+        mdocean/plots/non_matlab_figs/pdf/{name}.pdf --cssFile 
+        mdocean/plots/non_matlab_figs/mermaid/{css}.css
       iterate_over:
-        - arg_name: name
+        - arg_name: [name, css]
           values:
-            - parameter: mermaid_name
+            - [assumptions, no-custom-style]
+            - [taxonomy, clear-arrowheads]
+            - [mod_freq_domain_ctrl_synthesis, no-custom-style]
+            - [mod_freq_domain_ctrl_evaluation, no-custom-style]
+            - [mod_freq_domain_ctrl_combined, no-custom-style]
       inputs:
-        - mdocean/plots/non_matlab_figs/{name}.mmd
+        - mdocean/plots/non_matlab_figs/mermaid/{name}.mmd
+        - mdocean/plots/non_matlab_figs/mermaid/{css}.css
       outputs:
         - mdocean/plots/non_matlab_figs/pdf/{name}.pdf
     mermaid-make-pngs:
       kind: command
       environment: mermaid
-      command: -i mdocean/plots/non_matlab_figs/{name}.mmd -o 
-        mdocean/plots/non_matlab_figs/img/{name}.png
+      command: -i mdocean/plots/non_matlab_figs/mermaid/{name}.mmd -o 
+        mdocean/plots/non_matlab_figs/img/{name}.png --cssFile 
+        mdocean/plots/non_matlab_figs/mermaid/{css}.css
       iterate_over:
-        - arg_name: name
+        - arg_name: [name, css]
           values:
-            - parameter: mermaid_name
+            - [assumptions, no-custom-style]
+            - [taxonomy, clear-arrowheads]
+            - [mod_freq_domain_ctrl_synthesis, no-custom-style]
+            - [mod_freq_domain_ctrl_evaluation, no-custom-style]
+            - [mod_freq_domain_ctrl_combined, no-custom-style]
       inputs:
-        - mdocean/plots/non_matlab_figs/{name}.mmd
+        - mdocean/plots/non_matlab_figs/mermaid/{name}.mmd
+        - mdocean/plots/non_matlab_figs/mermaid/{css}.css
       outputs:
         - path: mdocean/plots/non_matlab_figs/img/{name}.png
+    test-charis:
+      kind: shell-command
+      environment: _system
+      command: ./mymatlab "add_mdocean_path(); font_Charis"
+      inputs:
+        - mdocean/plots/matlab_figs/font_Charis.m
+        - mdocean/plots/util/save_fig_with_diagnostic.m
+        - mdocean/plots/non_matlab_figs/mermaid/fonts/CharisSIL-Regular.ttf
+        - mdocean/plots/non_matlab_figs/mermaid/fonts/CharisSIL-Bold.ttf
+        - mdocean/plots/non_matlab_figs/mermaid/fonts/CharisSIL-Italic.ttf
+        - mdocean/plots/non_matlab_figs/mermaid/fonts/CharisSIL-BoldItalic.ttf
+      outputs:
+        - charis.svg
     make-drag-integral:
       kind: shell-command
       environment: _system
@@ -150,18 +219,6 @@ pipeline:
         - mdocean/simulation/
       outputs:
         - path: calkit_stages.yaml
-          storage: git
-    build-symbol-glossary-shared:
-      kind: python-script
-      environment: pubs
-      script_path: dev/latex/merge_symbol_glossaries.py
-      inputs:
-        - pubs/applied-ocean-research-model/symbol-glossary-aor.tex
-        - pubs/renewable-energy-mdo/symbol-glossary-re.tex
-        - mdocean/simulation/modules/OpenFLASH/pubs/JFM/symbol-glossary-jfm.tex
-        # - pubs/UMERC-2025-grid-value/symbol-glossary-umerc.tex
-      outputs:
-        - path: pubs/dissertation/symbol-glossary-dissertation.tex
           storage: git
     analysis-AllFigCompare:
       kind: shell-command
@@ -537,6 +594,7 @@ pipeline:
         - ./mdocean/plots/matlab_figs/dynamics_results/make_slamming_plot.m
         - ./mdocean/plots/matlab_figs/dynamics_results/plot_drag_convergence.m
         - ./mdocean/plots/matlab_figs/dynamics_results/plot_drag_integral_debug.m
+        - ./mdocean/plots/matlab_figs/module_demos/MDF_vs_SAND.m
         - ./mdocean/plots/util/bluewhitered.m
         - ./mdocean/plots/util/check_fig_size.m
         - ./mdocean/plots/util/contourx.m
@@ -576,6 +634,8 @@ pipeline:
         - ./mdocean/simulation/simulation.m
         - results/Constraints/intermed.mat
       outputs:
+        - results/Constraints/MDF_vs_SAND.pdf
+        - results/Constraints/MDF_vs_SAND.fig
         - path: results/Constraints/constraints.tex
           storage: git
         - results/Constraints/end.mat
@@ -3443,7 +3503,9 @@ pipeline:
         - results/ReadNonMatlabFigs/sim_runtime.pdf
         - results/ReadNonMatlabFigs/taxonomy.pdf
         - results/ReadNonMatlabFigs/trapezoid.pdf
+        - results/ReadNonMatlabFigs/two_port_dimension_coeff_chain.pdf
         - results/ReadNonMatlabFigs/xdsm.pdf
+        - results/ReadNonMatlabFigs/assumptions.pdf
         - results/ReadNonMatlabFigs/end.mat
         - path: results/ReadNonMatlabFigs/end.json
           storage: git
@@ -5002,57 +5064,6 @@ pipeline:
         - results/Wecsim/wecsim_sparcd0_floatcd0_multibody_1_meem_10_geom_report.pdf
         - results/Wecsim/wecsim_sparcd1_floatcd1_multibody_1_meem_off_geom_report.pdf
         - results/Wecsim/wecsim_sparcd1_floatcd1_multibody_1_meem_10_geom_report.pdf
-    postpro-WithTables:
-      kind: shell-command
-      environment: _system
-      command: echo "Running postprocessing for all stages with tables."
-      inputs:
-        - from_stage_outputs: postpro-Comparison
-        - from_stage_outputs: postpro-Constraints
-        - from_stage_outputs: postpro-Cost
-        - from_stage_outputs: postpro-DesignSpaceExploration
-        - from_stage_outputs: postpro-DesignVars
-        - from_stage_outputs: postpro-GradientOptimFigFunc
-        - from_stage_outputs: postpro-LocationSensitivity
-        - from_stage_outputs: postpro-Multistart
-        - from_stage_outputs: postpro-Parameters
-        - from_stage_outputs: postpro-Validation
-        - from_stage_outputs: postpro-Wecsim
-    all-postpro:
-      kind: shell-command
-      environment: _system
-      command: echo "Running postprocessing for all stages."
-      inputs:
-        - from_stage_outputs: postpro-AllFigCompare
-        - from_stage_outputs: postpro-Comparison
-        - from_stage_outputs: postpro-Constraints
-        - from_stage_outputs: postpro-Cost
-        - from_stage_outputs: postpro-DampingPlateStructures
-        - from_stage_outputs: postpro-DescFcns
-        - from_stage_outputs: postpro-DesignSpaceExploration
-        - from_stage_outputs: postpro-DesignVars
-        - from_stage_outputs: postpro-DragIntegral
-        - from_stage_outputs: postpro-FitOlaya
-        - from_stage_outputs: postpro-ForceSaturationFigFunc
-        - from_stage_outputs: postpro-GradientOptimFigFunc
-        - from_stage_outputs: postpro-HydroCoeffFigFunc
-        - from_stage_outputs: postpro-LocationSensitivity
-        - from_stage_outputs: postpro-Meem
-        - from_stage_outputs: postpro-Multistart
-        - from_stage_outputs: postpro-ParamSensitivities
-        - from_stage_outputs: postpro-Parameters
-        - from_stage_outputs: postpro-ParetoFigFunc
-        - from_stage_outputs: postpro-ParetoSweep
-        - from_stage_outputs: postpro-PtoSweep
-        - from_stage_outputs: postpro-QPCircles
-        - from_stage_outputs: postpro-ReadNonMatlabFigs
-        - from_stage_outputs: postpro-RunSingleFigFunc
-        - from_stage_outputs: postpro-Runtime
-        - from_stage_outputs: postpro-Slamming
-        - from_stage_outputs: postpro-SparHydro
-        - from_stage_outputs: postpro-SweepGeoms
-        - from_stage_outputs: postpro-Validation
-        - from_stage_outputs: postpro-Wecsim
     test-aor:
       kind: shell-command
       environment: _system
@@ -5609,14 +5620,6 @@ pipeline:
         - src: results/SparHydro/spar_added_mass.pdf
           dest: pubs/dissertation/figs/from-matlab/spar_added_mass.pdf
           kind: file-to-file
-    copy-dissertation-only-figs-2:
-      kind: map-paths
-      paths:
-        - src: 
-            mdocean/plots/non_matlab_figs/pdf/two_port_dimension_coeff_chain.pdf
-          dest: 
-            pubs/dissertation/figs/two_port_dimension_coeff_chain.pdf
-          kind: file-to-file
     copy-shared-latex:
       kind: map-paths
       paths:
@@ -5645,7 +5648,6 @@ pipeline:
             mdocean/simulation/modules/OpenFLASH/pubs/JFM/zotero-meem-refs.bib
           dest: pubs/UMERC-2025-grid-value/zotero-meem-refs.bib
           kind: file-to-file
-                #
         - src: 
             mdocean/simulation/modules/OpenFLASH/pubs/JFM/zotero-meem-refs.bib
           dest: pubs/applied-ocean-research-model/zotero-meem-refs.bib
@@ -5665,7 +5667,20 @@ pipeline:
         - src: pubs/shared/shared-pkg.tex
           dest: pubs/renewable-energy-mdo/shared-pkg.tex
           kind: file-to-file
-        #
+        # shared figure/table styles
+        - src: pubs/shared/figure-widths.tex
+          dest: pubs/applied-ocean-research-model/figure-widths.tex
+          kind: file-to-file
+        - src: pubs/shared/figure-widths.tex
+          dest: pubs/renewable-energy-mdo/figure-widths.tex
+          kind: file-to-file
+        - src: pubs/shared/table-column-specs.tex
+          dest: pubs/applied-ocean-research-model/table-column-specs.tex
+          kind: file-to-file
+        - src: pubs/shared/table-column-specs.tex
+          dest: pubs/renewable-energy-mdo/table-column-specs.tex
+          kind: file-to-file
+        # elsarticle class files
         - src: pubs/shared/els-cas/cas-dc.cls
           dest: pubs/applied-ocean-research-model/cas-dc.cls
           kind: file-to-file
@@ -5675,7 +5690,7 @@ pipeline:
         - src: pubs/shared/els-cas/cas-sc.cls
           dest: pubs/renewable-energy-mdo/cas-sc.cls
           kind: file-to-file
-        #
+        # elsarticle style files
         - src: pubs/shared/els-cas/cas-common.sty
           dest: pubs/applied-ocean-research-model/cas-common.sty
           kind: file-to-file
@@ -5739,6 +5754,23 @@ pipeline:
           dest: 
             mdocean/simulation/modules/OpenFLASH/pubs/JFM/glossary/glossary-setup.tex
           kind: file-to-file
+          # no appendix glossary
+        - src: pubs/shared/glossary/no-appendix-glossary.tex
+          dest: 
+            pubs/applied-ocean-research-model/glossary/no-appendix-glossary.tex
+          kind: file-to-file
+        - src: pubs/shared/glossary/no-appendix-glossary.tex
+          dest: 
+            pubs/renewable-energy-mdo/glossary/no-appendix-glossary.tex
+          kind: file-to-file
+        - src: pubs/shared/glossary/no-appendix-glossary.tex
+          dest: 
+            pubs/UMERC-2025-grid-value/glossary/no-appendix-glossary.tex
+          kind: file-to-file
+        - src: pubs/shared/glossary/no-appendix-glossary.tex
+          dest: 
+            mdocean/simulation/modules/OpenFLASH/pubs/JFM/glossary/no-appendix-glossary.tex
+          kind: file-to-file
     paperlint-aor:
       kind: python-script
       environment: pubs
@@ -5746,6 +5778,7 @@ pipeline:
       always_run: true
       args:
         - pubs/applied-ocean-research-model/main.tex
+        - --ignore pubs/applied-ocean-research-model/numeric-results.tex
         - --settings dev/latex/Paper-Linter/settings.txt
         - --params dev/latex/Paper-Linter/params-aor.txt
       inputs:
@@ -5860,6 +5893,13 @@ pipeline:
         - path: pubs/renewable-energy-mdo/aux/
           storage: null
           delete_before_run: false
+    build-AOR-review-response:
+      kind: latex
+      target_path: 
+        pubs/applied-ocean-research-model/reviewer_response.tex
+      environment: tex
+      inputs:
+        - pubs/applied-ocean-research-model/aux/main.aux
     build-AOR-paper:
       kind: latex
       target_path: pubs/applied-ocean-research-model/main.tex
@@ -5871,7 +5911,6 @@ pipeline:
         - pubs/applied-ocean-research-model/figs/manual/
         - pubs/applied-ocean-research-model/figs/tikz/
         - pubs/applied-ocean-research-model/tables/
-        - pubs/applied-ocean-research-model/main.tex
         - pubs/applied-ocean-research-model/numeric-results.tex
         - pubs/applied-ocean-research-model/elsarticle-num-names.bst
         - pubs/applied-ocean-research-model/references.bib
@@ -5880,12 +5919,68 @@ pipeline:
         - pubs/applied-ocean-research-model/shared-pkg.tex
         - pubs/applied-ocean-research-model/cas-dc.cls
         - pubs/applied-ocean-research-model/cas-common.sty
+        - pubs/applied-ocean-research-model/stars-cc-by-sa.tex
         - pubs/applied-ocean-research-model/glossary/
       outputs:
         - pubs/applied-ocean-research-model/main.pdf
         - path: pubs/applied-ocean-research-model/aux/
           storage: null
           delete_before_run: false
+      diffs:
+        - aor-submitted # first submission
+      # latex2arxiv: true
+    make-AOR-diff-manual:
+      kind: shell-command
+      environment: _system
+      command: calkit latex diff -e tex --no-check --from 
+        ac5af6bc652a9390e5cb68043b6a4b6ad7c7aa2a --to HEAD 
+        --revision-key ecd622a0fa34..522308fb4033 -r 
+        pubs/applied-ocean-research-model/.latexmkrc --input 
+        pubs/applied-ocean-research-model/sections/ --input 
+        pubs/applied-ocean-research-model/figs/from-matlab/ --input 
+        pubs/applied-ocean-research-model/figs/manual/ --input 
+        pubs/applied-ocean-research-model/figs/tikz/ --input 
+        pubs/applied-ocean-research-model/tables/ --input 
+        pubs/applied-ocean-research-model/numeric-results.tex --input 
+        pubs/applied-ocean-research-model/elsarticle-num-names.bst 
+        --input pubs/applied-ocean-research-model/references.bib --input
+        pubs/applied-ocean-research-model/zotero-meem-refs.bib --input 
+        pubs/applied-ocean-research-model/commands-aor.tex --input 
+        pubs/applied-ocean-research-model/shared-pkg.tex --input 
+        pubs/applied-ocean-research-model/cas-dc.cls --input 
+        pubs/applied-ocean-research-model/cas-common.sty --input 
+        pubs/applied-ocean-research-model/stars-cc-by-sa.tex --input 
+        pubs/applied-ocean-research-model/glossary/ --output-dir 
+        .calkit/latex-diffs/aor-submitted 
+        pubs/applied-ocean-research-model/main.tex --keep-tex ; tail -n 
+        +3 pubs/applied-ocean-research-model/main-diff.tex | python 
+        dev/latex/latexdiff/glossary-latexdiff-filter.py > 
+        pubs/applied-ocean-research-model/main-diff-manual.tex
+        #--latexdiff-arg '--filter-script="/work/dev/latex/latexdiff/de-macro-wrapper.sh"'
+    build-AOR-paper-diff-manual:
+      kind: latex
+      target_path: 
+        pubs/applied-ocean-research-model/main-diff-manual.tex
+      environment: tex
+      latexmkrc_path: pubs/applied-ocean-research-model/.latexmkrc
+      inputs:
+        - pubs/applied-ocean-research-model/sections/
+        - pubs/applied-ocean-research-model/figs/from-matlab/
+        - pubs/applied-ocean-research-model/figs/manual/
+        - pubs/applied-ocean-research-model/figs/tikz/
+        - pubs/applied-ocean-research-model/tables/
+        - pubs/applied-ocean-research-model/numeric-results.tex
+        - pubs/applied-ocean-research-model/elsarticle-num-names.bst
+        - pubs/applied-ocean-research-model/references.bib
+        - pubs/applied-ocean-research-model/zotero-meem-refs.bib
+        - pubs/applied-ocean-research-model/commands-aor.tex
+        - pubs/applied-ocean-research-model/shared-pkg.tex
+        - pubs/applied-ocean-research-model/cas-dc.cls
+        - pubs/applied-ocean-research-model/cas-common.sty
+        - pubs/applied-ocean-research-model/stars-cc-by-sa.tex
+        - pubs/applied-ocean-research-model/glossary/
+      outputs:
+        - pubs/applied-ocean-research-model/main-diff-manual.pdf
     build-UMERC-paper:
       kind: latex
       target_path: pubs/UMERC-2025-grid-value/UMERC_2025_grid_value.tex
@@ -5920,6 +6015,7 @@ pipeline:
         - pubs/applied-ocean-research-model/tables/
         - pubs/applied-ocean-research-model/appendices.tex
         - pubs/applied-ocean-research-model/commands-aor.tex
+        - pubs/applied-ocean-research-model/stars-cc-by-sa.tex
         - pubs/renewable-energy-mdo/numeric-results.tex
         - pubs/renewable-energy-mdo/sections/
         - pubs/renewable-energy-mdo/figs/
@@ -5940,12 +6036,57 @@ pipeline:
         - mdocean/simulation/modules/OpenFLASH/pubs/JFM/jfm-appendix.tex
         - mdocean/simulation/modules/OpenFLASH/pubs/JFM/jfm.bib
         - mdocean/simulation/modules/OpenFLASH/pubs/JFM/zotero-meem-refs.bib
-        # - pubs/dissertation/glossary/
+        - pubs/dissertation/glossary/
       outputs:
         - pubs/dissertation/sampleThesis.pdf
         - path: pubs/dissertation/aux/
           storage: dvc
           delete_before_run: false
+    get-aor-latexdiff-dvc-deps:
+      kind: shell-command
+      environment: yq-conda
+      command: bash dev/latex/latexdiff/get-aor-latexdiff-dvc-deps.sh 
+        aor-submitted HEAD
+      inputs:
+        - dev/latex/latexdiff/get-aor-latexdiff-dvc-deps.sh
+      outputs:
+        - path: dev/latex/latexdiff/aor-latexdiff-dvc-deps.json
+          storage: git
+    make-aor-latexdiff:
+      kind: shell-command
+      environment: tex
+      command: rm -rf git-latexdiff.* && DVC_REPO_ROOT="/work" 
+        DVC_CACHE_DIR="/work/.dvc/cache" 
+        DVC_DEPS_JSON="/work/dev/latex/latexdiff/aor-latexdiff-dvc-deps.json"
+        git latexdiff --no-view --tmpdirprefix . --main 
+        pubs/applied-ocean-research-model/main.tex --whole-tree 
+        --ignore-latex-errors --latexmk --latexpand --makeatletter 
+        --graphics-markup=both --filter 
+        'dev/latex/latexdiff/latexdiff-link-figs.sh' --prepare 'python3 
+        ../new/dev/latex/latexdiff/latexdiff-prepare.py' -o 
+        pubs/applied-ocean-research-model/main-diff.pdf aor-submitted --
+        < /dev/null
+      inputs:
+        - pubs/applied-ocean-research-model/sections/
+        - pubs/applied-ocean-research-model/figs/from-matlab/
+        - pubs/applied-ocean-research-model/figs/manual/
+        - pubs/applied-ocean-research-model/figs/tikz/
+        - pubs/applied-ocean-research-model/tables/
+        - pubs/applied-ocean-research-model/main.tex
+        - pubs/applied-ocean-research-model/numeric-results.tex
+        - pubs/applied-ocean-research-model/elsarticle-num-names.bst
+        - pubs/applied-ocean-research-model/references.bib
+        - pubs/applied-ocean-research-model/zotero-meem-refs.bib
+        - pubs/applied-ocean-research-model/commands-aor.tex
+        - pubs/applied-ocean-research-model/shared-pkg.tex
+        - pubs/applied-ocean-research-model/cas-dc.cls
+        - pubs/applied-ocean-research-model/cas-common.sty
+        - pubs/applied-ocean-research-model/.latexmkrc
+        - dev/latex/latexdiff/latexdiff-link-figs.sh
+        - dev/latex/latexdiff/latexdiff-prepare.py
+        - dev/latex/latexdiff/aor-latexdiff-dvc-deps.json
+      outputs:
+        - pubs/applied-ocean-research-model/main-diff.pdf
     # all-writing:
     #   kind: shell-command
     #   environment: _system
@@ -6078,23 +6219,27 @@ pipeline:
         - path: pubs/defense/quarto/slides.html
           storage: git
         - pubs/defense/quarto/slides_files/
-    render-quarto-pdf:
-      kind: shell-command
-      environment: playwright
-      command: python pubs/defense/quarto/html_to_pdf.py
-      inputs:
-        - pubs/defense/quarto/slides.html
-        - pubs/defense/quarto/html_to_pdf.py
-      outputs:
-        - path: pubs/defense/quarto/slides.pdf
+    # render-quarto-pdf:
+    #   kind: shell-command
+    #   environment: playwright
+    #   command: python pubs/defense/quarto/html_to_pdf.py
+    #   inputs:
+    #     - pubs/defense/quarto/slides.html
+    #     - pubs/defense/quarto/html_to_pdf.py
+    #   outputs:
+    #     - path: pubs/defense/quarto/slides.pdf
     merge-ours:
       kind: shell-command
-      command: git fetch origin $UPSTREAM && git merge origin/$UPSTREAM <<< "o"
+      command: git fetch origin $UPSTREAM && git merge origin/$UPSTREAM 
+        <<< "o"
       environment: _system
+      always_run: false
     merge-theirs:
       kind: shell-command
-      command: git fetch origin $UPSTREAM && git merge origin/$UPSTREAM <<< "t"
+      command: git fetch origin $UPSTREAM && git merge origin/$UPSTREAM 
+        <<< "t"
       environment: _system
+      always_run: false
 publications:
   - path: pubs/applied-ocean-research-model/main.pdf
     title: Modeling - Journal (Applied Ocean Research)
