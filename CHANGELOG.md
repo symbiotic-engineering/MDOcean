@@ -1,11 +1,5 @@
 # Changelog
 ## Unreleased
-
-## [v1.5.3](https://github.com/symbiotic-engineering/MDOcean/releases/tag/v1.5.3) - 2026-11-10
-### Added
-- Readme: remove newlines from license to enable autodetection for license badge on readme
-
-## [v1.5.2](https://github.com/symbiotic-engineering/MDOcean/releases/tag/v1.5.2) - 2026-9-16
 ### Added
 - Pipeline: create a marked change version of the AOR paper using latexdiff and DVC dependencies
 - Paper: create response to peer reviewers with line references
@@ -17,11 +11,16 @@
 - Pipeline: update `paperlint-aor` to ignore `pubs/applied-ocean-research-model/numeric-results.tex`.
 - Paper: use glossary symbol references for the AOR spar interpolation term in `module-details.tex`.
 - Paper: add glossary to AOR with parent entries and excluding appendix-only symbols
+- Glossary: provide an alias-aware list style without the main-matter filter.
 ### Fixed
 - Glossary: fixed mixup of slenderness factor with load distribution factor
 - Glossary: add shared glossary support for `\underline{}` symbol formatting in glossary sorting.
 - Glossary: use journal-specific `N_0` and `\phi` glossary wording for Applied Ocean Research.
 - Glossary: use glsxtrshort in definitions and glsfmttext in captions/titles
+
+## [v1.5.3](https://github.com/symbiotic-engineering/MDOcean/releases/tag/v1.5.3) - 2026-11-10
+### Added
+- Readme: remove newlines from license to enable autodetection for license badge on readme
 
 ## [v1.5.2](https://github.com/symbiotic-engineering/MDOcean/releases/tag/v1.5.2) - 2026-9-16
 - CI/pipeline: Created workflow and pipeline stages for executing a dvc merge of upstream branch
