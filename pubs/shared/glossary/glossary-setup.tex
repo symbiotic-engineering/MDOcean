@@ -1,8 +1,6 @@
-\ifdefined\DISSERTATION
-\else
-  % glossary counter to avoid entries only used in the appendix
-  \input{glossary/no-appendix-glossary.tex}
-\fi
+% ============================================================
+% Create new glossaries for each letter
+% ============================================================
 
 \newcommand\mynewglossary[4]{
   % syntax: \newglossary[log-ext]{label}{out-ext}{in-ext}{title}
@@ -116,10 +114,8 @@
 
 \makeatletter
 
-
-
 % ============================================================
-% Greek letters
+% Define Greek letters and their sort order
 % ============================================================
 
 \def\symgreek@Alpha{01}
@@ -202,8 +198,10 @@
     % formatting command: ignore it
   \else
     \ifcsname symgreek@#1\endcsname
+      % greek letter: 01-24 defined above
       \csname symgreek@#1\endcsname
     \else
+      % normal letter: prefix by 00 so it comes before greeks
       00#1%
     \fi
   \fi
@@ -216,7 +214,7 @@
 
 \def\sym@sortaux#1-#2\@nil{%
   \ifcsname symfmt@#1\endcsname
-    % skip formatting component
+    % do not sort by a formatting component
   \else
     \sym@sortcomponent{#1}%
     \ifx\relax#2\relax
@@ -236,7 +234,7 @@
 
 
 % ============================================================
-% First actual symbol
+% Retrieve first actual symbol, distinguished capital vs lowercase
 % ============================================================
 
 \def\getFirstChar#1#2\@nil{#1}
@@ -296,13 +294,8 @@
 }
 
 % ============================================================
-% Glossary entry
+% Introduce syntax to conveniently define a symbolic glossary entry
 % ============================================================
-
-\renewcommand{\glsxtrsetaliasnoindex}{%
-    \glsxtrindexaliased
-    \setkeys{glslink}{noindex}%
-}
 
 \NewDocumentCommand{\newsym}{m m m o}{%
   \ifglsentryexists{sym-#1}{%
@@ -312,14 +305,14 @@
     }%
   }{}%
   \edef\newsym@sortkey{\mysortkey{#1}}%
-  \IfNoValueTF{#4}{%
+  \IfNoValueTF{#4}{% three arguments: no alias
     \newglossaryentry{sym-#1}{
       name={\ensuremath{#2}},
       category={symbol},
       sort={\newsym@sortkey},
       type={sym-letter-\mysymgroup{#1}},
       description={#3}}%
-  }{%
+  }{% four arguments: alias
     \newglossaryentry{sym-#1}{
       name={\ensuremath{#2}},
       category={symbol},
@@ -329,7 +322,158 @@
       alias={sym-#4}}%
   }%
 }
+
+% ============================================================
+% Adjust indexing and formatting for alias entries (parent/child)
+% ============================================================
+
+\renewcommand{\glsxtrsetaliasnoindex}{%
+    \glsxtrindexaliased
+    \setkeys{glslink}{noindex}%
+}
+
+\newcommand*{\aliasawareglossentry}[1]{%
+  \glsxtrifhasfield*{alias}{#1}
+    {\item}
+    {%
+      \item
+      \glsentryitem{#1}%
+      \glstarget{#1}{\glossentryname{#1}}%
+      \space
+      \glossentrydesc{#1}%
+    }%
+}
+
+\newglossarystyle{aliasawarelist}{%
+  \setglossarystyle{list}%
+  \renewcommand*{\glossaryheader}{%
+    \let\@noitemerr\relax
+  }
+  \renewcommand*{\glossentry}[2]{%
+    \aliasawareglossentry{##1}%
+  }%
+}
+
 \makeatother
+
+\ifdefined\DISSERTATION
+  \setglossarystyle{aliasawarelist}
+\else
+  % glossary counter to avoid entries only used in the appendix
+  \input{glossary/no-appendix-glossary.tex}
+\fi
+
+% ============================================================
+% Define command to print glossary for each letter
+% ============================================================
+
+\newcommand{\printletterglossaries}{%
+  \printglossary[type=sym-letter-A-cap]
+  \printglossary[type=sym-letter-a]
+  \printglossary[type=sym-letter-B-cap]
+  \printglossary[type=sym-letter-b]
+  \printglossary[type=sym-letter-C-cap]
+  \printglossary[type=sym-letter-c]
+  \printglossary[type=sym-letter-D-cap]
+  \printglossary[type=sym-letter-d]
+  \printglossary[type=sym-letter-E-cap]
+  \printglossary[type=sym-letter-e]
+  \printglossary[type=sym-letter-F-cap]
+  \printglossary[type=sym-letter-f]
+  \printglossary[type=sym-letter-G-cap]
+  \printglossary[type=sym-letter-g]
+  \printglossary[type=sym-letter-H-cap]
+  \printglossary[type=sym-letter-h]
+  \printglossary[type=sym-letter-I-cap]
+  \printglossary[type=sym-letter-i]
+  \printglossary[type=sym-letter-J-cap]
+  \printglossary[type=sym-letter-j]
+  \printglossary[type=sym-letter-K-cap]
+  \printglossary[type=sym-letter-k]
+  \printglossary[type=sym-letter-L-cap]
+  \printglossary[type=sym-letter-l]
+  \printglossary[type=sym-letter-M-cap]
+  \printglossary[type=sym-letter-m]
+  \printglossary[type=sym-letter-N-cap]
+  \printglossary[type=sym-letter-n]
+  \printglossary[type=sym-letter-O-cap]
+  \printglossary[type=sym-letter-o]
+  \printglossary[type=sym-letter-P-cap]
+  \printglossary[type=sym-letter-p]
+  \printglossary[type=sym-letter-Q-cap]
+  \printglossary[type=sym-letter-q]
+  \printglossary[type=sym-letter-R-cap]
+  \printglossary[type=sym-letter-r]
+  \printglossary[type=sym-letter-S-cap]
+  \printglossary[type=sym-letter-s]
+  \printglossary[type=sym-letter-T-cap]
+  \printglossary[type=sym-letter-t]
+  \printglossary[type=sym-letter-U-cap]
+  \printglossary[type=sym-letter-u]
+  \printglossary[type=sym-letter-V-cap]
+  \printglossary[type=sym-letter-v]
+  \printglossary[type=sym-letter-W-cap]
+  \printglossary[type=sym-letter-w]
+  \printglossary[type=sym-letter-X-cap]
+  \printglossary[type=sym-letter-x]
+  \printglossary[type=sym-letter-Y-cap]
+  \printglossary[type=sym-letter-y]
+  \printglossary[type=sym-letter-Z-cap]
+  \printglossary[type=sym-letter-z]
+
+  %\printglossary[type=sym-letter-Alpha-cap]
+  \printglossary[type=sym-letter-alpha]
+  %\printglossary[type=sym-letter-Beta-cap]
+  \printglossary[type=sym-letter-beta]
+  \printglossary[type=sym-letter-Gamma-cap]
+  \printglossary[type=sym-letter-gamma]
+  \printglossary[type=sym-letter-Delta-cap]
+  \printglossary[type=sym-letter-delta]
+  %\printglossary[type=sym-letter-Epsilon-cap]
+  \printglossary[type=sym-letter-epsilon]
+  %\printglossary[type=sym-letter-Zeta-cap]
+  \printglossary[type=sym-letter-zeta]
+  %\printglossary[type=sym-letter-Eta-cap]
+  \printglossary[type=sym-letter-eta]
+  \printglossary[type=sym-letter-Theta-cap]
+  \printglossary[type=sym-letter-theta]
+  %\printglossary[type=sym-letter-Iota-cap]
+  \printglossary[type=sym-letter-iota]
+  %\printglossary[type=sym-letter-Kappa-cap]
+  \printglossary[type=sym-letter-kappa]
+  \printglossary[type=sym-letter-Lambda-cap]
+  \printglossary[type=sym-letter-lambda]
+  %\printglossary[type=sym-letter-Mu-cap]
+  \printglossary[type=sym-letter-mu]
+  %\printglossary[type=sym-letter-Nu-cap]
+  \printglossary[type=sym-letter-nu]
+  \printglossary[type=sym-letter-Xi-cap]
+  \printglossary[type=sym-letter-xi]
+  %\printglossary[type=sym-letter-Omicron-cap]
+  %\printglossary[type=sym-letter-omicron]
+  \printglossary[type=sym-letter-Pi-cap]
+  \printglossary[type=sym-letter-pi]
+  %\printglossary[type=sym-letter-Rho-cap]
+  \printglossary[type=sym-letter-rho]
+  \printglossary[type=sym-letter-Sigma-cap]
+  \printglossary[type=sym-letter-sigma]
+  %\printglossary[type=sym-letter-Tau-cap]
+  \printglossary[type=sym-letter-tau]
+  \printglossary[type=sym-letter-Upsilon-cap]
+  \printglossary[type=sym-letter-upsilon]
+  \printglossary[type=sym-letter-Phi-cap]
+  \printglossary[type=sym-letter-phi]
+  %\printglossary[type=sym-letter-Chi-cap]
+  \printglossary[type=sym-letter-chi]
+  \printglossary[type=sym-letter-Psi-cap]
+  \printglossary[type=sym-letter-psi]
+  \printglossary[type=sym-letter-Omega-cap]
+  \printglossary[type=sym-letter-omega]
+}
+
+% ============================================================
+% Import acronyms and shared symbols
+% ============================================================
 
 \input{glossary/glossary-acronyms.tex}
 \makeglossaries
