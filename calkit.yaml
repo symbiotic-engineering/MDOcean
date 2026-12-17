@@ -97,6 +97,79 @@ parameters:
     - control_method_venn_diagram
     - meem_dims
     - two_port_dimension_coeff_chain
+  AOR_fig_name:
+    # 1: introduction
+    - ReadNonMatlabFigs/taxonomy
+    # 2: model structure
+    - ReadNonMatlabFigs/two_port_dimension_coeff_chain
+    - ReadNonMatlabFigs/xdsm
+    - ReadNonMatlabFigs/control_analysis_flowcharts
+    # 3: module details
+    - ReadNonMatlabFigs/dimensions
+    - ReadNonMatlabFigs/MEEM_geometry
+    - ReadNonMatlabFigs/assumptions
+    - ReadNonMatlabFigs/control_method_venn_diagram
+    - ReadNonMatlabFigs/mod_freq_domain_ctrl_synthesis
+    - ReadNonMatlabFigs/circuit_intrinsic
+    - DescFcns/saturation_desc_fcn # subfig (a), combined with {50}
+    - RunSingleFigFunc/nominal_power_matrix
+    - ReadNonMatlabFigs/FBD
+    # 4: validation and benchmarking
+    - Wecsim/wecsim_wcsm_multi__histogram
+    - Runtime/sim_runtime
+    - Runtime/hydro_runtime_logscale
+    - Runtime/dynamics_runtime
+    # 5: insights and discussion
+    - SweepGeoms/sweep_geoms_line' # subfig (a), combined with {52}
+    - SweepGeoms/sweep_geoms_pareto_nondim
+    - DampingPlateStructures/damping_plate_aspect_ratio
+    - ForceSaturationFigFunc/power_force_sensitivity
+    - PtoSweep/pto_sweep
+    - DesignSpaceExploration/experiments_ratios
+    - RunSingleFigFunc/nominal_power_matrix
+    # appendix A - hydro
+    - ReadNonMatlabFigs/meem_dims
+    - Meem/meem_sparsity
+    - Meem/meem_validation
+    - Meem/meem_matching
+    - Meem/meem_convergence_vs_omega
+    - Meem/asymptotic_b_vector
+    - FitOlaya/case4_v1_auto_case2_overlay_loglog_khRxRpa2b_fv1
+    # appendix B - dynamics (PTO kinematics, PTO circuit, QP, drag, slamming, WECSim)
+    - ReadNonMatlabFigs/circuit_kinematics
+    - ReadNonMatlabFigs/circuit_pto
+    - QPCircles/qp_circles
+    - DragIntegral/drag_integral_B # subfig (a), combined with {53},{54}
+    - Slamming/slamming_amplitude
+    - RunSingleFigFunc/slamming_model_comparison_float
+    - Wecsim/wecsim_wcsm_multi_drag_off_meem_off__power_mech_unsat # subfig, combined with {55},{56},{57}
+    - Wecsim/wecsim_wcsm_multi_drag_on_meem_off__float_drag_force_fund # subfig, combined with {58},{59},{60}
+    - Wecsim/position_THD_contour
+    - Wecsim/drag_force_desc_fcn
+    - Wecsim/wecsim_rpt_multi_drag_on_meem_on__power_mech_unsat
+    # appendix C - economic validation
+    - Validation/cost_vs_N_WEC
+    # appendix D - structures
+    - ReadNonMatlabFigs/equivalent_stiffness
+    - ReadNonMatlabFigs/trapezoid
+    - ReadNonMatlabFigs/damping_plate_flowchart
+    - DampingPlateStructures/damping_plate_moment  # subfig (a), combined with {61}
+    # graphical abstract (unnumbered so at the end)
+    - ReadNonMatlabFigs/graphical_abstract_modeling
+    # extra subplot entries (additional MATLAB outputs for multi-panel figures)
+    - ReadNonMatlabFigs/mod_freq_domain_ctrl_evaluation # fig 10 subfig (b)
+    - ReadNonMatlabFigs/mod_freq_domain_ctrl_combined # fig 10 subfig (c)
+    - DescFcns/drag_desc_fcn                         # fig 11 subfig (b)
+    - SweepGeoms/sweep_geoms_line_cwr_sa                # fig 18 subfig (b)
+    - DragIntegral/drag_integral_G_m                  # fig 35 subfig (b)
+    - DragIntegral/drag_integral_G_p                  # fig 35 subfig (c)
+    - Wecsim/wecsim_wcsm_multi_drag_on_meem_off__power_mech_unsat # fig 38 subfig
+    - Wecsim/wecsim_wcsm_multi_drag_off_meem_on__power_mech_unsat  # fig 38 subfig
+    - Wecsim/wecsim_wcsm_multi_drag_on_meem_on__power_mech_unsat   # fig 38 subfig
+    - Wecsim/wecsim_wcsm_multi_drag_on_meem_off__spar_drag_force_fund # fig 39 subfig
+    - Wecsim/wecsim_wcsm_multi_drag_on_meem_off__spar_drag_force_phase  # fig 39 subfig
+    - Wecsim/wecsim_wcsm_multi_drag_on_meem_off__float_drag_force_phase # fig 39 subfig
+    - DampingPlateStructures/damping_plate_deflection # fig 47 subfig (b)
 subprojects:
   - path: mdocean/simulation/modules/OpenFLASH
 pipeline:
@@ -120,6 +193,17 @@ pipeline:
             - charis
       outputs:
         - path: "{name}.pdf"
+          storage: dvc
+    svg2pdf-figs:
+      kind: inkscape-export
+      environment: inkscape
+      source_path: "results/{name}.svg"
+      iterate_over:
+        - arg_name: name
+          values:
+            - parameter: AOR_fig_name
+      outputs:
+        - path: results/{name}.pdf
           storage: dvc
     mermaid-make-pdfs:
       kind: command
@@ -345,7 +429,7 @@ pipeline:
         - ./mdocean/simulation/simulation.m
         - results/AllFigCompare/intermed.mat
       outputs:
-        - results/AllFigCompare/runtime_bar_chart.pdf
+        
         - results/AllFigCompare/runtime_bar_chart.fig
         - results/AllFigCompare/runtime_bar_chart.svg
         - results/AllFigCompare/end.mat
@@ -490,12 +574,6 @@ pipeline:
         - ./mdocean/simulation/simulation.m
         - results/Comparison/intermed.mat
       outputs:
-        - results/Comparison/overlaid_geometry.pdf
-        - results/Comparison/overlaid_hydro_coeffs.pdf
-        - results/Comparison/probability_CDF.pdf
-        - results/Comparison/comparison_power_matrix.pdf
-        - results/Comparison/stacked_optimal_design_vars.pdf
-        - results/Comparison/stacked_optimal_outputs.pdf
         - results/Comparison/overlaid_geometry.fig
         - results/Comparison/overlaid_hydro_coeffs.fig
         - results/Comparison/probability_CDF.fig
@@ -641,7 +719,6 @@ pipeline:
         - ./mdocean/simulation/simulation.m
         - results/Constraints/intermed.mat
       outputs:
-        - results/Constraints/MDF_vs_SAND.pdf
         - results/Constraints/MDF_vs_SAND.fig
         - results/Constraints/MDF_vs_SAND.svg
         - path: results/Constraints/constraints.tex
@@ -909,9 +986,6 @@ pipeline:
         - ./mdocean/simulation/simulation.m
         - results/DampingPlateStructures/intermed.mat
       outputs:
-        - results/DampingPlateStructures/damping_plate_aspect_ratio.pdf
-        - results/DampingPlateStructures/damping_plate_deflection.pdf
-        - results/DampingPlateStructures/damping_plate_moment.pdf
         - results/DampingPlateStructures/damping_plate_aspect_ratio.fig
         - results/DampingPlateStructures/damping_plate_deflection.fig
         - results/DampingPlateStructures/damping_plate_moment.fig
@@ -1050,9 +1124,6 @@ pipeline:
         - ./mdocean/simulation/simulation.m
         - results/DescFcns/intermed.mat
       outputs:
-        - results/DescFcns/saturation_desc_fcn.pdf
-        - results/DescFcns/saturation_desc_fcn_alpha.pdf
-        - results/DescFcns/drag_desc_fcn.pdf
         - results/DescFcns/saturation_desc_fcn.fig
         - results/DescFcns/saturation_desc_fcn_alpha.fig
         - results/DescFcns/drag_desc_fcn.fig
@@ -1198,7 +1269,6 @@ pipeline:
         - results/DesignSpaceExploration/intermed.mat
       outputs:
        #- results/DesignSpaceExploration/experiments_pareto.pdf
-        - results/DesignSpaceExploration/experiments_ratios.pdf
         - results/DesignSpaceExploration/experiments_ratios.fig
         - results/DesignSpaceExploration/experiments_ratios.svg
         - path: results/DesignSpaceExploration/experiments_results.tex
@@ -1462,11 +1532,6 @@ pipeline:
         - ./mdocean/simulation/simulation.m
         - results/DragIntegral/intermed.mat
       outputs:
-        - results/DragIntegral/drag_integral_B.pdf
-        - results/DragIntegral/drag_integral_G_r.pdf
-        - results/DragIntegral/drag_integral_G_i.pdf
-        - results/DragIntegral/drag_integral_G_m.pdf
-        - results/DragIntegral/drag_integral_G_p.pdf
         - results/DragIntegral/drag_integral_B.fig
         - results/DragIntegral/drag_integral_G_r.fig
         - results/DragIntegral/drag_integral_G_i.fig
@@ -1623,58 +1688,6 @@ pipeline:
         - ./mdocean/simulation/simulation.m
         - results/FitOlaya/intermed.mat
       outputs:
-        - results/FitOlaya/orig_3b_line_kRb_fbar.pdf
-        - results/FitOlaya/orig_4b_line_kRb_fbar.pdf
-        - results/FitOlaya/orig_12a_line_kRb_fbar.pdf
-        - results/FitOlaya/orig_12b_line_kRb_fbar.pdf
-        - results/FitOlaya/orig_12c_line_kRb_fbar.pdf
-        - results/FitOlaya/orig_12d_line_kRb_fbar.pdf
-        - results/FitOlaya/case24_compare_line_kRb_fnorm.pdf
-        - results/FitOlaya/case2_line_khRxRp_fnorm.pdf
-        - results/FitOlaya/case2_line_khRxRp_f_over_a2.pdf
-        - results/FitOlaya/case2_line_khRxRpa2_f_over_a2.pdf
-        - results/FitOlaya/case2_line_khRxRp_f_over_a2H0.pdf
-        - results/FitOlaya/case2_line_khRxRp_f_over_RxRb_aH0.pdf
-        - results/FitOlaya/case2_line_khRxRp_f_over_RxRb_aH0_expe1.pdf
-        - results/FitOlaya/case2_line_khRxRp_f_over_RxRb_aH0_expe1e2.pdf
-        - results/FitOlaya/case2_line_khRxRp_f_over_RxRb_aH0_expe2.pdf
-        - results/FitOlaya/case2_line_khRxRpa2_f_over_RxRb_aH0_expe1.pdf
-        - results/FitOlaya/case4_sub_line_kRb_fnorm.pdf
-        - results/FitOlaya/case4_sub_line_khRxRp_fnorm.pdf
-        - results/FitOlaya/case4_sub_line_khRxRp_f_H0_cosh_N0.pdf
-        - results/FitOlaya/case4_sub_loglog_khRxRpb_f_H0_expe2_sqrtkh.pdf
-        - results/FitOlaya/case4_sub_loglog_khRxRpb_f_H0_expe1_sqrtkh.pdf
-        - results/FitOlaya/case4_sub_loglog_khRxRpb_f_H0_expe1.pdf
-        - results/FitOlaya/case4_sub_loglog_khRxRpb_f_H0_expe1_b2sqrtkh.pdf
-        - results/FitOlaya/case4_sep_manual_khRxRpa2b_f_H0_expe1_sqrtkh.pdf
-        - results/FitOlaya/case4_sep_auto_lnkhRxRpa2b_lnf_H0_expe1_sqrtkh.pdf
-        - results/FitOlaya/case4_sep_coeffs_vs_beta.pdf
-        - results/FitOlaya/case4_sep_coeffs_vs_alpha.pdf
-        - results/FitOlaya/case4_v1_manual_semilogx_khRxRpa4b_fv1.pdf
-        - results/FitOlaya/case4_v1_manual_scatter_actual_vs_pred.pdf
-        - results/FitOlaya/case4_v1_manual_scatter_khRxRpa2b_frac_err.pdf
-        - results/FitOlaya/case4_v1_auto_semilogx_khRxRpa4b_fv1.pdf
-        - results/FitOlaya/case4_v1_auto_scatter_actual_vs_pred.pdf
-        - results/FitOlaya/case4_v1_auto_scatter_khRxRpa2b_frac_err.pdf
-        - results/FitOlaya/case4_v1_coeffs_vs_beta.pdf
-        - results/FitOlaya/case4_v1_coeffs_vs_alpha.pdf
-        - results/FitOlaya/case4_v2_manual_loglog_khRxRpa3b_fv2.pdf
-        - results/FitOlaya/case4_v2_manual_scatter_actual_vs_pred.pdf
-        - results/FitOlaya/case4_v2_manual_scatter_khRxRpa2b_frac_err.pdf
-        - results/FitOlaya/case4_v2_auto_loglog_khRxRpa3b_fv2.pdf
-        - results/FitOlaya/case4_v2_auto_scatter_actual_vs_pred.pdf
-        - results/FitOlaya/case4_v2_auto_scatter_khRxRpa2b_frac_err.pdf
-        - results/FitOlaya/case4_v2_coeffs_vs_beta.pdf
-        - results/FitOlaya/case4_v2_coeffs_vs_alpha.pdf
-        - results/FitOlaya/case4_v3_loglog_khRxRpa3b_fv2_x15.pdf
-        - results/FitOlaya/case4_v3_scatter_actual_vs_pred.pdf
-        - results/FitOlaya/case4_v3_scatter_khRxRpa2b_frac_err.pdf
-        - results/FitOlaya/case4_v4_loglog_khRxRpa2b_newform.pdf
-        - results/FitOlaya/case4_v4_loglog_khRxRpa2b_newform_fit_curves.pdf
-        - results/FitOlaya/case4_v4_coeffs_vs_beta.pdf
-        - results/FitOlaya/case4_v4_coeffs_vs_alpha.pdf
-        - results/FitOlaya/case4_v4_coeffs_vs_alpha_and_beta.pdf
-        - results/FitOlaya/case4_v1_auto_case2_overlay_loglog_khRxRpa2b_fv1.pdf
         - results/FitOlaya/orig_3b_line_kRb_fbar.fig
         - results/FitOlaya/orig_4b_line_kRb_fbar.fig
         - results/FitOlaya/orig_12a_line_kRb_fbar.fig
@@ -1918,8 +1931,6 @@ pipeline:
         - ./mdocean/simulation/simulation.m
         - results/ForceSaturationFigFunc/intermed.mat
       outputs:
-        - results/ForceSaturationFigFunc/power_force_sensitivity.pdf
-        - results/ForceSaturationFigFunc/runtime_sensitivity.pdf
         - results/ForceSaturationFigFunc/power_force_sensitivity.fig
         - results/ForceSaturationFigFunc/runtime_sensitivity.fig
         - results/ForceSaturationFigFunc/power_force_sensitivity.svg
@@ -2075,11 +2086,6 @@ pipeline:
         - ./mdocean/simulation/simulation.m
         - results/GradientOptimFigFunc/intermed.mat
       outputs:
-        - results/GradientOptimFigFunc/single_obj_opt_power_matrix.pdf
-        - results/GradientOptimFigFunc/single_obj_opt_geometry.pdf
-        - results/GradientOptimFigFunc/lagrange_multipliers.pdf
-        - results/GradientOptimFigFunc/delta_x.pdf
-        - results/GradientOptimFigFunc/single_obj_convergence.pdf
         - results/GradientOptimFigFunc/single_obj_opt_power_matrix.fig
         - results/GradientOptimFigFunc/single_obj_opt_geometry.fig
         - results/GradientOptimFigFunc/lagrange_multipliers.fig
@@ -2223,7 +2229,6 @@ pipeline:
         - ./mdocean/simulation/simulation.m
         - results/HydroCoeffFigFunc/intermed.mat
       outputs:
-        - results/HydroCoeffFigFunc/hydro_coeff_err.pdf
         - results/HydroCoeffFigFunc/hydro_coeff_err.fig
         - results/HydroCoeffFigFunc/hydro_coeff_err.svg
         - results/HydroCoeffFigFunc/end.mat
@@ -2373,11 +2378,6 @@ pipeline:
         - ./mdocean/simulation/simulation.m
         - results/LocationSensitivity/intermed.mat
       outputs:
-        - results/LocationSensitivity/location_1_power_matrix.pdf
-        - results/LocationSensitivity/location_2_power_matrix.pdf
-        - results/LocationSensitivity/location_3_power_matrix.pdf
-        - results/LocationSensitivity/location_4_power_matrix.pdf
-        - results/LocationSensitivity/location_probability_PDF.pdf
         - results/LocationSensitivity/location_1_power_matrix.fig
         - results/LocationSensitivity/location_2_power_matrix.fig
         - results/LocationSensitivity/location_3_power_matrix.fig
@@ -2529,12 +2529,6 @@ pipeline:
         - ./mdocean/simulation/simulation.m
         - results/Meem/intermed.mat
       outputs:
-        - results/Meem/meem_sparsity.pdf
-        - results/Meem/meem_validation.pdf
-        - results/Meem/meem_matching.pdf
-        - results/Meem/meem_convergence_vs_omega.pdf
-        - results/Meem/meem_convergence_vs_NMK.pdf
-        - results/Meem/asymptotic_b_vector.pdf
         - results/Meem/meem_sparsity.fig
         - results/Meem/meem_validation.fig
         - results/Meem/meem_matching.fig
@@ -2695,9 +2689,6 @@ pipeline:
         - ./mdocean/simulation/simulation.m
         - results/Multistart/intermed.mat
       outputs:
-        - results/Multistart/multistart_convergence_tree.pdf
-        - results/Multistart/multistart_parallel_coordinates.pdf
-        - results/Multistart/multistart_bar_chart.pdf
         - results/Multistart/multistart_convergence_tree.fig
         - results/Multistart/multistart_parallel_coordinates.fig
         - results/Multistart/multistart_bar_chart.fig
@@ -2848,30 +2839,6 @@ pipeline:
         - ./mdocean/simulation/simulation.m
         - results/ParamSensitivities/intermed.mat
       outputs:
-        - results/ParamSensitivities/re_optim_constraint_grid.pdf
-        - results/ParamSensitivities/post_optim_constraint_grid.pdf
-        - results/ParamSensitivities/re_optim_design_grid.pdf
-        - results/ParamSensitivities/post_optim_design_grid.pdf
-        - results/ParamSensitivities/re_optim_objective_grid.pdf
-        - results/ParamSensitivities/post_optim_re_optim_objective_grid.pdf
-        - results/ParamSensitivities/nonlinear_objectives.pdf
-        - results/ParamSensitivities/nonlinear_design_J1.pdf
-        - results/ParamSensitivities/nonlinear_design_J2.pdf
-        - results/ParamSensitivities/re_optim_objective_tornado.pdf
-        - results/ParamSensitivities/re_optim_design_tornado_x1.pdf
-        - results/ParamSensitivities/re_optim_design_tornado_x2.pdf
-        - results/ParamSensitivities/re_optim_design_tornado_x3.pdf
-        - results/ParamSensitivities/re_optim_design_tornado_x4.pdf
-        - results/ParamSensitivities/re_optim_design_tornado_x5.pdf
-        - results/ParamSensitivities/re_optim_design_tornado_x6.pdf
-        - results/ParamSensitivities/re_optim_design_tornado_x7.pdf
-        - results/ParamSensitivities/re_optim_design_tornado_x8.pdf
-        - results/ParamSensitivities/re_optim_design_tornado_x9.pdf
-        - results/ParamSensitivities/re_optim_design_tornado_x10.pdf
-        - results/ParamSensitivities/re_optim_design_tornado_x11.pdf
-        - results/ParamSensitivities/re_optim_design_tornado_x12.pdf
-        - results/ParamSensitivities/re_optim_design_tornado_J1.pdf
-        - results/ParamSensitivities/re_optim_design_tornado_J2.pdf
         - results/ParamSensitivities/re_optim_constraint_grid.fig
         - results/ParamSensitivities/post_optim_constraint_grid.fig
         - results/ParamSensitivities/re_optim_design_grid.fig
@@ -3196,11 +3163,6 @@ pipeline:
         - ./mdocean/simulation/simulation.m
         - results/ParetoFigFunc/intermed.mat
       outputs:
-        - results/ParetoFigFunc/pareto_front_with_design_images.pdf
-        - results/ParetoFigFunc/pareto_front_LCOE_contours.pdf
-        - results/ParetoFigFunc/pareto_heuristics.pdf
-        - results/ParetoFigFunc/pareto_constraint_activity_damping.pdf
-        - results/ParetoFigFunc/pareto_constraint_activity_reactive.pdf
         - results/ParetoFigFunc/pareto_front_with_design_images.fig
         - results/ParetoFigFunc/pareto_front_LCOE_contours.fig
         - results/ParetoFigFunc/pareto_heuristics.fig
@@ -3339,7 +3301,6 @@ pipeline:
         - ./mdocean/simulation/simulation.m
         - results/ParetoSweep/intermed.mat
       outputs:
-        - results/ParetoSweep/sweep_num_seeds.pdf
         - results/ParetoSweep/sweep_num_seeds.fig
         - results/ParetoSweep/sweep_num_seeds.svg
         - results/ParetoSweep/end.mat
@@ -3470,8 +3431,6 @@ pipeline:
         - ./mdocean/simulation/simulation.m
         - results/PtoSweep/intermed.mat
       outputs:
-        - results/PtoSweep/pto_sweep.pdf
-        - results/PtoSweep/pto_sweep_constraint_activity.pdf
         - results/PtoSweep/pto_sweep.fig
         - results/PtoSweep/pto_sweep_constraint_activity.fig
         - results/PtoSweep/pto_sweep.svg
@@ -3606,32 +3565,6 @@ pipeline:
         - ./mdocean/simulation/simulation.m
         - results/ReadNonMatlabFigs/intermed.mat
       outputs:
-        - results/ReadNonMatlabFigs/circuit_intrinsic.pdf
-        - results/ReadNonMatlabFigs/circuit_pto.pdf
-        - results/ReadNonMatlabFigs/circuit_kinematics.pdf
-        - results/ReadNonMatlabFigs/control_method_venn_diagram.pdf
-        - results/ReadNonMatlabFigs/control_analysis_flowcharts.pdf
-        - results/ReadNonMatlabFigs/damping_plate_flowchart.pdf
-        - results/ReadNonMatlabFigs/dimensions.pdf
-        - results/ReadNonMatlabFigs/equivalent_stiffness.pdf
-        - results/ReadNonMatlabFigs/FBD.pdf
-        - results/ReadNonMatlabFigs/graphical_abstract_modeling.pdf
-        - results/ReadNonMatlabFigs/graphical_abstract_optim.pdf
-        - results/ReadNonMatlabFigs/meem_dims.pdf
-        - results/ReadNonMatlabFigs/MEEM_geometry.pdf
-        - results/ReadNonMatlabFigs/methodology_flowchart.pdf
-        - results/ReadNonMatlabFigs/mod_freq_domain_ctrl_synthesis.pdf
-        - results/ReadNonMatlabFigs/mod_freq_domain_ctrl_evaluation.pdf
-        - results/ReadNonMatlabFigs/mod_freq_domain_ctrl_combined.pdf
-        - results/ReadNonMatlabFigs/optimization_flowchart.pdf
-        - results/ReadNonMatlabFigs/RM3_image.pdf
-        - results/ReadNonMatlabFigs/section_flow.pdf
-        - results/ReadNonMatlabFigs/sim_runtime.pdf
-        - results/ReadNonMatlabFigs/taxonomy.pdf
-        - results/ReadNonMatlabFigs/trapezoid.pdf
-        - results/ReadNonMatlabFigs/two_port_dimension_coeff_chain.pdf
-        - results/ReadNonMatlabFigs/xdsm.pdf
-        - results/ReadNonMatlabFigs/assumptions.pdf
         - results/ReadNonMatlabFigs/circuit_intrinsic.svg
         - results/ReadNonMatlabFigs/circuit_pto.svg
         - results/ReadNonMatlabFigs/circuit_kinematics.svg
@@ -3788,7 +3721,6 @@ pipeline:
         - ./mdocean/simulation/simulation.m
         - results/QPCircles/intermed.mat
       outputs:
-        - results/QPCircles/qp_circles.pdf
         - results/QPCircles/qp_circles.fig
         - results/QPCircles/qp_circles.svg
         - results/QPCircles/end.mat
@@ -3942,16 +3874,6 @@ pipeline:
         - ./mdocean/simulation/simulation.m
         - results/RunSingleFigFunc/intermed.mat
       outputs:
-        - results/RunSingleFigFunc/nominal_geometry_viz.pdf
-        - results/RunSingleFigFunc/nominal_power_pdf.pdf
-        - results/RunSingleFigFunc/nominal_power_matrix.pdf
-        - results/RunSingleFigFunc/drag_convergence.pdf
-        - results/RunSingleFigFunc/ctrl_polar_plot_mult.pdf
-        - results/RunSingleFigFunc/ctrl_polar_plot_gamma.pdf
-        - results/RunSingleFigFunc/slamming_model_comparison_float.pdf
-        - results/RunSingleFigFunc/slamming_model_comparison_spar.pdf
-        - results/RunSingleFigFunc/qcqp_circles_nominal.pdf
-        - results/RunSingleFigFunc/qcqp_circles_overlay.pdf
         - results/RunSingleFigFunc/nominal_geometry_viz.fig
         - results/RunSingleFigFunc/nominal_power_pdf.fig
         - results/RunSingleFigFunc/nominal_power_matrix.fig
@@ -4105,10 +4027,6 @@ pipeline:
         - ./mdocean/simulation/simulation.m
         - results/Runtime/intermed.mat
       outputs:
-        - results/Runtime/dynamics_runtime.pdf
-        - results/Runtime/hydro_runtime_logscale.pdf
-        - results/Runtime/hydro_runtime_breakdown.pdf
-        - results/Runtime/sim_runtime.pdf
         - results/Runtime/dynamics_runtime.fig
         - results/Runtime/hydro_runtime_logscale.fig
         - results/Runtime/hydro_runtime_breakdown.fig
@@ -4248,7 +4166,6 @@ pipeline:
         - ./mdocean/simulation/simulation.m
         - results/Slamming/intermed.mat
       outputs:
-        - results/Slamming/slamming_amplitude.pdf
         - results/Slamming/slamming_amplitude.fig
         - results/Slamming/slamming_amplitude.svg
         - results/Slamming/end.mat
@@ -4381,7 +4298,6 @@ pipeline:
         - ./mdocean/simulation/simulation.m
         - results/SparHydro/intermed.mat
       outputs:
-        - results/SparHydro/spar_added_mass.pdf
         - results/SparHydro/spar_added_mass.fig
         - results/SparHydro/spar_added_mass.svg
         - results/SparHydro/end.mat
@@ -4525,19 +4441,6 @@ pipeline:
         - ./mdocean/simulation/simulation.m
         - results/SweepGeoms/intermed.mat
       outputs:
-        - results/SweepGeoms/sweep_geoms_parallel.pdf
-        - results/SweepGeoms/sweep_geoms_scatter.pdf
-        - results/SweepGeoms/sweep_geoms_line.pdf
-        - results/SweepGeoms/sweep_geoms_scatter_cwr_a2.pdf
-        - results/SweepGeoms/sweep_geoms_scatter_cwr_vol.pdf
-        - results/SweepGeoms/sweep_geoms_scatter_cwr_sa.pdf
-        - results/SweepGeoms/sweep_geoms_line_cwr_a2.pdf
-        - results/SweepGeoms/sweep_geoms_line_cwr_vol.pdf
-        - results/SweepGeoms/sweep_geoms_line_cwr_sa.pdf
-        - results/SweepGeoms/sweep_geoms_pareto.pdf
-        - results/SweepGeoms/sweep_geoms_pareto_nondim.pdf
-        - results/SweepGeoms/sweep_geoms_grid_scatter.pdf
-        - results/SweepGeoms/factor_grid.pdf
         - results/SweepGeoms/sweep_geoms_parallel.fig
         - results/SweepGeoms/sweep_geoms_scatter.fig
         - results/SweepGeoms/sweep_geoms_line.fig
@@ -4700,7 +4603,6 @@ pipeline:
         - ./mdocean/simulation/simulation.m
         - results/Validation/intermed.mat
       outputs:
-        - results/Validation/cost_vs_N_WEC.pdf
         - results/Validation/cost_vs_N_WEC.fig
         - results/Validation/cost_vs_N_WEC.svg
         - path: results/Validation/validation_smaller.tex
@@ -4858,192 +4760,6 @@ pipeline:
         - ./mdocean/simulation/simulation.m
         - results/Wecsim/intermed.mat
       outputs:
-        - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__power_mech_unsat.pdf
-        - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__power_elec_sat.pdf
-        - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__CW_to_CW_max.pdf
-        - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__float_amplitude.pdf
-        - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__relative_amplitude.pdf
-        - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__spar_amplitude.pdf
-        - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__PTO_damping.pdf
-        - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__force_pto.pdf
-        - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__float_drag_force_fund.pdf
-        - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__spar_drag_force_fund.pdf
-        - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__float_drag_force_phase.pdf
-        - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__spar_drag_force_phase.pdf
-        - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__float_phase.pdf
-        - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__spar_phase.pdf
-        - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__rel_phase.pdf
-        - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__power_mech_unsat.pdf
-        - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__power_elec_sat.pdf
-        - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__CW_to_CW_max.pdf
-        - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__float_amplitude.pdf
-        - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__relative_amplitude.pdf
-        - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__spar_amplitude.pdf
-        - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__PTO_damping.pdf
-        - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__force_pto.pdf
-        - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__float_drag_force_fund.pdf
-        - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__spar_drag_force_fund.pdf
-        - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__float_drag_force_phase.pdf
-        - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__spar_drag_force_phase.pdf
-        - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__float_phase.pdf
-        - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__spar_phase.pdf
-        - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__rel_phase.pdf
-        - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__power_mech_unsat.pdf
-        - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__power_elec_sat.pdf
-        - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__CW_to_CW_max.pdf
-        - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__float_amplitude.pdf
-        - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__relative_amplitude.pdf
-        - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__spar_amplitude.pdf
-        - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__PTO_damping.pdf
-        - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__force_pto.pdf
-        - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__float_drag_force_fund.pdf
-        - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__spar_drag_force_fund.pdf
-        - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__float_drag_force_phase.pdf
-        - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__spar_drag_force_phase.pdf
-        - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__float_phase.pdf
-        - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__spar_phase.pdf
-        - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__rel_phase.pdf
-        - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__power_mech_unsat.pdf
-        - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__power_elec_sat.pdf
-        - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__CW_to_CW_max.pdf
-        - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__float_amplitude.pdf
-        - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__relative_amplitude.pdf
-        - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__spar_amplitude.pdf
-        - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__PTO_damping.pdf
-        - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__force_pto.pdf
-        - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__float_drag_force_fund.pdf
-        - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__spar_drag_force_fund.pdf
-        - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__float_drag_force_phase.pdf
-        - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__spar_drag_force_phase.pdf
-        - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__float_phase.pdf
-        - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__spar_phase.pdf
-        - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__rel_phase.pdf
-        - results/Wecsim/wecsim_wcsm_multi__histogram.pdf
-        - results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__power_mech_unsat.pdf
-        - results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__power_elec_sat.pdf
-        - results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__CW_to_CW_max.pdf
-        - results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__float_amplitude.pdf
-        - results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__relative_amplitude.pdf
-        - results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__spar_amplitude.pdf
-        - results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__PTO_damping.pdf
-        - results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__force_pto.pdf
-        - results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__float_drag_force_fund.pdf
-        - results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__spar_drag_force_fund.pdf
-        - results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__float_drag_force_phase.pdf
-        - results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__spar_drag_force_phase.pdf
-        - results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__float_phase.pdf
-        - results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__spar_phase.pdf
-        - results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__rel_phase.pdf
-        - results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__power_mech_unsat.pdf
-        - results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__power_elec_sat.pdf
-        - results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__CW_to_CW_max.pdf
-        - results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__float_amplitude.pdf
-        - results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__relative_amplitude.pdf
-        - results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__spar_amplitude.pdf
-        - results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__PTO_damping.pdf
-        - results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__force_pto.pdf
-        - results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__float_drag_force_fund.pdf
-        - results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__spar_drag_force_fund.pdf
-        - results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__float_drag_force_phase.pdf
-        - results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__spar_drag_force_phase.pdf
-        - results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__float_phase.pdf
-        - results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__spar_phase.pdf
-        - results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__rel_phase.pdf
-        - results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__power_mech_unsat.pdf
-        - results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__power_elec_sat.pdf
-        - results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__CW_to_CW_max.pdf
-        - results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__float_amplitude.pdf
-        - results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__relative_amplitude.pdf
-        - results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__spar_amplitude.pdf
-        - results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__PTO_damping.pdf
-        - results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__force_pto.pdf
-        - results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__float_drag_force_fund.pdf
-        - results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__spar_drag_force_fund.pdf
-        - results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__float_drag_force_phase.pdf
-        - results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__spar_drag_force_phase.pdf
-        - results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__float_phase.pdf
-        - results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__spar_phase.pdf
-        - results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__rel_phase.pdf
-        - results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__power_mech_unsat.pdf
-        - results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__power_elec_sat.pdf
-        - results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__CW_to_CW_max.pdf
-        - results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__float_amplitude.pdf
-        - results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__relative_amplitude.pdf
-        - results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__spar_amplitude.pdf
-        - results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__PTO_damping.pdf
-        - results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__force_pto.pdf
-        - results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__float_drag_force_fund.pdf
-        - results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__spar_drag_force_fund.pdf
-        - results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__float_drag_force_phase.pdf
-        - results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__spar_drag_force_phase.pdf
-        - results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__float_phase.pdf
-        - results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__spar_phase.pdf
-        - results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__rel_phase.pdf
-        - results/Wecsim/wecsim_wcsm_single__histogram.pdf
-        - results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__power_mech_unsat.pdf
-        - results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__power_elec_sat.pdf
-        - results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__CW_to_CW_max.pdf
-        - results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__float_amplitude.pdf
-        - results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__relative_amplitude.pdf
-        - results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__spar_amplitude.pdf
-        - results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__PTO_damping.pdf
-        - results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__force_pto.pdf
-        - results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__float_drag_force_fund.pdf
-        - results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__spar_drag_force_fund.pdf
-        - results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__float_drag_force_phase.pdf
-        - results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__spar_drag_force_phase.pdf
-        - results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__float_phase.pdf
-        - results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__spar_phase.pdf
-        - results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__rel_phase.pdf
-        - results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__power_mech_unsat.pdf
-        - results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__power_elec_sat.pdf
-        - results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__CW_to_CW_max.pdf
-        - results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__float_amplitude.pdf
-        - results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__relative_amplitude.pdf
-        - results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__spar_amplitude.pdf
-        - results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__PTO_damping.pdf
-        - results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__force_pto.pdf
-        - results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__float_drag_force_fund.pdf
-        - results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__spar_drag_force_fund.pdf
-        - results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__float_drag_force_phase.pdf
-        - results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__spar_drag_force_phase.pdf
-        - results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__float_phase.pdf
-        - results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__spar_phase.pdf
-        - results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__rel_phase.pdf
-        - results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__power_mech_unsat.pdf
-        - results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__power_elec_sat.pdf
-        - results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__CW_to_CW_max.pdf
-        - results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__float_amplitude.pdf
-        - results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__relative_amplitude.pdf
-        - results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__spar_amplitude.pdf
-        - results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__PTO_damping.pdf
-        - results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__force_pto.pdf
-        - results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__float_drag_force_fund.pdf
-        - results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__spar_drag_force_fund.pdf
-        - results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__float_drag_force_phase.pdf
-        - results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__spar_drag_force_phase.pdf
-        - results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__float_phase.pdf
-        - results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__spar_phase.pdf
-        - results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__rel_phase.pdf
-        - results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__power_mech_unsat.pdf
-        - results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__power_elec_sat.pdf
-        - results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__CW_to_CW_max.pdf
-        - results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__float_amplitude.pdf
-        - results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__relative_amplitude.pdf
-        - results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__spar_amplitude.pdf
-        - results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__PTO_damping.pdf
-        - results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__force_pto.pdf
-        - results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__float_drag_force_fund.pdf
-        - results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__spar_drag_force_fund.pdf
-        - results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__float_drag_force_phase.pdf
-        - results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__spar_drag_force_phase.pdf
-        - results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__float_phase.pdf
-        - results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__spar_phase.pdf
-        - results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__rel_phase.pdf
-        - results/Wecsim/wecsim_rpt_multi__histogram.pdf
-        - results/Wecsim/accel_fourier_harmonics.pdf
-        - results/Wecsim/drag_force_desc_fcn.pdf
-        - results/Wecsim/position_THD_contour.pdf
         - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__power_mech_unsat.fig
         - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__power_elec_sat.fig
         - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__CW_to_CW_max.fig
