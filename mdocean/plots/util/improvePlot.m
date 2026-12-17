@@ -31,6 +31,7 @@ function [] = improvePlot()
     end
     
     marker_outline = 'matching'; % could be 'black' or 'matching'
+    font_name = 'Charis SIL';
 
     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -51,14 +52,14 @@ function [] = improvePlot()
         ax = axis_handles(i);
 
         % Change default font size (tick labels, legend, etc.)
-        set(ax, 'FontSize', axis_tick_font_size, 'FontName', 'Arial', 'LineWidth', box_thickness);
+        set(ax, 'FontSize', axis_tick_font_size, 'FontName', font_name, 'LineWidth', box_thickness);
         
         set(ax, 'Box', 'on');
 
         % Change font size for axis text labels (not available for polar axes)
         if ~isa(ax,'matlab.graphics.axis.PolarAxes')
-            set(get(ax, 'XLabel'),'FontSize', axis_label_font_size, 'FontWeight', 'Bold');
-            set(get(ax, 'YLabel'),'FontSize', axis_label_font_size, 'FontWeight', 'Bold');
+            set(get(ax, 'XLabel'),'FontSize', axis_label_font_size, 'FontWeight', 'Bold', 'FontName', font_name);
+            set(get(ax, 'YLabel'),'FontSize', axis_label_font_size, 'FontWeight', 'Bold', 'FontName', font_name);
         end
 
         try % try statement to avoid error with categorical axes
@@ -72,9 +73,9 @@ function [] = improvePlot()
     tiledlayout_handles = findobj(hFig,'type','tiledlayout');
     for t=tiledlayout_handles
         % Change font size for axis text labels
-        set(get(t, 'XLabel'),'FontSize', axis_label_font_size, 'FontWeight', 'Bold');
-        set(get(t, 'YLabel'),'FontSize', axis_label_font_size, 'FontWeight', 'Bold');
-        set(get(t, 'Title') ,'FontSize', axis_label_font_size, 'FontWeight', 'Bold');
+        set(get(t, 'XLabel'),'FontSize', axis_label_font_size, 'FontWeight', 'Bold', 'FontName', font_name);
+        set(get(t, 'YLabel'),'FontSize', axis_label_font_size, 'FontWeight', 'Bold', 'FontName', font_name);
+        set(get(t, 'Title') ,'FontSize', axis_label_font_size, 'FontWeight', 'Bold', 'FontName', font_name);
     end
     
     % Find all the lines, and markers
@@ -120,10 +121,10 @@ function [] = improvePlot()
     h = get(hFig,'children');
     for k = 1:length(h)
         if strcmpi(get(h(k),'Tag'),'legend')
-            set(h(k), 'FontSize', legend_font_size, 'location', 'best');
+            set(h(k), 'FontSize', legend_font_size, 'FontName', font_name, 'location', 'best');
         end
         if strcmpi(get(h(k),'Type'),'subplottext')
-            set(h(k), 'FontSize', axis_label_font_size, 'FontWeight', 'bold');
+            set(h(k), 'FontSize', axis_label_font_size, 'FontWeight', 'bold', 'FontName', font_name);
         end
     end
 
