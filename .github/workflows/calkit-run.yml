@@ -24,7 +24,7 @@ jobs:
   main:
     name: Run
     runs-on: blacksmith-16vcpu-ubuntu-2604
-    timeout-minutes: 2880 # 48 hours compute time = 24 hours clock time
+    timeout-minutes: 700 # 20 minutes short of Blacksmith's limit of 12 hours clock time
     steps:
       - name: Setup temp environment
         shell: bash
@@ -69,10 +69,7 @@ jobs:
         with:
           node-version: '24'
       - name: Install Calkit
-        # Calkit has an SSH-URL submodule (examples/ssh); rewrite to HTTPS since
-        # hosted runners have no GitHub SSH key.
         run: |
-          git config --global url."https://github.com/".insteadOf "git@github.com:"
           uv tool install git+https://github.com/calkit/calkit.git@4a67013014639926e9affe2898b9835f1527387a
         #run: uv tool install --upgrade calkit-python
       - name: Setup jq
@@ -157,7 +154,7 @@ jobs:
           fi
 
           calkit dvc pull
-          calkit save dvc.lock dvc.yaml .calkit/ calkit.yaml calkit_stages.yaml pubs/applied-ocean-research-model/numeric-results.tex pubs/renewable-energy-mdo/numeric-results.tex mdocean/plots/non_matlab_figs/xdsm.tikz mdocean/plots/non_matlab_figs/xdsm.tex results/**/end.json results/**/*.tex -m "Run pipeline" # mdocean/plots/non_matlab_figs/img/taxonomy.svg
+          calkit save dvc.lock dvc.yaml .calkit/ calkit.yaml calkit_stages.yaml pubs/applied-ocean-research-model/numeric-results.tex pubs/renewable-energy-mdo/numeric-results.tex mdocean/plots/non_matlab_figs/img/taxonomy.svg mdocean/plots/non_matlab_figs/xdsm.tikz mdocean/plots/non_matlab_figs/xdsm.tex results/**/end.json results/**/*.tex -m "Run pipeline" # 
           PUSH_STATUS=$?
 
           if [ $PUSH_STATUS -ne 0 ]; then
