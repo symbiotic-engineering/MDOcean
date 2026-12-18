@@ -116,9 +116,9 @@ jobs:
       - name: Generate calkit_stages.yaml
         uses: calkit/calkit/actions/run@4a67013014639926e9affe2898b9835f1527387a
         with:
-          run_args: make-calkit-stages
+          run_args: make-calkit-stages --pull --allow-missing
           save: false
-          cache_dvc: false
+          pull_dvc: false
       - name: Use calkit_stages.yaml to update calkit.yaml
         run: python mdocean/analysis/update_calkit.py
       - name: add any newly generated .ipynb files to git
@@ -128,7 +128,7 @@ jobs:
         id: run_calkit_build
         uses: calkit/calkit/actions/run@4a67013014639926e9affe2898b9835f1527387a
         with:
-          run_args: --keep-going --log -s analysis-DescFcns pyxdsm-compile copy-shared-latex #build-AOR-paper view-aor-figs view-re-figs build-RE-paper all-viz check-dup-json-keys build-dissertation
+          run_args: --keep-going --log --pull --allow-missing -s analysis-DescFcns pyxdsm-compile copy-shared-latex postpro-DescFcns #build-AOR-paper view-aor-figs view-re-figs build-RE-paper all-viz check-dup-json-keys build-dissertation
           pull_dvc: false
           save: false
           cache_dvc: false
@@ -174,7 +174,7 @@ jobs:
         id: run_calkit_tests
         uses: calkit/calkit/actions/run@4a67013014639926e9affe2898b9835f1527387a
         with:
-          run_args: --keep-going --log analysis-DescFcns #test-aor test-re
+          run_args: --keep-going --log --pull --allow-missing analysis-DescFcns #test-aor test-re
           pull_dvc: false
           save: false
           cache_dvc: false
