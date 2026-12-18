@@ -1,7 +1,159 @@
 stages:
+  OpenFLASH:
+    cmd: calkit dvc repro
+    wdir: mdocean/simulation/modules/OpenFLASH
+    always_changed: true
+    deps:
+      - .calkit/env-locks/openflash-on-branch
+      - .calkit/env-locks/openflash-on-main
+      - .calkit/env-locks/tex
+      - .calkit/local/file-parts/calkit.yaml/pipeline.json
+      - .calkit/notebooks/cleaned/analysis/convergence-results.ipynb
+      - .calkit/notebooks/cleaned/analysis/low_m0_plots.ipynb
+      - .calkit/notebooks/cleaned/analysis/slant_data_plots.ipynb
+      - .calkit/notebooks/cleaned/analysis/sparsity_plots.ipynb
+      - .calkit/notebooks/cleaned/analysis/timing_data_generation.ipynb
+      - .calkit/notebooks/cleaned/analysis/timing_plots.ipynb
+      - .calkit/notebooks/cleaned/analysis/validation_with_capytaine_plots.ipynb
+      - analysis/capytaine_generator.py
+      - analysis/data/potential-slants.pkl
+      - analysis/data/slants.pkl
+      - analysis/data/slope-slants.pkl
+      - analysis/sea-lab-utils
+      - dev/python/limiting-cases/low_m0.py
+      - package/src
+      - pubs/JFM/FLMguide.tex
+      - pubs/JFM/JFM-FLM_Au.cls
+      - pubs/JFM/becca-zotero-refs.bib
+      - pubs/JFM/figs/graph_abstract.tex
+      - pubs/JFM/glossary/glossary-acronyms.tex
+      - pubs/JFM/glossary/glossary-setup.tex
+      - pubs/JFM/glossary/glossary-symbols-jfm.tex
+      - pubs/JFM/glossary/glossary-symbols-shared.tex
+      - pubs/JFM/jfm-appendix.tex
+      - pubs/JFM/jfm.bib
+      - pubs/JFM/jfm.bst
+      - pubs/JFM/lineno-FLM.sty
+      - pubs/JFM/zotero-meem-refs.bib
+    outs:
+      - .calkit/notebooks/executed/analysis/convergence-results.ipynb:
+          cache: false
+          persist: true
+      - .calkit/notebooks/executed/analysis/low_m0_plots.ipynb:
+          cache: false
+          persist: true
+      - .calkit/notebooks/executed/analysis/slant_data_plots.ipynb:
+          cache: false
+          persist: true
+      - .calkit/notebooks/executed/analysis/sparsity_plots.ipynb:
+          cache: false
+          persist: true
+      - .calkit/notebooks/executed/analysis/timing_data_generation.ipynb:
+          cache: false
+          persist: true
+      - .calkit/notebooks/executed/analysis/timing_plots.ipynb:
+          cache: false
+          persist: true
+      - .calkit/notebooks/executed/analysis/validation_with_capytaine_plots.ipynb:
+          cache: false
+          persist: true
+      - .calkit/notebooks/html/analysis/convergence-results.html:
+          cache: false
+          persist: true
+      - .calkit/notebooks/html/analysis/low_m0_plots.html:
+          cache: false
+          persist: true
+      - .calkit/notebooks/html/analysis/slant_data_plots.html:
+          cache: false
+          persist: true
+      - .calkit/notebooks/html/analysis/sparsity_plots.html:
+          cache: false
+          persist: true
+      - .calkit/notebooks/html/analysis/timing_data_generation.html:
+          cache: false
+          persist: true
+      - .calkit/notebooks/html/analysis/timing_plots.html:
+          cache: false
+          persist: true
+      - .calkit/notebooks/html/analysis/validation_with_capytaine_plots.html:
+          cache: false
+          persist: true
+      - analysis/data/timing.pkl:
+          cache: false
+          persist: true
+      - pubs/JFM/FLMguide.pdf:
+          cache: false
+          persist: true
+      - pubs/JFM/figs/A_sparsity_plot.pdf:
+          cache: false
+          persist: true
+      - pubs/JFM/figs/Along-Outline.pdf:
+          cache: false
+          persist: true
+      - pubs/JFM/figs/B_sparsity_plot.pdf:
+          cache: false
+          persist: true
+      - pubs/JFM/figs/C_sparsity_plot.pdf:
+          cache: false
+          persist: true
+      - pubs/JFM/figs/Cross-Section-Potential-Slant.pdf:
+          cache: false
+          persist: true
+      - pubs/JFM/figs/MEEM-CPT-Slant-Freq.pdf:
+          cache: false
+          persist: true
+      - pubs/JFM/figs/MEEM-CPT-Speed-Comparison.pdf:
+          cache: false
+          persist: true
+      - pubs/JFM/figs/MEEM-CPT-Time-Matrix-Comparison.pdf:
+          cache: false
+          persist: true
+      - pubs/JFM/figs/MEEM-Comp-Distribution.pdf:
+          cache: false
+          persist: true
+      - pubs/JFM/figs/MEEM-Low-Freq.pdf:
+          cache: false
+          persist: true
+      - pubs/JFM/figs/MEEM_vs_Capytaine_Nonslant_Validation.pdf:
+          cache: false
+          persist: true
+      - pubs/JFM/figs/Vary-Slopes.pdf:
+          cache: false
+          persist: true
+      - pubs/JFM/figs/alpha-beta-explanation.pdf:
+          cache: false
+          persist: true
+      - pubs/JFM/figs/alpha-beta-to-trend.pdf:
+          cache: false
+          persist: true
+      - pubs/JFM/figs/convergence-fit-assessment.pdf:
+          cache: false
+          persist: true
+      - pubs/JFM/figs/graph_abstract.log:
+          cache: false
+          persist: true
+      - pubs/JFM/figs/graph_abstract.pdf:
+          cache: false
+          persist: true
+    desc: Automatically generated wrapper for subproject
+      'mdocean/simulation/modules/OpenFLASH'. Changes made here will be
+      overwritten.
+  svg2pdf:
+    cmd: calkit xenv -n inkscape --no-check -- inkscape ${item.name}.svg
+      --export-type=pdf --export-filename=${item.name}.pdf
+    deps:
+      - ./${item.name}.svg
+      - .calkit/env-locks/inkscape
+    outs:
+      - ./${item.name}.pdf
+    matrix:
+      name:
+        - pubs/dissertation/images/neurodiversity_image
+    desc: Automatically generated from the 'svg2pdf' stage in calkit.yaml.
+      Changes made here will be overwritten.
   mermaid-make-pdfs:
-    cmd: calkit xenv -n mermaid --no-check -- -i 
-      mdocean/plots/non_matlab_figs/${item.name}.mmd -o 
+    cmd: calkit xenv -n mermaid --no-check -- -i
+      mdocean/plots/non_matlab_figs/${item.name}.mmd -o
       mdocean/plots/non_matlab_figs/pdf/${item.name}.pdf -f
     deps:
       - mdocean/plots/non_matlab_figs/${item.name}.mmd
@@ -13,11 +165,12 @@ stages:
         - taxonomy
         - mod_freq_domain_ctrl_synthesis
         - mod_freq_domain_ctrl_evaluation
-    desc: Automatically generated from the 'mermaid-make-pdfs' stage 
-      in calkit.yaml. Changes made here will be overwritten.
+        - mod_freq_domain_ctrl_combined
+    desc: Automatically generated from the 'mermaid-make-pdfs' stage in
+      calkit.yaml. Changes made here will be overwritten.
   mermaid-make-pngs:
-    cmd: calkit xenv -n mermaid --no-check -- -i 
-      mdocean/plots/non_matlab_figs/${item.name}.mmd -o 
+    cmd: calkit xenv -n mermaid --no-check -- -i
+      mdocean/plots/non_matlab_figs/${item.name}.mmd -o
       mdocean/plots/non_matlab_figs/img/${item.name}.png
     deps:
       - mdocean/plots/non_matlab_figs/${item.name}.mmd
@@ -31,22 +184,23 @@ stages:
         - taxonomy
         - mod_freq_domain_ctrl_synthesis
         - mod_freq_domain_ctrl_evaluation
-    desc: Automatically generated from the 'mermaid-make-pngs' stage 
-      in calkit.yaml. Changes made here will be overwritten.
+        - mod_freq_domain_ctrl_combined
+    desc: Automatically generated from the 'mermaid-make-pngs' stage in
+      calkit.yaml. Changes made here will be overwritten.
   make-drag-integral:
-    cmd: matlab -noFigureWindows -batch "add_mdocean_path(); 
-      make_drag_integral"
+    cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path();
+      make_drag_integral\""
     deps:
       - ./mdocean/inputs/make_drag_integral.m
       - ./mdocean/simulation/modules/dynamics/make_drag_integral_LUT.m
       - ./mdocean/simulation/modules/dynamics/compute_drag_integral.m
     outs:
       - ./mdocean/inputs/drag_integral.mat
-    desc: Automatically generated from the 'make-drag-integral' stage 
-      in calkit.yaml. Changes made here will be overwritten.
+    desc: Automatically generated from the 'make-drag-integral' stage in
+      calkit.yaml. Changes made here will be overwritten.
   make-var-bounds:
-    cmd: matlab -noFigureWindows -batch "add_mdocean_path(); b = 
-      var_bounds(); save('./mdocean/inputs/var_bounds.mat','b');"
+    cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path(); b =
+      var_bounds(); save('./mdocean/inputs/var_bounds.mat','b');\""
     deps:
       - ./mdocean/inputs/var_bounds.m
       - ./mdocean/inputs/parameters.m
@@ -55,15 +209,21 @@ stages:
       - ./mdocean/plots/util/remove_underscores.m
     outs:
       - ./mdocean/inputs/var_bounds.mat
-    desc: Automatically generated from the 'make-var-bounds' stage in 
+    desc: Automatically generated from the 'make-var-bounds' stage in
       calkit.yaml. Changes made here will be overwritten.
   make-calkit-stages:
-    cmd: matlab -noFigureWindows -batch "add_mdocean_path(); 
-      analysis_to_calkit;"
+    cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path();
+      analysis_to_calkit;\""
     deps:
       - mdocean/analysis/
       - mdocean/inputs/
-      - mdocean/optimization/
+      - mdocean/optimization/multiobjective/
+      - mdocean/optimization/sensitivities/
+      - mdocean/optimization/compare_run.m
+      - mdocean/optimization/find_nominal_inputs.m
+      - mdocean/optimization/gradient_optim.m
+      - mdocean/optimization/max_avg_power.m
+      - mdocean/optimization/run_solver.m
       - mdocean/plots/util/
       - mdocean/plots/matlab_figs/
       - mdocean/plots/all_figures.m
@@ -71,18 +231,43 @@ stages:
       - mdocean/plots/fig_tab_pub_mapping.m
       - mdocean/plots/get_fig_tab_names.m
       - mdocean/plots/move_results_to_pubs.m
-      - mdocean/simulation/
+      - mdocean/simulation/modules/dynamics/
+      - mdocean/simulation/modules/econ/
+      - mdocean/simulation/modules/enviro.m
+      - mdocean/simulation/modules/geometry.m
+      - mdocean/simulation/modules/grid_CEM.m
+      - mdocean/simulation/modules/hydro/
+      - mdocean/simulation/modules/lin_ineq_constraints.m
+      - mdocean/simulation/modules/structures/
+      - mdocean/simulation/run/
+      - mdocean/simulation/sim_catch_warning.m
+      - mdocean/simulation/simulation.m
       - ./mdocean/inputs/var_bounds.mat
       - ./mdocean/inputs/drag_integral.mat
     outs:
       - calkit_stages.yaml:
           cache: false
           persist: false
-    desc: Automatically generated from the 'make-calkit-stages' stage 
+    desc: Automatically generated from the 'make-calkit-stages' stage in
+      calkit.yaml. Changes made here will be overwritten.
+  build-symbol-glossary-shared:
+    cmd: calkit xenv -n pubs --no-check -- python
+      dev/latex/merge_symbol_glossaries.py
+    deps:
+      - dev/latex/merge_symbol_glossaries.py
+      - pubs/applied-ocean-research-model/symbol-glossary-aor.tex
+      - pubs/renewable-energy-mdo/symbol-glossary-re.tex
+      - mdocean/simulation/modules/OpenFLASH/pubs/JFM/symbol-glossary-jfm.tex
+      - .calkit/env-locks/pubs
+    outs:
+      - pubs/dissertation/symbol-glossary-dissertation.tex:
+          cache: false
+          persist: false
+    desc: Automatically generated from the 'build-symbol-glossary-shared' stage
       in calkit.yaml. Changes made here will be overwritten.
   analysis-AllFigCompare:
-    cmd: matlab -noFigureWindows -batch "add_mdocean_path(); 
-      obj=AllFigCompare; obj.run_analysis();"
+    cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path();
+      obj=AllFigCompare; obj.run_analysis();\""
     deps:
       - ./mdocean/inputs/validation/RM3-CBS.xlsx
       - ./mdocean/analysis/@AllFigCompare/AllFigCompare.m
@@ -140,11 +325,11 @@ stages:
       - ./mdocean/simulation/simulation.m
     outs:
       - results/AllFigCompare/intermed.mat
-    desc: Automatically generated from the 'analysis-AllFigCompare' 
-      stage in calkit.yaml. Changes made here will be overwritten.
+    desc: Automatically generated from the 'analysis-AllFigCompare' stage in
+      calkit.yaml. Changes made here will be overwritten.
   postpro-AllFigCompare:
-    cmd: matlab -noFigureWindows -batch "add_mdocean_path(); 
-      obj=AllFigCompare; obj.run_all_from_load();"
+    cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path();
+      obj=AllFigCompare; obj.run_all_from_load();\""
     deps:
       - ./mdocean/inputs/validation/RM3-CBS.xlsx
       - ./mdocean/analysis/@AllFigCompare/AllFigCompare.m
@@ -208,11 +393,11 @@ stages:
       - results/AllFigCompare/end.json:
           cache: false
           persist: false
-    desc: Automatically generated from the 'postpro-AllFigCompare' 
-      stage in calkit.yaml. Changes made here will be overwritten.
+    desc: Automatically generated from the 'postpro-AllFigCompare' stage in
+      calkit.yaml. Changes made here will be overwritten.
   analysis-Comparison:
-    cmd: matlab -noFigureWindows -batch "add_mdocean_path(); 
-      obj=Comparison; obj.run_analysis();"
+    cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path();
+      obj=Comparison; obj.run_analysis();\""
     deps:
       - ./mdocean/inputs/validation/RM3-CBS.xlsx
       - ./mdocean/analysis/@Comparison/Comparison.m
@@ -280,11 +465,11 @@ stages:
       - ./mdocean/simulation/simulation.m
     outs:
       - results/Comparison/intermed.mat
-    desc: Automatically generated from the 'analysis-Comparison' stage
-      in calkit.yaml. Changes made here will be overwritten.
+    desc: Automatically generated from the 'analysis-Comparison' stage in
+      calkit.yaml. Changes made here will be overwritten.
   postpro-Comparison:
-    cmd: matlab -noFigureWindows -batch "add_mdocean_path(); 
-      obj=Comparison; obj.run_all_from_load();"
+    cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path();
+      obj=Comparison; obj.run_all_from_load();\""
     deps:
       - ./mdocean/inputs/validation/RM3-CBS.xlsx
       - ./mdocean/analysis/@Comparison/Comparison.m
@@ -315,6 +500,7 @@ stages:
       - ./mdocean/plots/util/remove_underscores.m
       - ./mdocean/plots/util/save_fig_with_diagnostic.m
       - ./mdocean/plots/util/signed_log.m
+      - ./mdocean/plots/util/stacked_number_line.m
       - ./mdocean/plots/util/table2latex.m
       - ./mdocean/simulation/modules/dynamics/circle_intersect_optim.m
       - ./mdocean/simulation/modules/dynamics/constrained_opt_ctrl.m
@@ -349,10 +535,14 @@ stages:
       - results/Comparison/overlaid_hydro_coeffs.pdf
       - results/Comparison/probability_CDF.pdf
       - results/Comparison/comparison_power_matrix.pdf
+      - results/Comparison/stacked_optimal_design_vars.pdf
+      - results/Comparison/stacked_optimal_outputs.pdf
       - results/Comparison/overlaid_geometry.fig
       - results/Comparison/overlaid_hydro_coeffs.fig
       - results/Comparison/probability_CDF.fig
       - results/Comparison/comparison_power_matrix.fig
+      - results/Comparison/stacked_optimal_design_vars.fig
+      - results/Comparison/stacked_optimal_outputs.fig
       - results/Comparison/optimal_design_vars.tex:
           cache: false
           persist: false
@@ -363,11 +553,11 @@ stages:
       - results/Comparison/end.json:
           cache: false
           persist: false
-    desc: Automatically generated from the 'postpro-Comparison' stage 
-      in calkit.yaml. Changes made here will be overwritten.
+    desc: Automatically generated from the 'postpro-Comparison' stage in
+      calkit.yaml. Changes made here will be overwritten.
   analysis-Constraints:
-    cmd: matlab -noFigureWindows -batch "add_mdocean_path(); 
-      obj=Constraints; obj.run_analysis();"
+    cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path();
+      obj=Constraints; obj.run_analysis();\""
     deps:
       - ./mdocean/inputs/validation/RM3-CBS.xlsx
       - ./mdocean/analysis/@Constraints/Constraints.m
@@ -425,11 +615,11 @@ stages:
       - ./mdocean/simulation/simulation.m
     outs:
       - results/Constraints/intermed.mat
-    desc: Automatically generated from the 'analysis-Constraints' 
-      stage in calkit.yaml. Changes made here will be overwritten.
+    desc: Automatically generated from the 'analysis-Constraints' stage in
+      calkit.yaml. Changes made here will be overwritten.
   postpro-Constraints:
-    cmd: matlab -noFigureWindows -batch "add_mdocean_path(); 
-      obj=Constraints; obj.run_all_from_load();"
+    cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path();
+      obj=Constraints; obj.run_all_from_load();\""
     deps:
       - ./mdocean/inputs/validation/RM3-CBS.xlsx
       - ./mdocean/analysis/@Constraints/Constraints.m
@@ -494,11 +684,11 @@ stages:
       - results/Constraints/end.json:
           cache: false
           persist: false
-    desc: Automatically generated from the 'postpro-Constraints' stage
-      in calkit.yaml. Changes made here will be overwritten.
+    desc: Automatically generated from the 'postpro-Constraints' stage in
+      calkit.yaml. Changes made here will be overwritten.
   analysis-Cost:
-    cmd: matlab -noFigureWindows -batch "add_mdocean_path(); obj=Cost;
-      obj.run_analysis();"
+    cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path(); obj=Cost;
+      obj.run_analysis();\""
     deps:
       - ./mdocean/inputs/validation/RM3-CBS.xlsx
       - ./mdocean/analysis/@Cost/Cost.m
@@ -556,11 +746,11 @@ stages:
       - ./mdocean/simulation/simulation.m
     outs:
       - results/Cost/intermed.mat
-    desc: Automatically generated from the 'analysis-Cost' stage in 
-      calkit.yaml. Changes made here will be overwritten.
+    desc: Automatically generated from the 'analysis-Cost' stage in calkit.yaml.
+      Changes made here will be overwritten.
   postpro-Cost:
-    cmd: matlab -noFigureWindows -batch "add_mdocean_path(); obj=Cost;
-      obj.run_all_from_load();"
+    cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path(); obj=Cost;
+      obj.run_all_from_load();\""
     deps:
       - ./mdocean/inputs/validation/RM3-CBS.xlsx
       - ./mdocean/analysis/@Cost/Cost.m
@@ -625,11 +815,11 @@ stages:
       - results/Cost/end.json:
           cache: false
           persist: false
-    desc: Automatically generated from the 'postpro-Cost' stage in 
-      calkit.yaml. Changes made here will be overwritten.
+    desc: Automatically generated from the 'postpro-Cost' stage in calkit.yaml.
+      Changes made here will be overwritten.
   analysis-DampingPlateStructures:
-    cmd: matlab -noFigureWindows -batch "add_mdocean_path(); 
-      obj=DampingPlateStructures; obj.run_analysis();"
+    cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path();
+      obj=DampingPlateStructures; obj.run_analysis();\""
     deps:
       - ./mdocean/inputs/validation/RM3-CBS.xlsx
       - ./mdocean/analysis/@DampingPlateStructures/DampingPlateStructures.m
@@ -692,12 +882,11 @@ stages:
       - results/DampingPlateStructures/intermed_figs_1.fig
       - results/DampingPlateStructures/intermed_figs_2.fig
       - results/DampingPlateStructures/intermed_figs_3.fig
-    desc: Automatically generated from the 
-      'analysis-DampingPlateStructures' stage in calkit.yaml. Changes 
-      made here will be overwritten.
+    desc: Automatically generated from the 'analysis-DampingPlateStructures'
+      stage in calkit.yaml. Changes made here will be overwritten.
   postpro-DampingPlateStructures:
-    cmd: matlab -noFigureWindows -batch "add_mdocean_path(); 
-      obj=DampingPlateStructures; obj.run_all_from_load();"
+    cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path();
+      obj=DampingPlateStructures; obj.run_all_from_load();\""
     deps:
       - ./mdocean/inputs/validation/RM3-CBS.xlsx
       - ./mdocean/analysis/@DampingPlateStructures/DampingPlateStructures.m
@@ -768,12 +957,11 @@ stages:
       - results/DampingPlateStructures/end.json:
           cache: false
           persist: false
-    desc: Automatically generated from the 
-      'postpro-DampingPlateStructures' stage in calkit.yaml. Changes 
-      made here will be overwritten.
+    desc: Automatically generated from the 'postpro-DampingPlateStructures'
+      stage in calkit.yaml. Changes made here will be overwritten.
   analysis-DescFcns:
-    cmd: matlab -noFigureWindows -batch "add_mdocean_path(); 
-      obj=DescFcns; obj.run_analysis();"
+    cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path();
+      obj=DescFcns; obj.run_analysis();\""
     deps:
       - ./mdocean/inputs/validation/RM3-CBS.xlsx
       - ./mdocean/analysis/@DescFcns/DescFcns.m
@@ -835,11 +1023,11 @@ stages:
       - results/DescFcns/intermed_created_figs_1.fig
       - results/DescFcns/intermed_created_figs_3.fig
       - results/DescFcns/intermed_created_figs_2.fig
-    desc: Automatically generated from the 'analysis-DescFcns' stage 
-      in calkit.yaml. Changes made here will be overwritten.
+    desc: Automatically generated from the 'analysis-DescFcns' stage in
+      calkit.yaml. Changes made here will be overwritten.
   postpro-DescFcns:
-    cmd: matlab -noFigureWindows -batch "add_mdocean_path(); 
-      obj=DescFcns; obj.run_all_from_load();"
+    cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path();
+      obj=DescFcns; obj.run_all_from_load();\""
     deps:
       - ./mdocean/inputs/validation/RM3-CBS.xlsx
       - ./mdocean/analysis/@DescFcns/DescFcns.m
@@ -913,8 +1101,8 @@ stages:
     desc: Automatically generated from the 'postpro-DescFcns' stage in
       calkit.yaml. Changes made here will be overwritten.
   analysis-DesignSpaceExploration:
-    cmd: matlab -noFigureWindows -batch "add_mdocean_path(); 
-      obj=DesignSpaceExploration; obj.run_analysis();"
+    cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path();
+      obj=DesignSpaceExploration; obj.run_analysis();\""
     deps:
       - ./mdocean/inputs/validation/RM3-CBS.xlsx
       - ./mdocean/analysis/@DesignSpaceExploration/DesignSpaceExploration.m
@@ -975,12 +1163,11 @@ stages:
       - ./mdocean/simulation/simulation.m
     outs:
       - results/DesignSpaceExploration/intermed.mat
-    desc: Automatically generated from the 
-      'analysis-DesignSpaceExploration' stage in calkit.yaml. Changes 
-      made here will be overwritten.
+    desc: Automatically generated from the 'analysis-DesignSpaceExploration'
+      stage in calkit.yaml. Changes made here will be overwritten.
   postpro-DesignSpaceExploration:
-    cmd: matlab -noFigureWindows -batch "add_mdocean_path(); 
-      obj=DesignSpaceExploration; obj.run_all_from_load();"
+    cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path();
+      obj=DesignSpaceExploration; obj.run_all_from_load();\""
     deps:
       - ./mdocean/inputs/validation/RM3-CBS.xlsx
       - ./mdocean/analysis/@DesignSpaceExploration/DesignSpaceExploration.m
@@ -1004,7 +1191,7 @@ stages:
       - ./mdocean/plots/matlab_figs/dynamics_results/plot_drag_convergence.m
       - ./mdocean/plots/matlab_figs/dynamics_results/plot_drag_integral_debug.m
       - ./mdocean/plots/matlab_figs/module_demos/visualize_geometry.m
-      - ./mdocean/plots/matlab_figs/sim_results/constraint_active_plot.m
+      - ./mdocean/plots/matlab_figs/optim/constraint_active_plot.m
       - ./mdocean/plots/matlab_figs/sim_results/experiments_plot.m
       - ./mdocean/plots/util/bluewhitered.m
       - ./mdocean/plots/util/check_fig_size.m
@@ -1054,12 +1241,11 @@ stages:
       - results/DesignSpaceExploration/end.json:
           cache: false
           persist: false
-    desc: Automatically generated from the 
-      'postpro-DesignSpaceExploration' stage in calkit.yaml. Changes 
-      made here will be overwritten.
+    desc: Automatically generated from the 'postpro-DesignSpaceExploration'
+      stage in calkit.yaml. Changes made here will be overwritten.
   analysis-DesignVars:
-    cmd: matlab -noFigureWindows -batch "add_mdocean_path(); 
-      obj=DesignVars; obj.run_analysis();"
+    cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path();
+      obj=DesignVars; obj.run_analysis();\""
     deps:
       - ./mdocean/inputs/validation/RM3-CBS.xlsx
       - ./mdocean/analysis/@DesignVars/DesignVars.m
@@ -1117,11 +1303,11 @@ stages:
       - ./mdocean/simulation/simulation.m
     outs:
       - results/DesignVars/intermed.mat
-    desc: Automatically generated from the 'analysis-DesignVars' stage
-      in calkit.yaml. Changes made here will be overwritten.
+    desc: Automatically generated from the 'analysis-DesignVars' stage in
+      calkit.yaml. Changes made here will be overwritten.
   postpro-DesignVars:
-    cmd: matlab -noFigureWindows -batch "add_mdocean_path(); 
-      obj=DesignVars; obj.run_all_from_load();"
+    cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path();
+      obj=DesignVars; obj.run_all_from_load();\""
     deps:
       - ./mdocean/inputs/validation/RM3-CBS.xlsx
       - ./mdocean/analysis/@DesignVars/DesignVars.m
@@ -1186,11 +1372,11 @@ stages:
       - results/DesignVars/end.json:
           cache: false
           persist: false
-    desc: Automatically generated from the 'postpro-DesignVars' stage 
-      in calkit.yaml. Changes made here will be overwritten.
+    desc: Automatically generated from the 'postpro-DesignVars' stage in
+      calkit.yaml. Changes made here will be overwritten.
   analysis-DragIntegral:
-    cmd: matlab -noFigureWindows -batch "add_mdocean_path(); 
-      obj=DragIntegral; obj.run_analysis();"
+    cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path();
+      obj=DragIntegral; obj.run_analysis();\""
     deps:
       - ./mdocean/inputs/validation/RM3-CBS.xlsx
       - ./mdocean/analysis/@DragIntegral/DragIntegral.m
@@ -1249,11 +1435,11 @@ stages:
       - ./mdocean/simulation/simulation.m
     outs:
       - results/DragIntegral/intermed.mat
-    desc: Automatically generated from the 'analysis-DragIntegral' 
-      stage in calkit.yaml. Changes made here will be overwritten.
+    desc: Automatically generated from the 'analysis-DragIntegral' stage in
+      calkit.yaml. Changes made here will be overwritten.
   postpro-DragIntegral:
-    cmd: matlab -noFigureWindows -batch "add_mdocean_path(); 
-      obj=DragIntegral; obj.run_all_from_load();"
+    cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path();
+      obj=DragIntegral; obj.run_all_from_load();\""
     deps:
       - ./mdocean/inputs/validation/RM3-CBS.xlsx
       - ./mdocean/analysis/@DragIntegral/DragIntegral.m
@@ -1325,11 +1511,11 @@ stages:
       - results/DragIntegral/end.json:
           cache: false
           persist: false
-    desc: Automatically generated from the 'postpro-DragIntegral' 
-      stage in calkit.yaml. Changes made here will be overwritten.
+    desc: Automatically generated from the 'postpro-DragIntegral' stage in
+      calkit.yaml. Changes made here will be overwritten.
   analysis-FitOlaya:
-    cmd: matlab -noFigureWindows -batch "add_mdocean_path(); 
-      obj=FitOlaya; obj.run_analysis();"
+    cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path();
+      obj=FitOlaya; obj.run_analysis();\""
     deps:
       - ./mdocean/inputs/validation/RM3-CBS.xlsx
       - ./dev/hydro_coeffs/damping_plate/3b_black.csv
@@ -1405,11 +1591,11 @@ stages:
       - ./mdocean/simulation/simulation.m
     outs:
       - results/FitOlaya/intermed.mat
-    desc: Automatically generated from the 'analysis-FitOlaya' stage 
-      in calkit.yaml. Changes made here will be overwritten.
+    desc: Automatically generated from the 'analysis-FitOlaya' stage in
+      calkit.yaml. Changes made here will be overwritten.
   postpro-FitOlaya:
-    cmd: matlab -noFigureWindows -batch "add_mdocean_path(); 
-      obj=FitOlaya; obj.run_all_from_load();"
+    cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path();
+      obj=FitOlaya; obj.run_all_from_load();\""
     deps:
       - ./mdocean/inputs/validation/RM3-CBS.xlsx
       - ./mdocean/analysis/@FitOlaya/FitOlaya.m
@@ -1578,8 +1764,8 @@ stages:
     desc: Automatically generated from the 'postpro-FitOlaya' stage in
       calkit.yaml. Changes made here will be overwritten.
   analysis-ForceSaturationFigFunc:
-    cmd: matlab -noFigureWindows -batch "add_mdocean_path(); 
-      obj=ForceSaturationFigFunc; obj.run_analysis();"
+    cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path();
+      obj=ForceSaturationFigFunc; obj.run_analysis();\""
     deps:
       - ./mdocean/inputs/validation/RM3-CBS.xlsx
       - ./mdocean/analysis/@ForceSaturationFigFunc/ForceSaturationFigFunc.m
@@ -1648,12 +1834,11 @@ stages:
       - results/ForceSaturationFigFunc/intermed.mat
       - results/ForceSaturationFigFunc/intermed_fig2_1.fig
       - results/ForceSaturationFigFunc/intermed_fig1_1.fig
-    desc: Automatically generated from the 
-      'analysis-ForceSaturationFigFunc' stage in calkit.yaml. Changes 
-      made here will be overwritten.
+    desc: Automatically generated from the 'analysis-ForceSaturationFigFunc'
+      stage in calkit.yaml. Changes made here will be overwritten.
   postpro-ForceSaturationFigFunc:
-    cmd: matlab -noFigureWindows -batch "add_mdocean_path(); 
-      obj=ForceSaturationFigFunc; obj.run_all_from_load();"
+    cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path();
+      obj=ForceSaturationFigFunc; obj.run_all_from_load();\""
     deps:
       - ./mdocean/inputs/validation/RM3-CBS.xlsx
       - ./mdocean/analysis/@ForceSaturationFigFunc/ForceSaturationFigFunc.m
@@ -1721,12 +1906,11 @@ stages:
       - results/ForceSaturationFigFunc/end.json:
           cache: false
           persist: false
-    desc: Automatically generated from the 
-      'postpro-ForceSaturationFigFunc' stage in calkit.yaml. Changes 
-      made here will be overwritten.
+    desc: Automatically generated from the 'postpro-ForceSaturationFigFunc'
+      stage in calkit.yaml. Changes made here will be overwritten.
   analysis-GradientOptimFigFunc:
-    cmd: matlab -noFigureWindows -batch "add_mdocean_path(); 
-      obj=GradientOptimFigFunc; obj.run_analysis();"
+    cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path();
+      obj=GradientOptimFigFunc; obj.run_analysis();\""
     deps:
       - ./mdocean/inputs/validation/RM3-CBS.xlsx
       - ./mdocean/analysis/@GradientOptimFigFunc/GradientOptimFigFunc.m
@@ -1793,12 +1977,11 @@ stages:
     outs:
       - results/GradientOptimFigFunc/intermed.mat
       - results/GradientOptimFigFunc/intermed_convergence_plot_1.fig
-    desc: Automatically generated from the 
-      'analysis-GradientOptimFigFunc' stage in calkit.yaml. Changes 
-      made here will be overwritten.
+    desc: Automatically generated from the 'analysis-GradientOptimFigFunc' stage
+      in calkit.yaml. Changes made here will be overwritten.
   postpro-GradientOptimFigFunc:
-    cmd: matlab -noFigureWindows -batch "add_mdocean_path(); 
-      obj=GradientOptimFigFunc; obj.run_all_from_load();"
+    cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path();
+      obj=GradientOptimFigFunc; obj.run_all_from_load();\""
     deps:
       - ./mdocean/inputs/validation/RM3-CBS.xlsx
       - ./mdocean/analysis/@GradientOptimFigFunc/GradientOptimFigFunc.m
@@ -1888,12 +2071,11 @@ stages:
       - results/GradientOptimFigFunc/end.json:
           cache: false
           persist: false
-    desc: Automatically generated from the 
-      'postpro-GradientOptimFigFunc' stage in calkit.yaml. Changes 
-      made here will be overwritten.
+    desc: Automatically generated from the 'postpro-GradientOptimFigFunc' stage
+      in calkit.yaml. Changes made here will be overwritten.
   analysis-HydroCoeffFigFunc:
-    cmd: matlab -noFigureWindows -batch "add_mdocean_path(); 
-      obj=HydroCoeffFigFunc; obj.run_analysis();"
+    cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path();
+      obj=HydroCoeffFigFunc; obj.run_analysis();\""
     deps:
       - ./mdocean/inputs/validation/RM3-CBS.xlsx
       - ./mdocean/analysis/@HydroCoeffFigFunc/HydroCoeffFigFunc.m
@@ -1953,12 +2135,11 @@ stages:
     outs:
       - results/HydroCoeffFigFunc/intermed.mat
       - results/HydroCoeffFigFunc/intermed_created_figs_1.fig
-    desc: Automatically generated from the 
-      'analysis-HydroCoeffFigFunc' stage in calkit.yaml. Changes made 
-      here will be overwritten.
+    desc: Automatically generated from the 'analysis-HydroCoeffFigFunc' stage in
+      calkit.yaml. Changes made here will be overwritten.
   postpro-HydroCoeffFigFunc:
-    cmd: matlab -noFigureWindows -batch "add_mdocean_path(); 
-      obj=HydroCoeffFigFunc; obj.run_all_from_load();"
+    cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path();
+      obj=HydroCoeffFigFunc; obj.run_all_from_load();\""
     deps:
       - ./mdocean/inputs/validation/RM3-CBS.xlsx
       - ./mdocean/analysis/@HydroCoeffFigFunc/HydroCoeffFigFunc.m
@@ -2023,11 +2204,11 @@ stages:
       - results/HydroCoeffFigFunc/end.json:
           cache: false
           persist: false
-    desc: Automatically generated from the 'postpro-HydroCoeffFigFunc'
-      stage in calkit.yaml. Changes made here will be overwritten.
+    desc: Automatically generated from the 'postpro-HydroCoeffFigFunc' stage in
+      calkit.yaml. Changes made here will be overwritten.
   analysis-LocationSensitivity:
-    cmd: matlab -noFigureWindows -batch "add_mdocean_path(); 
-      obj=LocationSensitivity; obj.run_analysis();"
+    cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path();
+      obj=LocationSensitivity; obj.run_analysis();\""
     deps:
       - ./mdocean/inputs/validation/RM3-CBS.xlsx
       - ./mdocean/analysis/@LocationSensitivity/LocationSensitivity.m
@@ -2103,12 +2284,11 @@ stages:
       - results/LocationSensitivity/intermed_h_power_matrix_3.fig
       - results/LocationSensitivity/intermed_h_power_matrix_4.fig
       - results/LocationSensitivity/intermed_h_probability_PDF_1.fig
-    desc: Automatically generated from the 
-      'analysis-LocationSensitivity' stage in calkit.yaml. Changes 
-      made here will be overwritten.
+    desc: Automatically generated from the 'analysis-LocationSensitivity' stage
+      in calkit.yaml. Changes made here will be overwritten.
   postpro-LocationSensitivity:
-    cmd: matlab -noFigureWindows -batch "add_mdocean_path(); 
-      obj=LocationSensitivity; obj.run_all_from_load();"
+    cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path();
+      obj=LocationSensitivity; obj.run_all_from_load();\""
     deps:
       - ./mdocean/inputs/validation/RM3-CBS.xlsx
       - ./mdocean/analysis/@LocationSensitivity/LocationSensitivity.m
@@ -2189,12 +2369,11 @@ stages:
       - results/LocationSensitivity/end.json:
           cache: false
           persist: false
-    desc: Automatically generated from the 
-      'postpro-LocationSensitivity' stage in calkit.yaml. Changes made
-      here will be overwritten.
+    desc: Automatically generated from the 'postpro-LocationSensitivity' stage
+      in calkit.yaml. Changes made here will be overwritten.
   analysis-Meem:
-    cmd: matlab -noFigureWindows -batch "add_mdocean_path(); obj=Meem;
-      obj.run_analysis();"
+    cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path(); obj=Meem;
+      obj.run_analysis();\""
     deps:
       - ./mdocean/inputs/validation/RM3-CBS.xlsx
       - ./mdocean/analysis/@Meem/Meem.m
@@ -2263,11 +2442,11 @@ stages:
       - results/Meem/intermed_figPotMatch_1.fig
       - results/Meem/intermed_fig_convergence_vs_omega_1.fig
       - results/Meem/intermed_fig_convergence_vs_NMK_1.fig
-    desc: Automatically generated from the 'analysis-Meem' stage in 
-      calkit.yaml. Changes made here will be overwritten.
+    desc: Automatically generated from the 'analysis-Meem' stage in calkit.yaml.
+      Changes made here will be overwritten.
   postpro-Meem:
-    cmd: matlab -noFigureWindows -batch "add_mdocean_path(); obj=Meem;
-      obj.run_all_from_load();"
+    cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path(); obj=Meem;
+      obj.run_all_from_load();\""
     deps:
       - ./mdocean/inputs/validation/RM3-CBS.xlsx
       - ./mdocean/analysis/@Meem/Meem.m
@@ -2348,11 +2527,11 @@ stages:
       - results/Meem/end.json:
           cache: false
           persist: false
-    desc: Automatically generated from the 'postpro-Meem' stage in 
-      calkit.yaml. Changes made here will be overwritten.
+    desc: Automatically generated from the 'postpro-Meem' stage in calkit.yaml.
+      Changes made here will be overwritten.
   analysis-Multistart:
-    cmd: matlab -noFigureWindows -batch "add_mdocean_path(); 
-      obj=Multistart; obj.run_analysis();"
+    cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path();
+      obj=Multistart; obj.run_analysis();\""
     deps:
       - ./mdocean/inputs/validation/RM3-CBS.xlsx
       - ./mdocean/analysis/@Multistart/Multistart.m
@@ -2421,11 +2600,11 @@ stages:
       - ./mdocean/simulation/simulation.m
     outs:
       - results/Multistart/intermed.mat
-    desc: Automatically generated from the 'analysis-Multistart' stage
-      in calkit.yaml. Changes made here will be overwritten.
+    desc: Automatically generated from the 'analysis-Multistart' stage in
+      calkit.yaml. Changes made here will be overwritten.
   postpro-Multistart:
-    cmd: matlab -noFigureWindows -batch "add_mdocean_path(); 
-      obj=Multistart; obj.run_all_from_load();"
+    cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path();
+      obj=Multistart; obj.run_all_from_load();\""
     deps:
       - ./mdocean/inputs/validation/RM3-CBS.xlsx
       - ./mdocean/SAFE/PAWN/pawn_cdfs.m
@@ -2505,11 +2684,11 @@ stages:
       - results/Multistart/end.json:
           cache: false
           persist: false
-    desc: Automatically generated from the 'postpro-Multistart' stage 
-      in calkit.yaml. Changes made here will be overwritten.
+    desc: Automatically generated from the 'postpro-Multistart' stage in
+      calkit.yaml. Changes made here will be overwritten.
   analysis-ParamSensitivities:
-    cmd: matlab -noFigureWindows -batch "add_mdocean_path(); 
-      obj=ParamSensitivities; obj.run_analysis();"
+    cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path();
+      obj=ParamSensitivities; obj.run_analysis();\""
     deps:
       - ./mdocean/inputs/validation/RM3-CBS.xlsx
       - ./mdocean/analysis/@ParamSensitivities/ParamSensitivities.m
@@ -2578,12 +2757,11 @@ stages:
       - ./mdocean/simulation/simulation.m
     outs:
       - results/ParamSensitivities/intermed.mat
-    desc: Automatically generated from the 
-      'analysis-ParamSensitivities' stage in calkit.yaml. Changes made
-      here will be overwritten.
+    desc: Automatically generated from the 'analysis-ParamSensitivities' stage
+      in calkit.yaml. Changes made here will be overwritten.
   postpro-ParamSensitivities:
-    cmd: matlab -noFigureWindows -batch "add_mdocean_path(); 
-      obj=ParamSensitivities; obj.run_all_from_load();"
+    cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path();
+      obj=ParamSensitivities; obj.run_all_from_load();\""
     deps:
       - ./mdocean/inputs/validation/RM3-CBS.xlsx
       - ./mdocean/analysis/@ParamSensitivities/ParamSensitivities.m
@@ -2696,12 +2874,11 @@ stages:
       - results/ParamSensitivities/end.json:
           cache: false
           persist: false
-    desc: Automatically generated from the 
-      'postpro-ParamSensitivities' stage in calkit.yaml. Changes made 
-      here will be overwritten.
+    desc: Automatically generated from the 'postpro-ParamSensitivities' stage in
+      calkit.yaml. Changes made here will be overwritten.
   analysis-Parameters:
-    cmd: matlab -noFigureWindows -batch "add_mdocean_path(); 
-      obj=Parameters; obj.run_analysis();"
+    cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path();
+      obj=Parameters; obj.run_analysis();\""
     deps:
       - ./mdocean/inputs/validation/RM3-CBS.xlsx
       - ./mdocean/analysis/@Parameters/Parameters.m
@@ -2759,11 +2936,11 @@ stages:
       - ./mdocean/simulation/simulation.m
     outs:
       - results/Parameters/intermed.mat
-    desc: Automatically generated from the 'analysis-Parameters' stage
-      in calkit.yaml. Changes made here will be overwritten.
+    desc: Automatically generated from the 'analysis-Parameters' stage in
+      calkit.yaml. Changes made here will be overwritten.
   postpro-Parameters:
-    cmd: matlab -noFigureWindows -batch "add_mdocean_path(); 
-      obj=Parameters; obj.run_all_from_load();"
+    cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path();
+      obj=Parameters; obj.run_all_from_load();\""
     deps:
       - ./mdocean/inputs/validation/RM3-CBS.xlsx
       - ./mdocean/analysis/@Parameters/Parameters.m
@@ -2828,11 +3005,11 @@ stages:
       - results/Parameters/end.json:
           cache: false
           persist: false
-    desc: Automatically generated from the 'postpro-Parameters' stage 
-      in calkit.yaml. Changes made here will be overwritten.
+    desc: Automatically generated from the 'postpro-Parameters' stage in
+      calkit.yaml. Changes made here will be overwritten.
   analysis-ParetoFigFunc:
-    cmd: matlab -noFigureWindows -batch "add_mdocean_path(); 
-      obj=ParetoFigFunc; obj.run_analysis();"
+    cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path();
+      obj=ParetoFigFunc; obj.run_analysis();\""
     deps:
       - ./mdocean/inputs/validation/RM3-CBS.xlsx
       - ./mdocean/analysis/@ParetoFigFunc/ParetoFigFunc.m
@@ -2859,7 +3036,6 @@ stages:
       - ./mdocean/plots/matlab_figs/module_demos/visualize_geometry.m
       - ./mdocean/plots/matlab_figs/optim/optim_geomviz.m
       - ./mdocean/plots/matlab_figs/optim/optimplotx_custom.m
-      - ./mdocean/plots/matlab_figs/sim_results/constraint_active_plot.m
       - ./mdocean/plots/util/bluewhitered.m
       - ./mdocean/plots/util/check_fig_size.m
       - ./mdocean/plots/util/contourx.m
@@ -2903,11 +3079,11 @@ stages:
       - ./mdocean/simulation/simulation.m
     outs:
       - results/ParetoFigFunc/intermed.mat
-    desc: Automatically generated from the 'analysis-ParetoFigFunc' 
-      stage in calkit.yaml. Changes made here will be overwritten.
+    desc: Automatically generated from the 'analysis-ParetoFigFunc' stage in
+      calkit.yaml. Changes made here will be overwritten.
   postpro-ParetoFigFunc:
-    cmd: matlab -noFigureWindows -batch "add_mdocean_path(); 
-      obj=ParetoFigFunc; obj.run_all_from_load();"
+    cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path();
+      obj=ParetoFigFunc; obj.run_all_from_load();\""
     deps:
       - ./mdocean/inputs/validation/RM3-CBS.xlsx
       - ./mdocean/analysis/@ParetoFigFunc/ParetoFigFunc.m
@@ -2931,7 +3107,7 @@ stages:
       - ./mdocean/plots/matlab_figs/dynamics_results/plot_drag_convergence.m
       - ./mdocean/plots/matlab_figs/dynamics_results/plot_drag_integral_debug.m
       - ./mdocean/plots/matlab_figs/module_demos/visualize_geometry.m
-      - ./mdocean/plots/matlab_figs/sim_results/constraint_active_plot.m
+      - ./mdocean/plots/matlab_figs/optim/constraint_active_plot.m
       - ./mdocean/plots/util/bluewhitered.m
       - ./mdocean/plots/util/check_fig_size.m
       - ./mdocean/plots/util/contourx.m
@@ -2985,11 +3161,11 @@ stages:
       - results/ParetoFigFunc/end.json:
           cache: false
           persist: false
-    desc: Automatically generated from the 'postpro-ParetoFigFunc' 
-      stage in calkit.yaml. Changes made here will be overwritten.
+    desc: Automatically generated from the 'postpro-ParetoFigFunc' stage in
+      calkit.yaml. Changes made here will be overwritten.
   analysis-ParetoSweep:
-    cmd: matlab -noFigureWindows -batch "add_mdocean_path(); 
-      obj=ParetoSweep; obj.run_analysis();"
+    cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path();
+      obj=ParetoSweep; obj.run_analysis();\""
     deps:
       - ./mdocean/inputs/validation/RM3-CBS.xlsx
       - ./mdocean/analysis/@ParetoSweep/ParetoSweep.m
@@ -3047,11 +3223,11 @@ stages:
       - ./mdocean/simulation/simulation.m
     outs:
       - results/ParetoSweep/intermed.mat
-    desc: Automatically generated from the 'analysis-ParetoSweep' 
-      stage in calkit.yaml. Changes made here will be overwritten.
+    desc: Automatically generated from the 'analysis-ParetoSweep' stage in
+      calkit.yaml. Changes made here will be overwritten.
   postpro-ParetoSweep:
-    cmd: matlab -noFigureWindows -batch "add_mdocean_path(); 
-      obj=ParetoSweep; obj.run_all_from_load();"
+    cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path();
+      obj=ParetoSweep; obj.run_all_from_load();\""
     deps:
       - ./mdocean/inputs/validation/RM3-CBS.xlsx
       - ./mdocean/analysis/@ParetoSweep/ParetoSweep.m
@@ -3115,11 +3291,11 @@ stages:
       - results/ParetoSweep/end.json:
           cache: false
           persist: false
-    desc: Automatically generated from the 'postpro-ParetoSweep' stage
-      in calkit.yaml. Changes made here will be overwritten.
+    desc: Automatically generated from the 'postpro-ParetoSweep' stage in
+      calkit.yaml. Changes made here will be overwritten.
   analysis-PtoSweep:
-    cmd: matlab -noFigureWindows -batch "add_mdocean_path(); 
-      obj=PtoSweep; obj.run_analysis();"
+    cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path();
+      obj=PtoSweep; obj.run_analysis();\""
     deps:
       - ./mdocean/inputs/validation/RM3-CBS.xlsx
       - ./mdocean/analysis/@PtoSweep/PtoSweep.m
@@ -3177,11 +3353,11 @@ stages:
       - ./mdocean/simulation/simulation.m
     outs:
       - results/PtoSweep/intermed.mat
-    desc: Automatically generated from the 'analysis-PtoSweep' stage 
-      in calkit.yaml. Changes made here will be overwritten.
+    desc: Automatically generated from the 'analysis-PtoSweep' stage in
+      calkit.yaml. Changes made here will be overwritten.
   postpro-PtoSweep:
-    cmd: matlab -noFigureWindows -batch "add_mdocean_path(); 
-      obj=PtoSweep; obj.run_all_from_load();"
+    cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path();
+      obj=PtoSweep; obj.run_all_from_load();\""
     deps:
       - ./mdocean/inputs/validation/RM3-CBS.xlsx
       - ./mdocean/analysis/@PtoSweep/PtoSweep.m
@@ -3250,8 +3426,8 @@ stages:
     desc: Automatically generated from the 'postpro-PtoSweep' stage in
       calkit.yaml. Changes made here will be overwritten.
   analysis-ReadNonMatlabFigs:
-    cmd: matlab -noFigureWindows -batch "add_mdocean_path(); 
-      obj=ReadNonMatlabFigs; obj.run_analysis();"
+    cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path();
+      obj=ReadNonMatlabFigs; obj.run_analysis();\""
     deps:
       - ./mdocean/inputs/validation/RM3-CBS.xlsx
       - ./mdocean/analysis/@ReadNonMatlabFigs/ReadNonMatlabFigs.m
@@ -3309,12 +3485,11 @@ stages:
       - ./mdocean/simulation/simulation.m
     outs:
       - results/ReadNonMatlabFigs/intermed.mat
-    desc: Automatically generated from the 
-      'analysis-ReadNonMatlabFigs' stage in calkit.yaml. Changes made 
-      here will be overwritten.
+    desc: Automatically generated from the 'analysis-ReadNonMatlabFigs' stage in
+      calkit.yaml. Changes made here will be overwritten.
   postpro-ReadNonMatlabFigs:
-    cmd: matlab -noFigureWindows -batch "add_mdocean_path(); 
-      obj=ReadNonMatlabFigs; obj.run_all_from_load();"
+    cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path();
+      obj=ReadNonMatlabFigs; obj.run_all_from_load();\""
     deps:
       - ./mdocean/inputs/validation/RM3-CBS.xlsx
       - mdocean/plots/non_matlab_figs/img/
@@ -3374,17 +3549,23 @@ stages:
       - ./mdocean/simulation/simulation.m
       - results/ReadNonMatlabFigs/intermed.mat
     outs:
+      - results/ReadNonMatlabFigs/circuit_intrinsic.pdf
+      - results/ReadNonMatlabFigs/circuit_pto.pdf
+      - results/ReadNonMatlabFigs/circuit_kinematics.pdf
+      - results/ReadNonMatlabFigs/control_method_venn_diagram.pdf
       - results/ReadNonMatlabFigs/control_analysis_flowcharts.pdf
       - results/ReadNonMatlabFigs/damping_plate_flowchart.pdf
       - results/ReadNonMatlabFigs/dimensions.pdf
       - results/ReadNonMatlabFigs/equivalent_stiffness.pdf
       - results/ReadNonMatlabFigs/FBD.pdf
       - results/ReadNonMatlabFigs/graphical_abstract_modeling.pdf
+      - results/ReadNonMatlabFigs/graphical_abstract_optim.pdf
+      - results/ReadNonMatlabFigs/meem_dims.pdf
       - results/ReadNonMatlabFigs/MEEM_geometry.pdf
       - results/ReadNonMatlabFigs/methodology_flowchart.pdf
       - results/ReadNonMatlabFigs/mod_freq_domain_ctrl_synthesis.pdf
       - results/ReadNonMatlabFigs/mod_freq_domain_ctrl_evaluation.pdf
-      - results/ReadNonMatlabFigs/graphical_abstract_optim.pdf
+      - results/ReadNonMatlabFigs/mod_freq_domain_ctrl_combined.pdf
       - results/ReadNonMatlabFigs/optimization_flowchart.pdf
       - results/ReadNonMatlabFigs/RM3_image.pdf
       - results/ReadNonMatlabFigs/section_flow.pdf
@@ -3396,11 +3577,11 @@ stages:
       - results/ReadNonMatlabFigs/end.json:
           cache: false
           persist: false
-    desc: Automatically generated from the 'postpro-ReadNonMatlabFigs'
-      stage in calkit.yaml. Changes made here will be overwritten.
+    desc: Automatically generated from the 'postpro-ReadNonMatlabFigs' stage in
+      calkit.yaml. Changes made here will be overwritten.
   analysis-QPCircles:
-    cmd: matlab -noFigureWindows -batch "add_mdocean_path(); 
-      obj=QPCircles; obj.run_analysis();"
+    cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path();
+      obj=QPCircles; obj.run_analysis();\""
     deps:
       - ./mdocean/inputs/validation/RM3-CBS.xlsx
       - ./mdocean/analysis/@QPCircles/QPCircles.m
@@ -3460,11 +3641,11 @@ stages:
     outs:
       - results/QPCircles/intermed.mat
       - results/QPCircles/intermed_figure_handle_1.fig
-    desc: Automatically generated from the 'analysis-QPCircles' stage 
-      in calkit.yaml. Changes made here will be overwritten.
+    desc: Automatically generated from the 'analysis-QPCircles' stage in
+      calkit.yaml. Changes made here will be overwritten.
   postpro-QPCircles:
-    cmd: matlab -noFigureWindows -batch "add_mdocean_path(); 
-      obj=QPCircles; obj.run_all_from_load();"
+    cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path();
+      obj=QPCircles; obj.run_all_from_load();\""
     deps:
       - ./mdocean/inputs/validation/RM3-CBS.xlsx
       - ./mdocean/analysis/@QPCircles/QPCircles.m
@@ -3529,11 +3710,11 @@ stages:
       - results/QPCircles/end.json:
           cache: false
           persist: false
-    desc: Automatically generated from the 'postpro-QPCircles' stage 
-      in calkit.yaml. Changes made here will be overwritten.
+    desc: Automatically generated from the 'postpro-QPCircles' stage in
+      calkit.yaml. Changes made here will be overwritten.
   analysis-RunSingleFigFunc:
-    cmd: matlab -noFigureWindows -batch "add_mdocean_path(); 
-      obj=RunSingleFigFunc; obj.run_analysis();"
+    cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path();
+      obj=RunSingleFigFunc; obj.run_analysis();\""
     deps:
       - ./mdocean/inputs/validation/RM3-CBS.xlsx
       - ./mdocean/analysis/@RunSingleFigFunc/RunSingleFigFunc.m
@@ -3613,11 +3794,11 @@ stages:
       - results/RunSingleFigFunc/intermed_created_figs_6.fig
       - results/RunSingleFigFunc/intermed_created_figs_7.fig
       - results/RunSingleFigFunc/intermed_created_figs_8.fig
-    desc: Automatically generated from the 'analysis-RunSingleFigFunc'
-      stage in calkit.yaml. Changes made here will be overwritten.
+    desc: Automatically generated from the 'analysis-RunSingleFigFunc' stage in
+      calkit.yaml. Changes made here will be overwritten.
   postpro-RunSingleFigFunc:
-    cmd: matlab -noFigureWindows -batch "add_mdocean_path(); 
-      obj=RunSingleFigFunc; obj.run_all_from_load();"
+    cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path();
+      obj=RunSingleFigFunc; obj.run_all_from_load();\""
     deps:
       - ./mdocean/inputs/validation/RM3-CBS.xlsx
       - ./mdocean/analysis/@RunSingleFigFunc/RunSingleFigFunc.m
@@ -3708,11 +3889,11 @@ stages:
       - results/RunSingleFigFunc/end.json:
           cache: false
           persist: false
-    desc: Automatically generated from the 'postpro-RunSingleFigFunc' 
-      stage in calkit.yaml. Changes made here will be overwritten.
+    desc: Automatically generated from the 'postpro-RunSingleFigFunc' stage in
+      calkit.yaml. Changes made here will be overwritten.
   analysis-Runtime:
-    cmd: matlab -noFigureWindows -batch "add_mdocean_path(); 
-      obj=Runtime; obj.run_analysis();"
+    cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path();
+      obj=Runtime; obj.run_analysis();\""
     deps:
       - ./mdocean/inputs/validation/RM3-CBS.xlsx
       - ./mdocean/analysis/@Runtime/Runtime.m
@@ -3777,8 +3958,8 @@ stages:
     desc: Automatically generated from the 'analysis-Runtime' stage in
       calkit.yaml. Changes made here will be overwritten.
   postpro-Runtime:
-    cmd: matlab -noFigureWindows -batch "add_mdocean_path(); 
-      obj=Runtime; obj.run_all_from_load();"
+    cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path();
+      obj=Runtime; obj.run_all_from_load();\""
     deps:
       - ./mdocean/inputs/validation/RM3-CBS.xlsx
       - ./mdocean/analysis/@Runtime/Runtime.m
@@ -3849,11 +4030,11 @@ stages:
       - results/Runtime/end.json:
           cache: false
           persist: false
-    desc: Automatically generated from the 'postpro-Runtime' stage in 
+    desc: Automatically generated from the 'postpro-Runtime' stage in
       calkit.yaml. Changes made here will be overwritten.
   analysis-Slamming:
-    cmd: matlab -noFigureWindows -batch "add_mdocean_path(); 
-      obj=Slamming; obj.run_analysis();"
+    cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path();
+      obj=Slamming; obj.run_analysis();\""
     deps:
       - ./mdocean/inputs/validation/RM3-CBS.xlsx
       - ./mdocean/analysis/@Slamming/Slamming.m
@@ -3914,11 +4095,11 @@ stages:
     outs:
       - results/Slamming/intermed.mat
       - results/Slamming/intermed_figure_handle_1.fig
-    desc: Automatically generated from the 'analysis-Slamming' stage 
-      in calkit.yaml. Changes made here will be overwritten.
+    desc: Automatically generated from the 'analysis-Slamming' stage in
+      calkit.yaml. Changes made here will be overwritten.
   postpro-Slamming:
-    cmd: matlab -noFigureWindows -batch "add_mdocean_path(); 
-      obj=Slamming; obj.run_all_from_load();"
+    cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path();
+      obj=Slamming; obj.run_all_from_load();\""
     deps:
       - ./mdocean/inputs/validation/RM3-CBS.xlsx
       - ./mdocean/analysis/@Slamming/Slamming.m
@@ -3986,8 +4167,8 @@ stages:
     desc: Automatically generated from the 'postpro-Slamming' stage in
       calkit.yaml. Changes made here will be overwritten.
   analysis-SparHydro:
-    cmd: matlab -noFigureWindows -batch "add_mdocean_path(); 
-      obj=SparHydro; obj.run_analysis();"
+    cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path();
+      obj=SparHydro; obj.run_analysis();\""
     deps:
       - ./mdocean/inputs/validation/RM3-CBS.xlsx
       - ./mdocean/analysis/@SparHydro/SparHydro.m
@@ -4047,11 +4228,11 @@ stages:
     outs:
       - results/SparHydro/intermed.mat
       - results/SparHydro/intermed_figure_handle_1.fig
-    desc: Automatically generated from the 'analysis-SparHydro' stage 
-      in calkit.yaml. Changes made here will be overwritten.
+    desc: Automatically generated from the 'analysis-SparHydro' stage in
+      calkit.yaml. Changes made here will be overwritten.
   postpro-SparHydro:
-    cmd: matlab -noFigureWindows -batch "add_mdocean_path(); 
-      obj=SparHydro; obj.run_all_from_load();"
+    cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path();
+      obj=SparHydro; obj.run_all_from_load();\""
     deps:
       - ./mdocean/inputs/validation/RM3-CBS.xlsx
       - ./mdocean/analysis/@SparHydro/SparHydro.m
@@ -4116,11 +4297,11 @@ stages:
       - results/SparHydro/end.json:
           cache: false
           persist: false
-    desc: Automatically generated from the 'postpro-SparHydro' stage 
-      in calkit.yaml. Changes made here will be overwritten.
+    desc: Automatically generated from the 'postpro-SparHydro' stage in
+      calkit.yaml. Changes made here will be overwritten.
   analysis-SweepGeoms:
-    cmd: matlab -noFigureWindows -batch "add_mdocean_path(); 
-      obj=SweepGeoms; obj.run_analysis();"
+    cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path();
+      obj=SweepGeoms; obj.run_analysis();\""
     deps:
       - ./mdocean/inputs/validation/RM3-CBS.xlsx
       - ./mdocean/analysis/@SweepGeoms/SweepGeoms.m
@@ -4188,11 +4369,11 @@ stages:
       - ./mdocean/simulation/simulation.m
     outs:
       - results/SweepGeoms/intermed.mat
-    desc: Automatically generated from the 'analysis-SweepGeoms' stage
-      in calkit.yaml. Changes made here will be overwritten.
+    desc: Automatically generated from the 'analysis-SweepGeoms' stage in
+      calkit.yaml. Changes made here will be overwritten.
   postpro-SweepGeoms:
-    cmd: matlab -noFigureWindows -batch "add_mdocean_path(); 
-      obj=SweepGeoms; obj.run_all_from_load();"
+    cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path();
+      obj=SweepGeoms; obj.run_all_from_load();\""
     deps:
       - ./mdocean/inputs/validation/RM3-CBS.xlsx
       - ./mdocean/analysis/@SweepGeoms/SweepGeoms.m
@@ -4283,11 +4464,11 @@ stages:
       - results/SweepGeoms/end.json:
           cache: false
           persist: false
-    desc: Automatically generated from the 'postpro-SweepGeoms' stage 
-      in calkit.yaml. Changes made here will be overwritten.
+    desc: Automatically generated from the 'postpro-SweepGeoms' stage in
+      calkit.yaml. Changes made here will be overwritten.
   analysis-Validation:
-    cmd: matlab -noFigureWindows -batch "add_mdocean_path(); 
-      obj=Validation; obj.run_analysis();"
+    cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path();
+      obj=Validation; obj.run_analysis();\""
     deps:
       - ./mdocean/inputs/validation/RM3-CBS.xlsx
       - ./mdocean/analysis/@Validation/Validation.m
@@ -4351,11 +4532,11 @@ stages:
     outs:
       - results/Validation/intermed.mat
       - results/Validation/intermed_fig_cost_vs_N_WEC_1.fig
-    desc: Automatically generated from the 'analysis-Validation' stage
-      in calkit.yaml. Changes made here will be overwritten.
+    desc: Automatically generated from the 'analysis-Validation' stage in
+      calkit.yaml. Changes made here will be overwritten.
   postpro-Validation:
-    cmd: matlab -noFigureWindows -batch "add_mdocean_path(); 
-      obj=Validation; obj.run_all_from_load();"
+    cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path();
+      obj=Validation; obj.run_all_from_load();\""
     deps:
       - ./mdocean/inputs/validation/RM3-CBS.xlsx
       - ./mdocean/analysis/@Validation/Validation.m
@@ -4418,22 +4599,25 @@ stages:
     outs:
       - results/Validation/cost_vs_N_WEC.pdf
       - results/Validation/cost_vs_N_WEC.fig
-      - results/Validation/validation.tex:
+      - results/Validation/validation_smaller.tex:
+          cache: false
+          persist: false
+      - results/Validation/validation_larger.tex:
           cache: false
           persist: false
       - results/Validation/end.mat
       - results/Validation/end.json:
           cache: false
           persist: false
-    desc: Automatically generated from the 'postpro-Validation' stage 
-      in calkit.yaml. Changes made here will be overwritten.
+    desc: Automatically generated from the 'postpro-Validation' stage in
+      calkit.yaml. Changes made here will be overwritten.
   analysis-Wecsim:
-    cmd: matlab -noFigureWindows -batch "add_mdocean_path(); 
-      obj=Wecsim; obj.run_analysis();"
+    cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path();
+      obj=Wecsim; obj.run_analysis();\""
     deps:
       - ./mdocean/inputs/validation/RM3-CBS.xlsx
-      - ./mdocean/inputs/wave_conditions/Humboldt_California_Wave 
-        Resource _SAM CSV.csv
+      - ./mdocean/inputs/wave_conditions/Humboldt_California_Wave Resource _SAM
+        CSV.csv
       - ./mdocean/analysis/@Wecsim/Wecsim.m
       - ./mdocean/analysis/@Wecsim/analysis_fcn.m
       - ./mdocean/analysis/GenericAnalysis.m
@@ -4506,11 +4690,11 @@ stages:
       - results/Wecsim/wecsim_sparcd0_floatcd0_multibody_1_meem_10_geom_report.mat
       - results/Wecsim/wecsim_sparcd1_floatcd1_multibody_1_meem_off_geom_report.mat
       - results/Wecsim/wecsim_sparcd1_floatcd1_multibody_1_meem_10_geom_report.mat
-    desc: Automatically generated from the 'analysis-Wecsim' stage in 
+    desc: Automatically generated from the 'analysis-Wecsim' stage in
       calkit.yaml. Changes made here will be overwritten.
   postpro-Wecsim:
-    cmd: matlab -noFigureWindows -batch "add_mdocean_path(); 
-      obj=Wecsim; obj.run_all_from_load();"
+    cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path();
+      obj=Wecsim; obj.run_all_from_load();\""
     deps:
       - ./mdocean/inputs/validation/RM3-CBS.xlsx
       - ./mdocean/analysis/@Wecsim/Wecsim.m
@@ -4524,8 +4708,8 @@ stages:
       - ./mdocean/inputs/validation/WECSim/wecsim_var_names.m
       - ./mdocean/inputs/var_bounds.m
       - ./mdocean/inputs/var_bounds.mat
-      - ./mdocean/inputs/wave_conditions/Humboldt_California_Wave 
-        Resource _SAM CSV.csv
+      - ./mdocean/inputs/wave_conditions/Humboldt_California_Wave Resource _SAM
+        CSV.csv
       - ./mdocean/inputs/wave_conditions/trim_jpd.m
       - ./mdocean/optimization/find_nominal_inputs.m
       - ./mdocean/plots/matlab_figs/dynamics_results/make_ctrl_polar_plot.m
@@ -4963,20 +5147,36 @@ stages:
       - results/Wecsim/end.json:
           cache: false
           persist: false
-    desc: Automatically generated from the 'postpro-Wecsim' stage in 
+      - results/Wecsim/wecsim_sparcd0_floatcd0_multibody_1_meem_off_geom_wecsim.pdf
+      - results/Wecsim/wecsim_sparcd0_floatcd0_multibody_0_meem_off_geom_wecsim.pdf
+      - results/Wecsim/wecsim_sparcd0_floatcd0_multibody_1_meem_10_geom_wecsim.pdf
+      - results/Wecsim/wecsim_sparcd0_floatcd0_multibody_0_meem_10_geom_wecsim.pdf
+      - results/Wecsim/wecsim_sparcd1_floatcd1_multibody_1_meem_off_geom_wecsim.pdf
+      - results/Wecsim/wecsim_sparcd1_floatcd1_multibody_0_meem_off_geom_wecsim.pdf
+      - results/Wecsim/wecsim_sparcd1_floatcd1_multibody_1_meem_10_geom_wecsim.pdf
+      - results/Wecsim/wecsim_sparcd1_floatcd1_multibody_0_meem_10_geom_wecsim.pdf
+      - results/Wecsim/wecsim_sparcd0_floatcd0_multibody_1_meem_off_geom_report.pdf
+      - results/Wecsim/wecsim_sparcd0_floatcd0_multibody_1_meem_10_geom_report.pdf
+      - results/Wecsim/wecsim_sparcd1_floatcd1_multibody_1_meem_off_geom_report.pdf
+      - results/Wecsim/wecsim_sparcd1_floatcd1_multibody_1_meem_10_geom_report.pdf
+    desc: Automatically generated from the 'postpro-Wecsim' stage in
       calkit.yaml. Changes made here will be overwritten.
   postpro-WithTables:
-    cmd: bash --noprofile --norc -c "echo \"Running postprocessing for
-      all stages with tables.\""
+    cmd: bash --noprofile --norc -c "echo \"Running postprocessing for all
+      stages with tables.\""
     deps:
       - results/Comparison/overlaid_geometry.pdf
       - results/Comparison/overlaid_hydro_coeffs.pdf
       - results/Comparison/probability_CDF.pdf
       - results/Comparison/comparison_power_matrix.pdf
+      - results/Comparison/stacked_optimal_design_vars.pdf
+      - results/Comparison/stacked_optimal_outputs.pdf
       - results/Comparison/overlaid_geometry.fig
       - results/Comparison/overlaid_hydro_coeffs.fig
       - results/Comparison/probability_CDF.fig
       - results/Comparison/comparison_power_matrix.fig
+      - results/Comparison/stacked_optimal_design_vars.fig
+      - results/Comparison/stacked_optimal_outputs.fig
       - results/Comparison/optimal_design_vars.tex
       - results/Comparison/optimal_outputs.tex
       - results/Comparison/end.mat
@@ -5035,7 +5235,8 @@ stages:
       - results/Parameters/end.json
       - results/Validation/cost_vs_N_WEC.pdf
       - results/Validation/cost_vs_N_WEC.fig
-      - results/Validation/validation.tex
+      - results/Validation/validation_smaller.tex
+      - results/Validation/validation_larger.tex
       - results/Validation/end.mat
       - results/Validation/end.json
       - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__power_mech_unsat.pdf
@@ -5413,12 +5614,24 @@ stages:
       - results/Wecsim/WECSim_errors.tex
       - results/Wecsim/end.mat
       - results/Wecsim/end.json
+      - results/Wecsim/wecsim_sparcd0_floatcd0_multibody_1_meem_off_geom_wecsim.pdf
+      - results/Wecsim/wecsim_sparcd0_floatcd0_multibody_0_meem_off_geom_wecsim.pdf
+      - results/Wecsim/wecsim_sparcd0_floatcd0_multibody_1_meem_10_geom_wecsim.pdf
+      - results/Wecsim/wecsim_sparcd0_floatcd0_multibody_0_meem_10_geom_wecsim.pdf
+      - results/Wecsim/wecsim_sparcd1_floatcd1_multibody_1_meem_off_geom_wecsim.pdf
+      - results/Wecsim/wecsim_sparcd1_floatcd1_multibody_0_meem_off_geom_wecsim.pdf
+      - results/Wecsim/wecsim_sparcd1_floatcd1_multibody_1_meem_10_geom_wecsim.pdf
+      - results/Wecsim/wecsim_sparcd1_floatcd1_multibody_0_meem_10_geom_wecsim.pdf
+      - results/Wecsim/wecsim_sparcd0_floatcd0_multibody_1_meem_off_geom_report.pdf
+      - results/Wecsim/wecsim_sparcd0_floatcd0_multibody_1_meem_10_geom_report.pdf
+      - results/Wecsim/wecsim_sparcd1_floatcd1_multibody_1_meem_off_geom_report.pdf
+      - results/Wecsim/wecsim_sparcd1_floatcd1_multibody_1_meem_10_geom_report.pdf
     outs: []
-    desc: Automatically generated from the 'postpro-WithTables' stage 
-      in calkit.yaml. Changes made here will be overwritten.
+    desc: Automatically generated from the 'postpro-WithTables' stage in
+      calkit.yaml. Changes made here will be overwritten.
   all-postpro:
-    cmd: bash --noprofile --norc -c "echo \"Running postprocessing for
-      all stages.\""
+    cmd: bash --noprofile --norc -c "echo \"Running postprocessing for all
+      stages.\""
     deps:
       - results/AllFigCompare/runtime_bar_chart.pdf
       - results/AllFigCompare/runtime_bar_chart.fig
@@ -5428,10 +5641,14 @@ stages:
       - results/Comparison/overlaid_hydro_coeffs.pdf
       - results/Comparison/probability_CDF.pdf
       - results/Comparison/comparison_power_matrix.pdf
+      - results/Comparison/stacked_optimal_design_vars.pdf
+      - results/Comparison/stacked_optimal_outputs.pdf
       - results/Comparison/overlaid_geometry.fig
       - results/Comparison/overlaid_hydro_coeffs.fig
       - results/Comparison/probability_CDF.fig
       - results/Comparison/comparison_power_matrix.fig
+      - results/Comparison/stacked_optimal_design_vars.fig
+      - results/Comparison/stacked_optimal_outputs.fig
       - results/Comparison/optimal_design_vars.tex
       - results/Comparison/optimal_outputs.tex
       - results/Comparison/end.mat
@@ -5722,17 +5939,23 @@ stages:
       - results/QPCircles/qp_circles.fig
       - results/QPCircles/end.mat
       - results/QPCircles/end.json
+      - results/ReadNonMatlabFigs/circuit_intrinsic.pdf
+      - results/ReadNonMatlabFigs/circuit_pto.pdf
+      - results/ReadNonMatlabFigs/circuit_kinematics.pdf
+      - results/ReadNonMatlabFigs/control_method_venn_diagram.pdf
       - results/ReadNonMatlabFigs/control_analysis_flowcharts.pdf
       - results/ReadNonMatlabFigs/damping_plate_flowchart.pdf
       - results/ReadNonMatlabFigs/dimensions.pdf
       - results/ReadNonMatlabFigs/equivalent_stiffness.pdf
       - results/ReadNonMatlabFigs/FBD.pdf
       - results/ReadNonMatlabFigs/graphical_abstract_modeling.pdf
+      - results/ReadNonMatlabFigs/graphical_abstract_optim.pdf
+      - results/ReadNonMatlabFigs/meem_dims.pdf
       - results/ReadNonMatlabFigs/MEEM_geometry.pdf
       - results/ReadNonMatlabFigs/methodology_flowchart.pdf
       - results/ReadNonMatlabFigs/mod_freq_domain_ctrl_synthesis.pdf
       - results/ReadNonMatlabFigs/mod_freq_domain_ctrl_evaluation.pdf
-      - results/ReadNonMatlabFigs/graphical_abstract_optim.pdf
+      - results/ReadNonMatlabFigs/mod_freq_domain_ctrl_combined.pdf
       - results/ReadNonMatlabFigs/optimization_flowchart.pdf
       - results/ReadNonMatlabFigs/RM3_image.pdf
       - results/ReadNonMatlabFigs/section_flow.pdf
@@ -5812,7 +6035,8 @@ stages:
       - results/SweepGeoms/end.json
       - results/Validation/cost_vs_N_WEC.pdf
       - results/Validation/cost_vs_N_WEC.fig
-      - results/Validation/validation.tex
+      - results/Validation/validation_smaller.tex
+      - results/Validation/validation_larger.tex
       - results/Validation/end.mat
       - results/Validation/end.json
       - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__power_mech_unsat.pdf
@@ -6190,15 +6414,43 @@ stages:
       - results/Wecsim/WECSim_errors.tex
       - results/Wecsim/end.mat
       - results/Wecsim/end.json
+      - results/Wecsim/wecsim_sparcd0_floatcd0_multibody_1_meem_off_geom_wecsim.pdf
+      - results/Wecsim/wecsim_sparcd0_floatcd0_multibody_0_meem_off_geom_wecsim.pdf
+      - results/Wecsim/wecsim_sparcd0_floatcd0_multibody_1_meem_10_geom_wecsim.pdf
+      - results/Wecsim/wecsim_sparcd0_floatcd0_multibody_0_meem_10_geom_wecsim.pdf
+      - results/Wecsim/wecsim_sparcd1_floatcd1_multibody_1_meem_off_geom_wecsim.pdf
+      - results/Wecsim/wecsim_sparcd1_floatcd1_multibody_0_meem_off_geom_wecsim.pdf
+      - results/Wecsim/wecsim_sparcd1_floatcd1_multibody_1_meem_10_geom_wecsim.pdf
+      - results/Wecsim/wecsim_sparcd1_floatcd1_multibody_0_meem_10_geom_wecsim.pdf
+      - results/Wecsim/wecsim_sparcd0_floatcd0_multibody_1_meem_off_geom_report.pdf
+      - results/Wecsim/wecsim_sparcd0_floatcd0_multibody_1_meem_10_geom_report.pdf
+      - results/Wecsim/wecsim_sparcd1_floatcd1_multibody_1_meem_off_geom_report.pdf
+      - results/Wecsim/wecsim_sparcd1_floatcd1_multibody_1_meem_10_geom_report.pdf
     outs: []
-    desc: Automatically generated from the 'all-postpro' stage in 
-      calkit.yaml. Changes made here will be overwritten.
+    desc: Automatically generated from the 'all-postpro' stage in calkit.yaml.
+      Changes made here will be overwritten.
   test-aor:
-    cmd: matlab -noFigureWindows -batch "add_mdocean_path(); 
-      addpath('tests'); run_tests('AOR')"
+    cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path();
+      addpath('tests'); run_tests('AOR')\""
     deps:
       - tests/
-      - mdocean/
+      - mdocean/__version__.py
+      - mdocean/analysis/
+      - mdocean/inputs/
+      - mdocean/optimization/
+      - mdocean/plots/
+      - mdocean/SAFE/
+      - mdocean/simulation/modules/dynamics/
+      - mdocean/simulation/modules/econ/
+      - mdocean/simulation/modules/enviro.m
+      - mdocean/simulation/modules/geometry.m
+      - mdocean/simulation/modules/grid_CEM.m
+      - mdocean/simulation/modules/hydro/
+      - mdocean/simulation/modules/lin_ineq_constraints.m
+      - mdocean/simulation/modules/structures/
+      - mdocean/simulation/run/
+      - mdocean/simulation/sim_catch_warning.m
+      - mdocean/simulation/simulation.m
       - results/Comparison/intermed.mat
       - results/Cost/intermed.mat
       - results/DampingPlateStructures/intermed.mat
@@ -6261,14 +6513,30 @@ stages:
       - code-coverage/aor/:
           cache: false
           persist: false
-    desc: Automatically generated from the 'test-aor' stage in 
-      calkit.yaml. Changes made here will be overwritten.
+    desc: Automatically generated from the 'test-aor' stage in calkit.yaml.
+      Changes made here will be overwritten.
   test-re:
-    cmd: matlab -noFigureWindows -batch "add_mdocean_path(); 
-      addpath('tests'); run_tests('RE')"
+    cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path();
+      addpath('tests'); run_tests('RE')\""
     deps:
       - tests/
-      - mdocean/
+      - mdocean/__version__.py
+      - mdocean/analysis/
+      - mdocean/inputs/
+      - mdocean/optimization/
+      - mdocean/plots/
+      - mdocean/SAFE/
+      - mdocean/simulation/modules/dynamics/
+      - mdocean/simulation/modules/econ/
+      - mdocean/simulation/modules/enviro.m
+      - mdocean/simulation/modules/geometry.m
+      - mdocean/simulation/modules/grid_CEM.m
+      - mdocean/simulation/modules/hydro/
+      - mdocean/simulation/modules/lin_ineq_constraints.m
+      - mdocean/simulation/modules/structures/
+      - mdocean/simulation/run/
+      - mdocean/simulation/sim_catch_warning.m
+      - mdocean/simulation/simulation.m
       - results/AllFigCompare/intermed.mat
       - results/Comparison/intermed.mat
       - results/Constraints/intermed.mat
@@ -6295,10 +6563,10 @@ stages:
       - code-coverage/re/:
           cache: false
           persist: false
-    desc: Automatically generated from the 'test-re' stage in 
-      calkit.yaml. Changes made here will be overwritten.
+    desc: Automatically generated from the 'test-re' stage in calkit.yaml.
+      Changes made here will be overwritten.
   viz-AllFigCompare:
-    cmd: calkit nb execute --environment pubs --no-check 
+    cmd: calkit nb execute --environment pubs --no-check
       "results/fig_notebooks/AllFigCompare.ipynb"
     deps:
       - .calkit/notebooks/cleaned/results/fig_notebooks/AllFigCompare.ipynb
@@ -6308,12 +6576,13 @@ stages:
       - results/AllFigCompare/end.mat
       - results/AllFigCompare/end.json
     outs:
+      - .calkit/notebooks/executed/results/fig_notebooks/AllFigCompare.ipynb
       - .calkit/notebooks/executed/results/fig_notebooks/AllFigCompare.ipynb:
           cache: false
-    desc: Automatically generated from the 'viz-AllFigCompare' stage 
-      in calkit.yaml. Changes made here will be overwritten.
+    desc: Automatically generated from the 'viz-AllFigCompare' stage in
+      calkit.yaml. Changes made here will be overwritten.
   viz-Comparison:
-    cmd: calkit nb execute --environment pubs --no-check 
+    cmd: calkit nb execute --environment pubs --no-check
       "results/fig_notebooks/Comparison.ipynb"
     deps:
       - .calkit/notebooks/cleaned/results/fig_notebooks/Comparison.ipynb
@@ -6322,10 +6591,14 @@ stages:
       - results/Comparison/overlaid_hydro_coeffs.pdf
       - results/Comparison/probability_CDF.pdf
       - results/Comparison/comparison_power_matrix.pdf
+      - results/Comparison/stacked_optimal_design_vars.pdf
+      - results/Comparison/stacked_optimal_outputs.pdf
       - results/Comparison/overlaid_geometry.fig
       - results/Comparison/overlaid_hydro_coeffs.fig
       - results/Comparison/probability_CDF.fig
       - results/Comparison/comparison_power_matrix.fig
+      - results/Comparison/stacked_optimal_design_vars.fig
+      - results/Comparison/stacked_optimal_outputs.fig
       - results/Comparison/optimal_design_vars.tex
       - results/Comparison/optimal_outputs.tex
       - results/Comparison/end.mat
@@ -6333,10 +6606,10 @@ stages:
     outs:
       - .calkit/notebooks/executed/results/fig_notebooks/Comparison.ipynb:
           cache: false
-    desc: Automatically generated from the 'viz-Comparison' stage in 
+    desc: Automatically generated from the 'viz-Comparison' stage in
       calkit.yaml. Changes made here will be overwritten.
   viz-Constraints:
-    cmd: calkit nb execute --environment pubs --no-check 
+    cmd: calkit nb execute --environment pubs --no-check
       "results/fig_notebooks/Constraints.ipynb"
     deps:
       - .calkit/notebooks/cleaned/results/fig_notebooks/Constraints.ipynb
@@ -6347,10 +6620,10 @@ stages:
     outs:
       - .calkit/notebooks/executed/results/fig_notebooks/Constraints.ipynb:
           cache: false
-    desc: Automatically generated from the 'viz-Constraints' stage in 
+    desc: Automatically generated from the 'viz-Constraints' stage in
       calkit.yaml. Changes made here will be overwritten.
   viz-Cost:
-    cmd: calkit nb execute --environment pubs --no-check 
+    cmd: calkit nb execute --environment pubs --no-check
       "results/fig_notebooks/Cost.ipynb"
     deps:
       - .calkit/notebooks/cleaned/results/fig_notebooks/Cost.ipynb
@@ -6361,10 +6634,10 @@ stages:
     outs:
       - .calkit/notebooks/executed/results/fig_notebooks/Cost.ipynb:
           cache: false
-    desc: Automatically generated from the 'viz-Cost' stage in 
-      calkit.yaml. Changes made here will be overwritten.
+    desc: Automatically generated from the 'viz-Cost' stage in calkit.yaml.
+      Changes made here will be overwritten.
   viz-DampingPlateStructures:
-    cmd: calkit nb execute --environment pubs --no-check 
+    cmd: calkit nb execute --environment pubs --no-check
       "results/fig_notebooks/DampingPlateStructures.ipynb"
     deps:
       - .calkit/notebooks/cleaned/results/fig_notebooks/DampingPlateStructures.ipynb
@@ -6380,11 +6653,10 @@ stages:
     outs:
       - .calkit/notebooks/executed/results/fig_notebooks/DampingPlateStructures.ipynb:
           cache: false
-    desc: Automatically generated from the 
-      'viz-DampingPlateStructures' stage in calkit.yaml. Changes made 
-      here will be overwritten.
+    desc: Automatically generated from the 'viz-DampingPlateStructures' stage in
+      calkit.yaml. Changes made here will be overwritten.
   viz-DescFcns:
-    cmd: calkit nb execute --environment pubs --no-check 
+    cmd: calkit nb execute --environment pubs --no-check
       "results/fig_notebooks/DescFcns.ipynb"
     deps:
       - .calkit/notebooks/cleaned/results/fig_notebooks/DescFcns.ipynb
@@ -6400,10 +6672,10 @@ stages:
     outs:
       - .calkit/notebooks/executed/results/fig_notebooks/DescFcns.ipynb:
           cache: false
-    desc: Automatically generated from the 'viz-DescFcns' stage in 
-      calkit.yaml. Changes made here will be overwritten.
+    desc: Automatically generated from the 'viz-DescFcns' stage in calkit.yaml.
+      Changes made here will be overwritten.
   viz-DesignSpaceExploration:
-    cmd: calkit nb execute --environment pubs --no-check 
+    cmd: calkit nb execute --environment pubs --no-check
       "results/fig_notebooks/DesignSpaceExploration.ipynb"
     deps:
       - .calkit/notebooks/cleaned/results/fig_notebooks/DesignSpaceExploration.ipynb
@@ -6416,11 +6688,10 @@ stages:
     outs:
       - .calkit/notebooks/executed/results/fig_notebooks/DesignSpaceExploration.ipynb:
           cache: false
-    desc: Automatically generated from the 
-      'viz-DesignSpaceExploration' stage in calkit.yaml. Changes made 
-      here will be overwritten.
+    desc: Automatically generated from the 'viz-DesignSpaceExploration' stage in
+      calkit.yaml. Changes made here will be overwritten.
   viz-DesignVars:
-    cmd: calkit nb execute --environment pubs --no-check 
+    cmd: calkit nb execute --environment pubs --no-check
       "results/fig_notebooks/DesignVars.ipynb"
     deps:
       - .calkit/notebooks/cleaned/results/fig_notebooks/DesignVars.ipynb
@@ -6431,10 +6702,10 @@ stages:
     outs:
       - .calkit/notebooks/executed/results/fig_notebooks/DesignVars.ipynb:
           cache: false
-    desc: Automatically generated from the 'viz-DesignVars' stage in 
+    desc: Automatically generated from the 'viz-DesignVars' stage in
       calkit.yaml. Changes made here will be overwritten.
   viz-DragIntegral:
-    cmd: calkit nb execute --environment pubs --no-check 
+    cmd: calkit nb execute --environment pubs --no-check
       "results/fig_notebooks/DragIntegral.ipynb"
     deps:
       - .calkit/notebooks/cleaned/results/fig_notebooks/DragIntegral.ipynb
@@ -6457,7 +6728,7 @@ stages:
     desc: Automatically generated from the 'viz-DragIntegral' stage in
       calkit.yaml. Changes made here will be overwritten.
   viz-FitOlaya:
-    cmd: calkit nb execute --environment pubs --no-check 
+    cmd: calkit nb execute --environment pubs --no-check
       "results/fig_notebooks/FitOlaya.ipynb"
     deps:
       - .calkit/notebooks/cleaned/results/fig_notebooks/FitOlaya.ipynb
@@ -6571,10 +6842,10 @@ stages:
     outs:
       - .calkit/notebooks/executed/results/fig_notebooks/FitOlaya.ipynb:
           cache: false
-    desc: Automatically generated from the 'viz-FitOlaya' stage in 
-      calkit.yaml. Changes made here will be overwritten.
+    desc: Automatically generated from the 'viz-FitOlaya' stage in calkit.yaml.
+      Changes made here will be overwritten.
   viz-ForceSaturationFigFunc:
-    cmd: calkit nb execute --environment pubs --no-check 
+    cmd: calkit nb execute --environment pubs --no-check
       "results/fig_notebooks/ForceSaturationFigFunc.ipynb"
     deps:
       - .calkit/notebooks/cleaned/results/fig_notebooks/ForceSaturationFigFunc.ipynb
@@ -6588,11 +6859,10 @@ stages:
     outs:
       - .calkit/notebooks/executed/results/fig_notebooks/ForceSaturationFigFunc.ipynb:
           cache: false
-    desc: Automatically generated from the 
-      'viz-ForceSaturationFigFunc' stage in calkit.yaml. Changes made 
-      here will be overwritten.
+    desc: Automatically generated from the 'viz-ForceSaturationFigFunc' stage in
+      calkit.yaml. Changes made here will be overwritten.
   viz-GradientOptimFigFunc:
-    cmd: calkit nb execute --environment pubs --no-check 
+    cmd: calkit nb execute --environment pubs --no-check
       "results/fig_notebooks/GradientOptimFigFunc.ipynb"
     deps:
       - .calkit/notebooks/cleaned/results/fig_notebooks/GradientOptimFigFunc.ipynb
@@ -6613,10 +6883,10 @@ stages:
     outs:
       - .calkit/notebooks/executed/results/fig_notebooks/GradientOptimFigFunc.ipynb:
           cache: false
-    desc: Automatically generated from the 'viz-GradientOptimFigFunc' 
-      stage in calkit.yaml. Changes made here will be overwritten.
+    desc: Automatically generated from the 'viz-GradientOptimFigFunc' stage in
+      calkit.yaml. Changes made here will be overwritten.
   viz-HydroCoeffFigFunc:
-    cmd: calkit nb execute --environment pubs --no-check 
+    cmd: calkit nb execute --environment pubs --no-check
       "results/fig_notebooks/HydroCoeffFigFunc.ipynb"
     deps:
       - .calkit/notebooks/cleaned/results/fig_notebooks/HydroCoeffFigFunc.ipynb
@@ -6628,10 +6898,10 @@ stages:
     outs:
       - .calkit/notebooks/executed/results/fig_notebooks/HydroCoeffFigFunc.ipynb:
           cache: false
-    desc: Automatically generated from the 'viz-HydroCoeffFigFunc' 
-      stage in calkit.yaml. Changes made here will be overwritten.
+    desc: Automatically generated from the 'viz-HydroCoeffFigFunc' stage in
+      calkit.yaml. Changes made here will be overwritten.
   viz-LocationSensitivity:
-    cmd: calkit nb execute --environment pubs --no-check 
+    cmd: calkit nb execute --environment pubs --no-check
       "results/fig_notebooks/LocationSensitivity.ipynb"
     deps:
       - .calkit/notebooks/cleaned/results/fig_notebooks/LocationSensitivity.ipynb
@@ -6652,10 +6922,10 @@ stages:
     outs:
       - .calkit/notebooks/executed/results/fig_notebooks/LocationSensitivity.ipynb:
           cache: false
-    desc: Automatically generated from the 'viz-LocationSensitivity' 
-      stage in calkit.yaml. Changes made here will be overwritten.
+    desc: Automatically generated from the 'viz-LocationSensitivity' stage in
+      calkit.yaml. Changes made here will be overwritten.
   viz-Meem:
-    cmd: calkit nb execute --environment pubs --no-check 
+    cmd: calkit nb execute --environment pubs --no-check
       "results/fig_notebooks/Meem.ipynb"
     deps:
       - .calkit/notebooks/cleaned/results/fig_notebooks/Meem.ipynb
@@ -6677,10 +6947,10 @@ stages:
     outs:
       - .calkit/notebooks/executed/results/fig_notebooks/Meem.ipynb:
           cache: false
-    desc: Automatically generated from the 'viz-Meem' stage in 
-      calkit.yaml. Changes made here will be overwritten.
+    desc: Automatically generated from the 'viz-Meem' stage in calkit.yaml.
+      Changes made here will be overwritten.
   viz-Multistart:
-    cmd: calkit nb execute --environment pubs --no-check 
+    cmd: calkit nb execute --environment pubs --no-check
       "results/fig_notebooks/Multistart.ipynb"
     deps:
       - .calkit/notebooks/cleaned/results/fig_notebooks/Multistart.ipynb
@@ -6697,10 +6967,10 @@ stages:
     outs:
       - .calkit/notebooks/executed/results/fig_notebooks/Multistart.ipynb:
           cache: false
-    desc: Automatically generated from the 'viz-Multistart' stage in 
+    desc: Automatically generated from the 'viz-Multistart' stage in
       calkit.yaml. Changes made here will be overwritten.
   viz-ParamSensitivities:
-    cmd: calkit nb execute --environment pubs --no-check 
+    cmd: calkit nb execute --environment pubs --no-check
       "results/fig_notebooks/ParamSensitivities.ipynb"
     deps:
       - .calkit/notebooks/cleaned/results/fig_notebooks/ParamSensitivities.ipynb
@@ -6758,10 +7028,10 @@ stages:
     outs:
       - .calkit/notebooks/executed/results/fig_notebooks/ParamSensitivities.ipynb:
           cache: false
-    desc: Automatically generated from the 'viz-ParamSensitivities' 
-      stage in calkit.yaml. Changes made here will be overwritten.
+    desc: Automatically generated from the 'viz-ParamSensitivities' stage in
+      calkit.yaml. Changes made here will be overwritten.
   viz-Parameters:
-    cmd: calkit nb execute --environment pubs --no-check 
+    cmd: calkit nb execute --environment pubs --no-check
       "results/fig_notebooks/Parameters.ipynb"
     deps:
       - .calkit/notebooks/cleaned/results/fig_notebooks/Parameters.ipynb
@@ -6772,10 +7042,10 @@ stages:
     outs:
       - .calkit/notebooks/executed/results/fig_notebooks/Parameters.ipynb:
           cache: false
-    desc: Automatically generated from the 'viz-Parameters' stage in 
+    desc: Automatically generated from the 'viz-Parameters' stage in
       calkit.yaml. Changes made here will be overwritten.
   viz-ParetoFigFunc:
-    cmd: calkit nb execute --environment pubs --no-check 
+    cmd: calkit nb execute --environment pubs --no-check
       "results/fig_notebooks/ParetoFigFunc.ipynb"
     deps:
       - .calkit/notebooks/cleaned/results/fig_notebooks/ParetoFigFunc.ipynb
@@ -6795,10 +7065,10 @@ stages:
     outs:
       - .calkit/notebooks/executed/results/fig_notebooks/ParetoFigFunc.ipynb:
           cache: false
-    desc: Automatically generated from the 'viz-ParetoFigFunc' stage 
-      in calkit.yaml. Changes made here will be overwritten.
+    desc: Automatically generated from the 'viz-ParetoFigFunc' stage in
+      calkit.yaml. Changes made here will be overwritten.
   viz-ParetoSweep:
-    cmd: calkit nb execute --environment pubs --no-check 
+    cmd: calkit nb execute --environment pubs --no-check
       "results/fig_notebooks/ParetoSweep.ipynb"
     deps:
       - .calkit/notebooks/cleaned/results/fig_notebooks/ParetoSweep.ipynb
@@ -6810,10 +7080,10 @@ stages:
     outs:
       - .calkit/notebooks/executed/results/fig_notebooks/ParetoSweep.ipynb:
           cache: false
-    desc: Automatically generated from the 'viz-ParetoSweep' stage in 
+    desc: Automatically generated from the 'viz-ParetoSweep' stage in
       calkit.yaml. Changes made here will be overwritten.
   viz-PtoSweep:
-    cmd: calkit nb execute --environment pubs --no-check 
+    cmd: calkit nb execute --environment pubs --no-check
       "results/fig_notebooks/PtoSweep.ipynb"
     deps:
       - .calkit/notebooks/cleaned/results/fig_notebooks/PtoSweep.ipynb
@@ -6827,10 +7097,10 @@ stages:
     outs:
       - .calkit/notebooks/executed/results/fig_notebooks/PtoSweep.ipynb:
           cache: false
-    desc: Automatically generated from the 'viz-PtoSweep' stage in 
-      calkit.yaml. Changes made here will be overwritten.
+    desc: Automatically generated from the 'viz-PtoSweep' stage in calkit.yaml.
+      Changes made here will be overwritten.
   viz-QPCircles:
-    cmd: calkit nb execute --environment pubs --no-check 
+    cmd: calkit nb execute --environment pubs --no-check
       "results/fig_notebooks/QPCircles.ipynb"
     deps:
       - .calkit/notebooks/cleaned/results/fig_notebooks/QPCircles.ipynb
@@ -6842,25 +7112,31 @@ stages:
     outs:
       - .calkit/notebooks/executed/results/fig_notebooks/QPCircles.ipynb:
           cache: false
-    desc: Automatically generated from the 'viz-QPCircles' stage in 
-      calkit.yaml. Changes made here will be overwritten.
+    desc: Automatically generated from the 'viz-QPCircles' stage in calkit.yaml.
+      Changes made here will be overwritten.
   viz-ReadNonMatlabFigs:
-    cmd: calkit nb execute --environment pubs --no-check 
+    cmd: calkit nb execute --environment pubs --no-check
       "results/fig_notebooks/ReadNonMatlabFigs.ipynb"
     deps:
       - .calkit/notebooks/cleaned/results/fig_notebooks/ReadNonMatlabFigs.ipynb
       - .calkit/env-locks/pubs
+      - results/ReadNonMatlabFigs/circuit_intrinsic.pdf
+      - results/ReadNonMatlabFigs/circuit_pto.pdf
+      - results/ReadNonMatlabFigs/circuit_kinematics.pdf
+      - results/ReadNonMatlabFigs/control_method_venn_diagram.pdf
       - results/ReadNonMatlabFigs/control_analysis_flowcharts.pdf
       - results/ReadNonMatlabFigs/damping_plate_flowchart.pdf
       - results/ReadNonMatlabFigs/dimensions.pdf
       - results/ReadNonMatlabFigs/equivalent_stiffness.pdf
       - results/ReadNonMatlabFigs/FBD.pdf
       - results/ReadNonMatlabFigs/graphical_abstract_modeling.pdf
+      - results/ReadNonMatlabFigs/graphical_abstract_optim.pdf
+      - results/ReadNonMatlabFigs/meem_dims.pdf
       - results/ReadNonMatlabFigs/MEEM_geometry.pdf
       - results/ReadNonMatlabFigs/methodology_flowchart.pdf
       - results/ReadNonMatlabFigs/mod_freq_domain_ctrl_synthesis.pdf
       - results/ReadNonMatlabFigs/mod_freq_domain_ctrl_evaluation.pdf
-      - results/ReadNonMatlabFigs/graphical_abstract_optim.pdf
+      - results/ReadNonMatlabFigs/mod_freq_domain_ctrl_combined.pdf
       - results/ReadNonMatlabFigs/optimization_flowchart.pdf
       - results/ReadNonMatlabFigs/RM3_image.pdf
       - results/ReadNonMatlabFigs/section_flow.pdf
@@ -6873,10 +7149,10 @@ stages:
     outs:
       - .calkit/notebooks/executed/results/fig_notebooks/ReadNonMatlabFigs.ipynb:
           cache: false
-    desc: Automatically generated from the 'viz-ReadNonMatlabFigs' 
-      stage in calkit.yaml. Changes made here will be overwritten.
+    desc: Automatically generated from the 'viz-ReadNonMatlabFigs' stage in
+      calkit.yaml. Changes made here will be overwritten.
   viz-RunSingleFigFunc:
-    cmd: calkit nb execute --environment pubs --no-check 
+    cmd: calkit nb execute --environment pubs --no-check
       "results/fig_notebooks/RunSingleFigFunc.ipynb"
     deps:
       - .calkit/notebooks/cleaned/results/fig_notebooks/RunSingleFigFunc.ipynb
@@ -6906,10 +7182,10 @@ stages:
     outs:
       - .calkit/notebooks/executed/results/fig_notebooks/RunSingleFigFunc.ipynb:
           cache: false
-    desc: Automatically generated from the 'viz-RunSingleFigFunc' 
-      stage in calkit.yaml. Changes made here will be overwritten.
+    desc: Automatically generated from the 'viz-RunSingleFigFunc' stage in
+      calkit.yaml. Changes made here will be overwritten.
   viz-Runtime:
-    cmd: calkit nb execute --environment pubs --no-check 
+    cmd: calkit nb execute --environment pubs --no-check
       "results/fig_notebooks/Runtime.ipynb"
     deps:
       - .calkit/notebooks/cleaned/results/fig_notebooks/Runtime.ipynb
@@ -6927,10 +7203,10 @@ stages:
     outs:
       - .calkit/notebooks/executed/results/fig_notebooks/Runtime.ipynb:
           cache: false
-    desc: Automatically generated from the 'viz-Runtime' stage in 
-      calkit.yaml. Changes made here will be overwritten.
+    desc: Automatically generated from the 'viz-Runtime' stage in calkit.yaml.
+      Changes made here will be overwritten.
   viz-Slamming:
-    cmd: calkit nb execute --environment pubs --no-check 
+    cmd: calkit nb execute --environment pubs --no-check
       "results/fig_notebooks/Slamming.ipynb"
     deps:
       - .calkit/notebooks/cleaned/results/fig_notebooks/Slamming.ipynb
@@ -6942,10 +7218,10 @@ stages:
     outs:
       - .calkit/notebooks/executed/results/fig_notebooks/Slamming.ipynb:
           cache: false
-    desc: Automatically generated from the 'viz-Slamming' stage in 
-      calkit.yaml. Changes made here will be overwritten.
+    desc: Automatically generated from the 'viz-Slamming' stage in calkit.yaml.
+      Changes made here will be overwritten.
   viz-SparHydro:
-    cmd: calkit nb execute --environment pubs --no-check 
+    cmd: calkit nb execute --environment pubs --no-check
       "results/fig_notebooks/SparHydro.ipynb"
     deps:
       - .calkit/notebooks/cleaned/results/fig_notebooks/SparHydro.ipynb
@@ -6957,10 +7233,10 @@ stages:
     outs:
       - .calkit/notebooks/executed/results/fig_notebooks/SparHydro.ipynb:
           cache: false
-    desc: Automatically generated from the 'viz-SparHydro' stage in 
-      calkit.yaml. Changes made here will be overwritten.
+    desc: Automatically generated from the 'viz-SparHydro' stage in calkit.yaml.
+      Changes made here will be overwritten.
   viz-SweepGeoms:
-    cmd: calkit nb execute --environment pubs --no-check 
+    cmd: calkit nb execute --environment pubs --no-check
       "results/fig_notebooks/SweepGeoms.ipynb"
     deps:
       - .calkit/notebooks/cleaned/results/fig_notebooks/SweepGeoms.ipynb
@@ -6996,26 +7272,27 @@ stages:
     outs:
       - .calkit/notebooks/executed/results/fig_notebooks/SweepGeoms.ipynb:
           cache: false
-    desc: Automatically generated from the 'viz-SweepGeoms' stage in 
+    desc: Automatically generated from the 'viz-SweepGeoms' stage in
       calkit.yaml. Changes made here will be overwritten.
   viz-Validation:
-    cmd: calkit nb execute --environment pubs --no-check 
+    cmd: calkit nb execute --environment pubs --no-check
       "results/fig_notebooks/Validation.ipynb"
     deps:
       - .calkit/notebooks/cleaned/results/fig_notebooks/Validation.ipynb
       - .calkit/env-locks/pubs
       - results/Validation/cost_vs_N_WEC.pdf
       - results/Validation/cost_vs_N_WEC.fig
-      - results/Validation/validation.tex
+      - results/Validation/validation_smaller.tex
+      - results/Validation/validation_larger.tex
       - results/Validation/end.mat
       - results/Validation/end.json
     outs:
       - .calkit/notebooks/executed/results/fig_notebooks/Validation.ipynb:
           cache: false
-    desc: Automatically generated from the 'viz-Validation' stage in 
+    desc: Automatically generated from the 'viz-Validation' stage in
       calkit.yaml. Changes made here will be overwritten.
   viz-Wecsim:
-    cmd: calkit nb execute --environment pubs --no-check 
+    cmd: calkit nb execute --environment pubs --no-check
       "results/fig_notebooks/Wecsim.ipynb"
     deps:
       - .calkit/notebooks/cleaned/results/fig_notebooks/Wecsim.ipynb
@@ -7395,13 +7672,25 @@ stages:
       - results/Wecsim/WECSim_errors.tex
       - results/Wecsim/end.mat
       - results/Wecsim/end.json
+      - results/Wecsim/wecsim_sparcd0_floatcd0_multibody_1_meem_off_geom_wecsim.pdf
+      - results/Wecsim/wecsim_sparcd0_floatcd0_multibody_0_meem_off_geom_wecsim.pdf
+      - results/Wecsim/wecsim_sparcd0_floatcd0_multibody_1_meem_10_geom_wecsim.pdf
+      - results/Wecsim/wecsim_sparcd0_floatcd0_multibody_0_meem_10_geom_wecsim.pdf
+      - results/Wecsim/wecsim_sparcd1_floatcd1_multibody_1_meem_off_geom_wecsim.pdf
+      - results/Wecsim/wecsim_sparcd1_floatcd1_multibody_0_meem_off_geom_wecsim.pdf
+      - results/Wecsim/wecsim_sparcd1_floatcd1_multibody_1_meem_10_geom_wecsim.pdf
+      - results/Wecsim/wecsim_sparcd1_floatcd1_multibody_0_meem_10_geom_wecsim.pdf
+      - results/Wecsim/wecsim_sparcd0_floatcd0_multibody_1_meem_off_geom_report.pdf
+      - results/Wecsim/wecsim_sparcd0_floatcd0_multibody_1_meem_10_geom_report.pdf
+      - results/Wecsim/wecsim_sparcd1_floatcd1_multibody_1_meem_off_geom_report.pdf
+      - results/Wecsim/wecsim_sparcd1_floatcd1_multibody_1_meem_10_geom_report.pdf
     outs:
       - .calkit/notebooks/executed/results/fig_notebooks/Wecsim.ipynb:
           cache: false
-    desc: Automatically generated from the 'viz-Wecsim' stage in 
-      calkit.yaml. Changes made here will be overwritten.
+    desc: Automatically generated from the 'viz-Wecsim' stage in calkit.yaml.
+      Changes made here will be overwritten.
   pyxdsm:
-    cmd: calkit xenv -n pubs --no-check -- python 
+    cmd: calkit xenv -n pubs --no-check -- python
       mdocean/plots/non_matlab_figs/xdsm.py
     deps:
       - mdocean/plots/non_matlab_figs/xdsm.py
@@ -7413,12 +7702,24 @@ stages:
       - mdocean/plots/non_matlab_figs/xdsm.tex:
           cache: false
           persist: false
+      - mdocean/plots/non_matlab_figs/diagram_styles.tex:
+          cache: false
+          persist: false
+    desc: Automatically generated from the 'pyxdsm' stage in calkit.yaml.
+      Changes made here will be overwritten.
+  pyxdsm-compile:
+    cmd: calkit latex build -e tex --no-check --output-dir
+      mdocean/plots/non_matlab_figs/pdf/ mdocean/plots/non_matlab_figs/xdsm.tex
+    deps:
+      - mdocean/plots/non_matlab_figs/xdsm.tex
+      - .calkit/env-locks/tex
+    outs:
       - mdocean/plots/non_matlab_figs/pdf/xdsm.pdf
-    desc: Automatically generated from the 'pyxdsm' stage in 
+    desc: Automatically generated from the 'pyxdsm-compile' stage in
       calkit.yaml. Changes made here will be overwritten.
   move-re-results:
-    cmd: matlab -noFigureWindows -batch "add_mdocean_path(); 
-      move_results_to_pubs('RE');"
+    cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path();
+      move_results_to_pubs('RE');\""
     deps:
       - results/ReadNonMatlabFigs/
       - results/DesignSpaceExploration/
@@ -7439,73 +7740,726 @@ stages:
     outs:
       - pubs/renewable-energy-mdo/figs/from-matlab/
       - pubs/renewable-energy-mdo/tables/from-matlab/
-    desc: Automatically generated from the 'move-re-results' stage in 
+    desc: Automatically generated from the 'move-re-results' stage in
       calkit.yaml. Changes made here will be overwritten.
   move-aor-results:
-    cmd: matlab -noFigureWindows -batch "add_mdocean_path(); 
-      move_results_to_pubs('AOR');"
+    cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path();
+      move_results_to_pubs('AOR');\""
     deps:
-      - results/DragIntegral/
-      - results/FitOlaya/
-      - results/ReadNonMatlabFigs/
-      - results/SparHydro/
-      - results/DescFcns/
-      - results/RunSingleFigFunc/
-      - results/Wecsim/
-      - results/HydroCoeffFigFunc/
-      - results/Validation/
-      - results/Runtime/
-      - results/DampingPlateStructures/
-      - results/ForceSaturationFigFunc/
-      - results/DesignSpaceExploration/
-      - results/Meem/
-      - results/QPCircles/
-      - results/Slamming/
-      - results/SweepGeoms/
-      - results/Cost/
-      - results/PtoSweep/
       - mdocean/plots/fig_tab_pub_mapping.m
       - mdocean/plots/move_results_to_pubs.m
       - mdocean/plots/non_matlab_figs/pdf/
+      - results/DragIntegral/drag_integral_B.pdf
+      - results/DragIntegral/drag_integral_G_r.pdf
+      - results/DragIntegral/drag_integral_G_i.pdf
+      - results/DragIntegral/drag_integral_G_m.pdf
+      - results/DragIntegral/drag_integral_G_p.pdf
+      - results/DragIntegral/drag_integral_B.fig
+      - results/DragIntegral/drag_integral_G_r.fig
+      - results/DragIntegral/drag_integral_G_i.fig
+      - results/DragIntegral/drag_integral_G_m.fig
+      - results/DragIntegral/drag_integral_G_p.fig
+      - results/DragIntegral/end.mat
+      - results/DragIntegral/end.json
+      - results/FitOlaya/orig_3b_line_kRb_fbar.pdf
+      - results/FitOlaya/orig_4b_line_kRb_fbar.pdf
+      - results/FitOlaya/orig_12a_line_kRb_fbar.pdf
+      - results/FitOlaya/orig_12b_line_kRb_fbar.pdf
+      - results/FitOlaya/orig_12c_line_kRb_fbar.pdf
+      - results/FitOlaya/orig_12d_line_kRb_fbar.pdf
+      - results/FitOlaya/case24_compare_line_kRb_fnorm.pdf
+      - results/FitOlaya/case2_line_khRxRp_fnorm.pdf
+      - results/FitOlaya/case2_line_khRxRp_f_over_a2.pdf
+      - results/FitOlaya/case2_line_khRxRpa2_f_over_a2.pdf
+      - results/FitOlaya/case2_line_khRxRp_f_over_a2H0.pdf
+      - results/FitOlaya/case2_line_khRxRp_f_over_RxRb_aH0.pdf
+      - results/FitOlaya/case2_line_khRxRp_f_over_RxRb_aH0_expe1.pdf
+      - results/FitOlaya/case2_line_khRxRp_f_over_RxRb_aH0_expe1e2.pdf
+      - results/FitOlaya/case2_line_khRxRp_f_over_RxRb_aH0_expe2.pdf
+      - results/FitOlaya/case2_line_khRxRpa2_f_over_RxRb_aH0_expe1.pdf
+      - results/FitOlaya/case4_sub_line_kRb_fnorm.pdf
+      - results/FitOlaya/case4_sub_line_khRxRp_fnorm.pdf
+      - results/FitOlaya/case4_sub_line_khRxRp_f_H0_cosh_N0.pdf
+      - results/FitOlaya/case4_sub_loglog_khRxRpb_f_H0_expe2_sqrtkh.pdf
+      - results/FitOlaya/case4_sub_loglog_khRxRpb_f_H0_expe1_sqrtkh.pdf
+      - results/FitOlaya/case4_sub_loglog_khRxRpb_f_H0_expe1.pdf
+      - results/FitOlaya/case4_sub_loglog_khRxRpb_f_H0_expe1_b2sqrtkh.pdf
+      - results/FitOlaya/case4_sep_manual_khRxRpa2b_f_H0_expe1_sqrtkh.pdf
+      - results/FitOlaya/case4_sep_auto_lnkhRxRpa2b_lnf_H0_expe1_sqrtkh.pdf
+      - results/FitOlaya/case4_sep_coeffs_vs_beta.pdf
+      - results/FitOlaya/case4_sep_coeffs_vs_alpha.pdf
+      - results/FitOlaya/case4_v1_manual_semilogx_khRxRpa4b_fv1.pdf
+      - results/FitOlaya/case4_v1_manual_scatter_actual_vs_pred.pdf
+      - results/FitOlaya/case4_v1_manual_scatter_khRxRpa2b_frac_err.pdf
+      - results/FitOlaya/case4_v1_auto_semilogx_khRxRpa4b_fv1.pdf
+      - results/FitOlaya/case4_v1_auto_scatter_actual_vs_pred.pdf
+      - results/FitOlaya/case4_v1_auto_scatter_khRxRpa2b_frac_err.pdf
+      - results/FitOlaya/case4_v1_coeffs_vs_beta.pdf
+      - results/FitOlaya/case4_v1_coeffs_vs_alpha.pdf
+      - results/FitOlaya/case4_v2_manual_loglog_khRxRpa3b_fv2.pdf
+      - results/FitOlaya/case4_v2_manual_scatter_actual_vs_pred.pdf
+      - results/FitOlaya/case4_v2_manual_scatter_khRxRpa2b_frac_err.pdf
+      - results/FitOlaya/case4_v2_auto_loglog_khRxRpa3b_fv2.pdf
+      - results/FitOlaya/case4_v2_auto_scatter_actual_vs_pred.pdf
+      - results/FitOlaya/case4_v2_auto_scatter_khRxRpa2b_frac_err.pdf
+      - results/FitOlaya/case4_v2_coeffs_vs_beta.pdf
+      - results/FitOlaya/case4_v2_coeffs_vs_alpha.pdf
+      - results/FitOlaya/case4_v3_loglog_khRxRpa3b_fv2_x15.pdf
+      - results/FitOlaya/case4_v3_scatter_actual_vs_pred.pdf
+      - results/FitOlaya/case4_v3_scatter_khRxRpa2b_frac_err.pdf
+      - results/FitOlaya/case4_v4_loglog_khRxRpa2b_newform.pdf
+      - results/FitOlaya/case4_v4_loglog_khRxRpa2b_newform_fit_curves.pdf
+      - results/FitOlaya/case4_v4_coeffs_vs_beta.pdf
+      - results/FitOlaya/case4_v4_coeffs_vs_alpha.pdf
+      - results/FitOlaya/case4_v4_coeffs_vs_alpha_and_beta.pdf
+      - results/FitOlaya/case4_v1_auto_case2_overlay_loglog_khRxRpa2b_fv1.pdf
+      - results/FitOlaya/orig_3b_line_kRb_fbar.fig
+      - results/FitOlaya/orig_4b_line_kRb_fbar.fig
+      - results/FitOlaya/orig_12a_line_kRb_fbar.fig
+      - results/FitOlaya/orig_12b_line_kRb_fbar.fig
+      - results/FitOlaya/orig_12c_line_kRb_fbar.fig
+      - results/FitOlaya/orig_12d_line_kRb_fbar.fig
+      - results/FitOlaya/case24_compare_line_kRb_fnorm.fig
+      - results/FitOlaya/case2_line_khRxRp_fnorm.fig
+      - results/FitOlaya/case2_line_khRxRp_f_over_a2.fig
+      - results/FitOlaya/case2_line_khRxRpa2_f_over_a2.fig
+      - results/FitOlaya/case2_line_khRxRp_f_over_a2H0.fig
+      - results/FitOlaya/case2_line_khRxRp_f_over_RxRb_aH0.fig
+      - results/FitOlaya/case2_line_khRxRp_f_over_RxRb_aH0_expe1.fig
+      - results/FitOlaya/case2_line_khRxRp_f_over_RxRb_aH0_expe1e2.fig
+      - results/FitOlaya/case2_line_khRxRp_f_over_RxRb_aH0_expe2.fig
+      - results/FitOlaya/case2_line_khRxRpa2_f_over_RxRb_aH0_expe1.fig
+      - results/FitOlaya/case4_sub_line_kRb_fnorm.fig
+      - results/FitOlaya/case4_sub_line_khRxRp_fnorm.fig
+      - results/FitOlaya/case4_sub_line_khRxRp_f_H0_cosh_N0.fig
+      - results/FitOlaya/case4_sub_loglog_khRxRpb_f_H0_expe2_sqrtkh.fig
+      - results/FitOlaya/case4_sub_loglog_khRxRpb_f_H0_expe1_sqrtkh.fig
+      - results/FitOlaya/case4_sub_loglog_khRxRpb_f_H0_expe1.fig
+      - results/FitOlaya/case4_sub_loglog_khRxRpb_f_H0_expe1_b2sqrtkh.fig
+      - results/FitOlaya/case4_sep_manual_khRxRpa2b_f_H0_expe1_sqrtkh.fig
+      - results/FitOlaya/case4_sep_auto_lnkhRxRpa2b_lnf_H0_expe1_sqrtkh.fig
+      - results/FitOlaya/case4_sep_coeffs_vs_beta.fig
+      - results/FitOlaya/case4_sep_coeffs_vs_alpha.fig
+      - results/FitOlaya/case4_v1_manual_semilogx_khRxRpa4b_fv1.fig
+      - results/FitOlaya/case4_v1_manual_scatter_actual_vs_pred.fig
+      - results/FitOlaya/case4_v1_manual_scatter_khRxRpa2b_frac_err.fig
+      - results/FitOlaya/case4_v1_auto_semilogx_khRxRpa4b_fv1.fig
+      - results/FitOlaya/case4_v1_auto_scatter_actual_vs_pred.fig
+      - results/FitOlaya/case4_v1_auto_scatter_khRxRpa2b_frac_err.fig
+      - results/FitOlaya/case4_v1_coeffs_vs_beta.fig
+      - results/FitOlaya/case4_v1_coeffs_vs_alpha.fig
+      - results/FitOlaya/case4_v2_manual_loglog_khRxRpa3b_fv2.fig
+      - results/FitOlaya/case4_v2_manual_scatter_actual_vs_pred.fig
+      - results/FitOlaya/case4_v2_manual_scatter_khRxRpa2b_frac_err.fig
+      - results/FitOlaya/case4_v2_auto_loglog_khRxRpa3b_fv2.fig
+      - results/FitOlaya/case4_v2_auto_scatter_actual_vs_pred.fig
+      - results/FitOlaya/case4_v2_auto_scatter_khRxRpa2b_frac_err.fig
+      - results/FitOlaya/case4_v2_coeffs_vs_beta.fig
+      - results/FitOlaya/case4_v2_coeffs_vs_alpha.fig
+      - results/FitOlaya/case4_v3_loglog_khRxRpa3b_fv2_x15.fig
+      - results/FitOlaya/case4_v3_scatter_actual_vs_pred.fig
+      - results/FitOlaya/case4_v3_scatter_khRxRpa2b_frac_err.fig
+      - results/FitOlaya/case4_v4_loglog_khRxRpa2b_newform.fig
+      - results/FitOlaya/case4_v4_loglog_khRxRpa2b_newform_fit_curves.fig
+      - results/FitOlaya/case4_v4_coeffs_vs_beta.fig
+      - results/FitOlaya/case4_v4_coeffs_vs_alpha.fig
+      - results/FitOlaya/case4_v4_coeffs_vs_alpha_and_beta.fig
+      - results/FitOlaya/case4_v1_auto_case2_overlay_loglog_khRxRpa2b_fv1.fig
+      - results/FitOlaya/end.mat
+      - results/FitOlaya/end.json
+      - results/ReadNonMatlabFigs/circuit_intrinsic.pdf
+      - results/ReadNonMatlabFigs/circuit_pto.pdf
+      - results/ReadNonMatlabFigs/circuit_kinematics.pdf
+      - results/ReadNonMatlabFigs/control_method_venn_diagram.pdf
+      - results/ReadNonMatlabFigs/control_analysis_flowcharts.pdf
+      - results/ReadNonMatlabFigs/damping_plate_flowchart.pdf
+      - results/ReadNonMatlabFigs/dimensions.pdf
+      - results/ReadNonMatlabFigs/equivalent_stiffness.pdf
+      - results/ReadNonMatlabFigs/FBD.pdf
+      - results/ReadNonMatlabFigs/graphical_abstract_modeling.pdf
+      - results/ReadNonMatlabFigs/graphical_abstract_optim.pdf
+      - results/ReadNonMatlabFigs/meem_dims.pdf
+      - results/ReadNonMatlabFigs/MEEM_geometry.pdf
+      - results/ReadNonMatlabFigs/methodology_flowchart.pdf
+      - results/ReadNonMatlabFigs/mod_freq_domain_ctrl_synthesis.pdf
+      - results/ReadNonMatlabFigs/mod_freq_domain_ctrl_evaluation.pdf
+      - results/ReadNonMatlabFigs/mod_freq_domain_ctrl_combined.pdf
+      - results/ReadNonMatlabFigs/optimization_flowchart.pdf
+      - results/ReadNonMatlabFigs/RM3_image.pdf
+      - results/ReadNonMatlabFigs/section_flow.pdf
+      - results/ReadNonMatlabFigs/sim_runtime.pdf
+      - results/ReadNonMatlabFigs/taxonomy.pdf
+      - results/ReadNonMatlabFigs/trapezoid.pdf
+      - results/ReadNonMatlabFigs/xdsm.pdf
+      - results/ReadNonMatlabFigs/end.mat
+      - results/ReadNonMatlabFigs/end.json
+      - results/SparHydro/spar_added_mass.pdf
+      - results/SparHydro/spar_added_mass.fig
+      - results/SparHydro/end.mat
+      - results/SparHydro/end.json
+      - results/DescFcns/saturation_desc_fcn.pdf
+      - results/DescFcns/saturation_desc_fcn_alpha.pdf
+      - results/DescFcns/drag_desc_fcn.pdf
+      - results/DescFcns/saturation_desc_fcn.fig
+      - results/DescFcns/saturation_desc_fcn_alpha.fig
+      - results/DescFcns/drag_desc_fcn.fig
+      - results/DescFcns/end.mat
+      - results/DescFcns/end.json
+      - results/RunSingleFigFunc/nominal_geometry_viz.pdf
+      - results/RunSingleFigFunc/nominal_power_pdf.pdf
+      - results/RunSingleFigFunc/nominal_power_matrix.pdf
+      - results/RunSingleFigFunc/drag_convergence.pdf
+      - results/RunSingleFigFunc/ctrl_polar_plot_mult.pdf
+      - results/RunSingleFigFunc/ctrl_polar_plot_gamma.pdf
+      - results/RunSingleFigFunc/slamming_model_comparison_float.pdf
+      - results/RunSingleFigFunc/slamming_model_comparison_spar.pdf
+      - results/RunSingleFigFunc/qcqp_circles_nominal.pdf
+      - results/RunSingleFigFunc/qcqp_circles_overlay.pdf
+      - results/RunSingleFigFunc/nominal_geometry_viz.fig
+      - results/RunSingleFigFunc/nominal_power_pdf.fig
+      - results/RunSingleFigFunc/nominal_power_matrix.fig
+      - results/RunSingleFigFunc/drag_convergence.fig
+      - results/RunSingleFigFunc/ctrl_polar_plot_mult.fig
+      - results/RunSingleFigFunc/ctrl_polar_plot_gamma.fig
+      - results/RunSingleFigFunc/slamming_model_comparison_float.fig
+      - results/RunSingleFigFunc/slamming_model_comparison_spar.fig
+      - results/RunSingleFigFunc/qcqp_circles_nominal.fig
+      - results/RunSingleFigFunc/qcqp_circles_overlay.fig
+      - results/RunSingleFigFunc/end.mat
+      - results/RunSingleFigFunc/end.json
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__power_mech_unsat.pdf
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__power_elec_sat.pdf
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__CW_to_CW_max.pdf
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__float_amplitude.pdf
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__relative_amplitude.pdf
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__spar_amplitude.pdf
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__PTO_damping.pdf
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__force_pto.pdf
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__float_drag_force_fund.pdf
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__spar_drag_force_fund.pdf
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__float_drag_force_phase.pdf
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__spar_drag_force_phase.pdf
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__float_phase.pdf
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__spar_phase.pdf
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__rel_phase.pdf
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__power_mech_unsat.pdf
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__power_elec_sat.pdf
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__CW_to_CW_max.pdf
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__float_amplitude.pdf
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__relative_amplitude.pdf
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__spar_amplitude.pdf
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__PTO_damping.pdf
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__force_pto.pdf
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__float_drag_force_fund.pdf
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__spar_drag_force_fund.pdf
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__float_drag_force_phase.pdf
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__spar_drag_force_phase.pdf
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__float_phase.pdf
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__spar_phase.pdf
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__rel_phase.pdf
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__power_mech_unsat.pdf
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__power_elec_sat.pdf
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__CW_to_CW_max.pdf
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__float_amplitude.pdf
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__relative_amplitude.pdf
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__spar_amplitude.pdf
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__PTO_damping.pdf
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__force_pto.pdf
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__float_drag_force_fund.pdf
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__spar_drag_force_fund.pdf
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__float_drag_force_phase.pdf
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__spar_drag_force_phase.pdf
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__float_phase.pdf
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__spar_phase.pdf
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__rel_phase.pdf
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__power_mech_unsat.pdf
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__power_elec_sat.pdf
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__CW_to_CW_max.pdf
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__float_amplitude.pdf
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__relative_amplitude.pdf
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__spar_amplitude.pdf
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__PTO_damping.pdf
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__force_pto.pdf
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__float_drag_force_fund.pdf
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__spar_drag_force_fund.pdf
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__float_drag_force_phase.pdf
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__spar_drag_force_phase.pdf
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__float_phase.pdf
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__spar_phase.pdf
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__rel_phase.pdf
+      - results/Wecsim/wecsim_wcsm_multi__histogram.pdf
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__power_mech_unsat.pdf
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__power_elec_sat.pdf
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__CW_to_CW_max.pdf
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__float_amplitude.pdf
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__relative_amplitude.pdf
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__spar_amplitude.pdf
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__PTO_damping.pdf
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__force_pto.pdf
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__float_drag_force_fund.pdf
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__spar_drag_force_fund.pdf
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__float_drag_force_phase.pdf
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__spar_drag_force_phase.pdf
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__float_phase.pdf
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__spar_phase.pdf
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__rel_phase.pdf
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__power_mech_unsat.pdf
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__power_elec_sat.pdf
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__CW_to_CW_max.pdf
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__float_amplitude.pdf
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__relative_amplitude.pdf
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__spar_amplitude.pdf
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__PTO_damping.pdf
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__force_pto.pdf
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__float_drag_force_fund.pdf
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__spar_drag_force_fund.pdf
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__float_drag_force_phase.pdf
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__spar_drag_force_phase.pdf
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__float_phase.pdf
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__spar_phase.pdf
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__rel_phase.pdf
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__power_mech_unsat.pdf
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__power_elec_sat.pdf
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__CW_to_CW_max.pdf
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__float_amplitude.pdf
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__relative_amplitude.pdf
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__spar_amplitude.pdf
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__PTO_damping.pdf
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__force_pto.pdf
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__float_drag_force_fund.pdf
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__spar_drag_force_fund.pdf
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__float_drag_force_phase.pdf
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__spar_drag_force_phase.pdf
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__float_phase.pdf
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__spar_phase.pdf
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__rel_phase.pdf
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__power_mech_unsat.pdf
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__power_elec_sat.pdf
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__CW_to_CW_max.pdf
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__float_amplitude.pdf
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__relative_amplitude.pdf
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__spar_amplitude.pdf
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__PTO_damping.pdf
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__force_pto.pdf
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__float_drag_force_fund.pdf
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__spar_drag_force_fund.pdf
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__float_drag_force_phase.pdf
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__spar_drag_force_phase.pdf
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__float_phase.pdf
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__spar_phase.pdf
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__rel_phase.pdf
+      - results/Wecsim/wecsim_wcsm_single__histogram.pdf
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__power_mech_unsat.pdf
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__power_elec_sat.pdf
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__CW_to_CW_max.pdf
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__float_amplitude.pdf
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__relative_amplitude.pdf
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__spar_amplitude.pdf
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__PTO_damping.pdf
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__force_pto.pdf
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__float_drag_force_fund.pdf
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__spar_drag_force_fund.pdf
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__float_drag_force_phase.pdf
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__spar_drag_force_phase.pdf
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__float_phase.pdf
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__spar_phase.pdf
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__rel_phase.pdf
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__power_mech_unsat.pdf
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__power_elec_sat.pdf
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__CW_to_CW_max.pdf
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__float_amplitude.pdf
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__relative_amplitude.pdf
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__spar_amplitude.pdf
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__PTO_damping.pdf
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__force_pto.pdf
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__float_drag_force_fund.pdf
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__spar_drag_force_fund.pdf
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__float_drag_force_phase.pdf
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__spar_drag_force_phase.pdf
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__float_phase.pdf
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__spar_phase.pdf
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__rel_phase.pdf
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__power_mech_unsat.pdf
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__power_elec_sat.pdf
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__CW_to_CW_max.pdf
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__float_amplitude.pdf
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__relative_amplitude.pdf
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__spar_amplitude.pdf
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__PTO_damping.pdf
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__force_pto.pdf
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__float_drag_force_fund.pdf
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__spar_drag_force_fund.pdf
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__float_drag_force_phase.pdf
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__spar_drag_force_phase.pdf
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__float_phase.pdf
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__spar_phase.pdf
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__rel_phase.pdf
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__power_mech_unsat.pdf
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__power_elec_sat.pdf
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__CW_to_CW_max.pdf
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__float_amplitude.pdf
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__relative_amplitude.pdf
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__spar_amplitude.pdf
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__PTO_damping.pdf
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__force_pto.pdf
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__float_drag_force_fund.pdf
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__spar_drag_force_fund.pdf
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__float_drag_force_phase.pdf
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__spar_drag_force_phase.pdf
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__float_phase.pdf
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__spar_phase.pdf
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__rel_phase.pdf
+      - results/Wecsim/wecsim_rpt_multi__histogram.pdf
+      - results/Wecsim/accel_fourier_harmonics.pdf
+      - results/Wecsim/drag_force_desc_fcn.pdf
+      - results/Wecsim/position_THD_contour.pdf
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__power_mech_unsat.fig
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__power_elec_sat.fig
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__CW_to_CW_max.fig
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__float_amplitude.fig
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__relative_amplitude.fig
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__spar_amplitude.fig
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__PTO_damping.fig
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__force_pto.fig
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__float_drag_force_fund.fig
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__spar_drag_force_fund.fig
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__float_drag_force_phase.fig
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__spar_drag_force_phase.fig
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__float_phase.fig
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__spar_phase.fig
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__rel_phase.fig
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__power_mech_unsat.fig
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__power_elec_sat.fig
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__CW_to_CW_max.fig
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__float_amplitude.fig
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__relative_amplitude.fig
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__spar_amplitude.fig
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__PTO_damping.fig
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__force_pto.fig
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__float_drag_force_fund.fig
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__spar_drag_force_fund.fig
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__float_drag_force_phase.fig
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__spar_drag_force_phase.fig
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__float_phase.fig
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__spar_phase.fig
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__rel_phase.fig
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__power_mech_unsat.fig
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__power_elec_sat.fig
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__CW_to_CW_max.fig
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__float_amplitude.fig
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__relative_amplitude.fig
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__spar_amplitude.fig
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__PTO_damping.fig
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__force_pto.fig
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__float_drag_force_fund.fig
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__spar_drag_force_fund.fig
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__float_drag_force_phase.fig
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__spar_drag_force_phase.fig
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__float_phase.fig
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__spar_phase.fig
+      - results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__rel_phase.fig
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__power_mech_unsat.fig
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__power_elec_sat.fig
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__CW_to_CW_max.fig
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__float_amplitude.fig
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__relative_amplitude.fig
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__spar_amplitude.fig
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__PTO_damping.fig
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__force_pto.fig
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__float_drag_force_fund.fig
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__spar_drag_force_fund.fig
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__float_drag_force_phase.fig
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__spar_drag_force_phase.fig
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__float_phase.fig
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__spar_phase.fig
+      - results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__rel_phase.fig
+      - results/Wecsim/wecsim_wcsm_multi__histogram.fig
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__power_mech_unsat.fig
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__power_elec_sat.fig
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__CW_to_CW_max.fig
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__float_amplitude.fig
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__relative_amplitude.fig
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__spar_amplitude.fig
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__PTO_damping.fig
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__force_pto.fig
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__float_drag_force_fund.fig
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__spar_drag_force_fund.fig
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__float_drag_force_phase.fig
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__spar_drag_force_phase.fig
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__float_phase.fig
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__spar_phase.fig
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__rel_phase.fig
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__power_mech_unsat.fig
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__power_elec_sat.fig
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__CW_to_CW_max.fig
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__float_amplitude.fig
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__relative_amplitude.fig
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__spar_amplitude.fig
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__PTO_damping.fig
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__force_pto.fig
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__float_drag_force_fund.fig
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__spar_drag_force_fund.fig
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__float_drag_force_phase.fig
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__spar_drag_force_phase.fig
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__float_phase.fig
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__spar_phase.fig
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__rel_phase.fig
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__power_mech_unsat.fig
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__power_elec_sat.fig
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__CW_to_CW_max.fig
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__float_amplitude.fig
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__relative_amplitude.fig
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__spar_amplitude.fig
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__PTO_damping.fig
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__force_pto.fig
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__float_drag_force_fund.fig
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__spar_drag_force_fund.fig
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__float_drag_force_phase.fig
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__spar_drag_force_phase.fig
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__float_phase.fig
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__spar_phase.fig
+      - results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__rel_phase.fig
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__power_mech_unsat.fig
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__power_elec_sat.fig
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__CW_to_CW_max.fig
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__float_amplitude.fig
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__relative_amplitude.fig
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__spar_amplitude.fig
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__PTO_damping.fig
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__force_pto.fig
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__float_drag_force_fund.fig
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__spar_drag_force_fund.fig
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__float_drag_force_phase.fig
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__spar_drag_force_phase.fig
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__float_phase.fig
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__spar_phase.fig
+      - results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__rel_phase.fig
+      - results/Wecsim/wecsim_wcsm_single__histogram.fig
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__power_mech_unsat.fig
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__power_elec_sat.fig
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__CW_to_CW_max.fig
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__float_amplitude.fig
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__relative_amplitude.fig
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__spar_amplitude.fig
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__PTO_damping.fig
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__force_pto.fig
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__float_drag_force_fund.fig
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__spar_drag_force_fund.fig
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__float_drag_force_phase.fig
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__spar_drag_force_phase.fig
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__float_phase.fig
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__spar_phase.fig
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__rel_phase.fig
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__power_mech_unsat.fig
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__power_elec_sat.fig
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__CW_to_CW_max.fig
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__float_amplitude.fig
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__relative_amplitude.fig
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__spar_amplitude.fig
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__PTO_damping.fig
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__force_pto.fig
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__float_drag_force_fund.fig
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__spar_drag_force_fund.fig
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__float_drag_force_phase.fig
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__spar_drag_force_phase.fig
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__float_phase.fig
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__spar_phase.fig
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__rel_phase.fig
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__power_mech_unsat.fig
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__power_elec_sat.fig
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__CW_to_CW_max.fig
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__float_amplitude.fig
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__relative_amplitude.fig
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__spar_amplitude.fig
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__PTO_damping.fig
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__force_pto.fig
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__float_drag_force_fund.fig
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__spar_drag_force_fund.fig
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__float_drag_force_phase.fig
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__spar_drag_force_phase.fig
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__float_phase.fig
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__spar_phase.fig
+      - results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__rel_phase.fig
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__power_mech_unsat.fig
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__power_elec_sat.fig
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__CW_to_CW_max.fig
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__float_amplitude.fig
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__relative_amplitude.fig
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__spar_amplitude.fig
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__PTO_damping.fig
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__force_pto.fig
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__float_drag_force_fund.fig
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__spar_drag_force_fund.fig
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__float_drag_force_phase.fig
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__spar_drag_force_phase.fig
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__float_phase.fig
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__spar_phase.fig
+      - results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__rel_phase.fig
+      - results/Wecsim/wecsim_rpt_multi__histogram.fig
+      - results/Wecsim/accel_fourier_harmonics.fig
+      - results/Wecsim/drag_force_desc_fcn.fig
+      - results/Wecsim/position_THD_contour.fig
+      - results/Wecsim/WECSim_errors.tex
+      - results/Wecsim/end.mat
+      - results/Wecsim/end.json
+      - results/Wecsim/wecsim_sparcd0_floatcd0_multibody_1_meem_off_geom_wecsim.pdf
+      - results/Wecsim/wecsim_sparcd0_floatcd0_multibody_0_meem_off_geom_wecsim.pdf
+      - results/Wecsim/wecsim_sparcd0_floatcd0_multibody_1_meem_10_geom_wecsim.pdf
+      - results/Wecsim/wecsim_sparcd0_floatcd0_multibody_0_meem_10_geom_wecsim.pdf
+      - results/Wecsim/wecsim_sparcd1_floatcd1_multibody_1_meem_off_geom_wecsim.pdf
+      - results/Wecsim/wecsim_sparcd1_floatcd1_multibody_0_meem_off_geom_wecsim.pdf
+      - results/Wecsim/wecsim_sparcd1_floatcd1_multibody_1_meem_10_geom_wecsim.pdf
+      - results/Wecsim/wecsim_sparcd1_floatcd1_multibody_0_meem_10_geom_wecsim.pdf
+      - results/Wecsim/wecsim_sparcd0_floatcd0_multibody_1_meem_off_geom_report.pdf
+      - results/Wecsim/wecsim_sparcd0_floatcd0_multibody_1_meem_10_geom_report.pdf
+      - results/Wecsim/wecsim_sparcd1_floatcd1_multibody_1_meem_off_geom_report.pdf
+      - results/Wecsim/wecsim_sparcd1_floatcd1_multibody_1_meem_10_geom_report.pdf
+      - results/HydroCoeffFigFunc/hydro_coeff_err.pdf
+      - results/HydroCoeffFigFunc/hydro_coeff_err.fig
+      - results/HydroCoeffFigFunc/end.mat
+      - results/HydroCoeffFigFunc/end.json
+      - results/Validation/cost_vs_N_WEC.pdf
+      - results/Validation/cost_vs_N_WEC.fig
+      - results/Validation/validation_smaller.tex
+      - results/Validation/validation_larger.tex
+      - results/Validation/end.mat
+      - results/Validation/end.json
+      - results/Runtime/dynamics_runtime.pdf
+      - results/Runtime/hydro_runtime_logscale.pdf
+      - results/Runtime/hydro_runtime_breakdown.pdf
+      - results/Runtime/sim_runtime.pdf
+      - results/Runtime/dynamics_runtime.fig
+      - results/Runtime/hydro_runtime_logscale.fig
+      - results/Runtime/hydro_runtime_breakdown.fig
+      - results/Runtime/sim_runtime.fig
+      - results/Runtime/end.mat
+      - results/Runtime/end.json
+      - results/DampingPlateStructures/damping_plate_aspect_ratio.pdf
+      - results/DampingPlateStructures/damping_plate_deflection.pdf
+      - results/DampingPlateStructures/damping_plate_moment.pdf
+      - results/DampingPlateStructures/damping_plate_aspect_ratio.fig
+      - results/DampingPlateStructures/damping_plate_deflection.fig
+      - results/DampingPlateStructures/damping_plate_moment.fig
+      - results/DampingPlateStructures/end.mat
+      - results/DampingPlateStructures/end.json
+      - results/ForceSaturationFigFunc/power_force_sensitivity.pdf
+      - results/ForceSaturationFigFunc/runtime_sensitivity.pdf
+      - results/ForceSaturationFigFunc/power_force_sensitivity.fig
+      - results/ForceSaturationFigFunc/runtime_sensitivity.fig
+      - results/ForceSaturationFigFunc/end.mat
+      - results/ForceSaturationFigFunc/end.json
+      - results/DesignSpaceExploration/experiments_ratios.pdf
+      - results/DesignSpaceExploration/experiments_ratios.fig
+      - results/DesignSpaceExploration/experiments_results.tex
+      - results/DesignSpaceExploration/end.mat
+      - results/DesignSpaceExploration/end.json
+      - results/Meem/meem_sparsity.pdf
+      - results/Meem/meem_validation.pdf
+      - results/Meem/meem_matching.pdf
+      - results/Meem/meem_convergence_vs_omega.pdf
+      - results/Meem/meem_convergence_vs_NMK.pdf
+      - results/Meem/asymptotic_b_vector.pdf
+      - results/Meem/meem_sparsity.fig
+      - results/Meem/meem_validation.fig
+      - results/Meem/meem_matching.fig
+      - results/Meem/meem_convergence_vs_omega.fig
+      - results/Meem/meem_convergence_vs_NMK.fig
+      - results/Meem/asymptotic_b_vector.fig
+      - results/Meem/end.mat
+      - results/Meem/end.json
+      - results/Slamming/slamming_amplitude.pdf
+      - results/Slamming/slamming_amplitude.fig
+      - results/Slamming/end.mat
+      - results/Slamming/end.json
+      - results/SweepGeoms/sweep_geoms_parallel.pdf
+      - results/SweepGeoms/sweep_geoms_scatter.pdf
+      - results/SweepGeoms/sweep_geoms_line.pdf
+      - results/SweepGeoms/sweep_geoms_scatter_cwr_a2.pdf
+      - results/SweepGeoms/sweep_geoms_scatter_cwr_vol.pdf
+      - results/SweepGeoms/sweep_geoms_scatter_cwr_sa.pdf
+      - results/SweepGeoms/sweep_geoms_line_cwr_a2.pdf
+      - results/SweepGeoms/sweep_geoms_line_cwr_vol.pdf
+      - results/SweepGeoms/sweep_geoms_line_cwr_sa.pdf
+      - results/SweepGeoms/sweep_geoms_pareto.pdf
+      - results/SweepGeoms/sweep_geoms_pareto_nondim.pdf
+      - results/SweepGeoms/sweep_geoms_grid_scatter.pdf
+      - results/SweepGeoms/factor_grid.pdf
+      - results/SweepGeoms/sweep_geoms_parallel.fig
+      - results/SweepGeoms/sweep_geoms_scatter.fig
+      - results/SweepGeoms/sweep_geoms_line.fig
+      - results/SweepGeoms/sweep_geoms_scatter_cwr_a2.fig
+      - results/SweepGeoms/sweep_geoms_scatter_cwr_vol.fig
+      - results/SweepGeoms/sweep_geoms_scatter_cwr_sa.fig
+      - results/SweepGeoms/sweep_geoms_line_cwr_a2.fig
+      - results/SweepGeoms/sweep_geoms_line_cwr_vol.fig
+      - results/SweepGeoms/sweep_geoms_line_cwr_sa.fig
+      - results/SweepGeoms/sweep_geoms_pareto.fig
+      - results/SweepGeoms/sweep_geoms_pareto_nondim.fig
+      - results/SweepGeoms/sweep_geoms_grid_scatter.fig
+      - results/SweepGeoms/factor_grid.fig
+      - results/SweepGeoms/end.mat
+      - results/SweepGeoms/end.json
+      - results/Cost/cost_parameters.tex
+      - results/Cost/end.mat
+      - results/Cost/end.json
+      - results/PtoSweep/pto_sweep.pdf
+      - results/PtoSweep/pto_sweep_constraint_activity.pdf
+      - results/PtoSweep/pto_sweep.fig
+      - results/PtoSweep/pto_sweep_constraint_activity.fig
+      - results/PtoSweep/end.mat
+      - results/PtoSweep/end.json
     outs:
       - pubs/applied-ocean-research-model/figs/from-matlab/
       - pubs/applied-ocean-research-model/tables/from-matlab/
     desc: Automatically generated from the 'move-aor-results' stage in
       calkit.yaml. Changes made here will be overwritten.
   aor-results-to-latex:
-    cmd: "calkit latex from-json 'results/Parameters/end.json' 'results/RunSingleFigFunc/end.json'
-      'results/Runtime/end.json' 'results/PtoSweep/end.json' 'results/Wecsim/end.json'
-      --output 'pubs/applied-ocean-research-model/numeric-results.tex' --command
-      resultsAOR --format-json '{\"nominalLCOE\": \"{nominalLCOE:.2f} $/kWh\"\
-      , \"surgeForceFloatNominal\": \"{surgeForceFloatNominal/1e6:.0f} MN\"\
-      , \"surgeForceSparNominal\": \"{surgeForceSparNominal/1e6:.0f} MN\"\
-      , \"simRuntime\": \"{simRuntime*1000:.0f} ms\", \"MEEMRuntime\": \"\
-      {pctRuntimeMEEM/100*simRuntime*1000:.0f} ms\", \"pctRuntimeMEEM\"\
-      : \"{pctRuntimeMEEM:.0f}%\", \"pctRuntimeDynamics\": \"{pctRuntimeDynamics:.0f}%\"\
-      , \"pctRuntimeOther\": \"{pctRuntimeOther:.0f}%\", \"wecsimAvgPowerErrorBestCase\"\
-      : \"{wecsimAvgPowerErrorBestCase:.2f}%\", \"wecsimAvgPowerErrorWorstCase\"\
-      : \"{wecsimAvgPowerErrorWorstCase:.2f}%\", \"powerScaleFactor\": \"\
-      {powerScaleFactor:.2f}\", \"forceScaleFactor\": \"{forceScaleFactor:.2f}\"\
-      , \"massScaleFactor\": \"{massScaleFactor:.2f}\", \"ptoSweepMinLCOE_F_max\"\
-      : \"{ptoSweepMinLCOE_F_max/1e6:.2f} MN\", \"ptoSweepMinLCOE_P_max\"\
-      : \"{ptoSweepMinLCOE_P_max/1e3:.0f} kW\", \"ptoSweepMinLCOE_power\"\
-      : \"{ptoSweepMinLCOE_power/1e3:.0f} kW\", \"ptoSweepMinLCOE_cost\"\
-      : \"{ptoSweepMinLCOE_cost/1e6:.2f} $M\", \"ptoSweepMinLCOE_LCOE\"\
-      : \"{ptoSweepMinLCOE_LCOE:.2f} $/kWh\"}'"
+    cmd: calkit latex from-json pubs/applied-ocean-research-model/numbers.json
+      results/Parameters/end.json results/RunSingleFigFunc/end.json
+      results/Runtime/end.json results/SweepGeoms/end.json
+      results/PtoSweep/end.json results/Wecsim/end.json --output
+      pubs/applied-ocean-research-model/numeric-results.tex --command resultsAOR
+      --format-base64 nominalLCOE=e25vbWluYWxMQ09FOi4yZn0gJC9rV2g= --format
+      "surgeForceFloatNominal={surgeForceFloatNominal/1e6:.0f} MN" --format
+      "surgeForceSparNominal={surgeForceSparNominal/1e6:.0f} MN" --format
+      "heaveForceNominal={heaveForceNominal/1e6:.0f} MN" --format
+      "simRuntime={simRuntime*1000:.0f} ms" --format
+      "MEEMRuntime={pctRuntimeMEEM/100*simRuntime*1000:.0f} ms" --format
+      "meemSweepTime={geom_sweep_analysis_time/60:.0f} minutes" --format
+      "meemSweepTimePerCombo={geom_sweep_analysis_time/n_combos*1000:.0f} ms"
+      --format "simRuntimeOld={simRuntimeOldSeconds*1000:.0f} ms" --format
+      "multiplierOldRuntime={simRuntime/simRuntimeOldSeconds:.0f}" --format
+      "pctRuntimeMEEM={pctRuntimeMEEM:.0f}%" --format
+      "pctRuntimeDynamics={pctRuntimeDynamics:.0f}%" --format
+      "pctRuntimeOther={pctRuntimeOther:.0f}%" --format
+      "wecsimAvgPowerErrorBestCase={wecsimAvgPowerErrorBestCase:.2f}%" --format
+      "wecsimAvgPowerErrorWorstCase={wecsimAvgPowerErrorWorstCase:.2f}%"
+      --format "powerScaleFactor={powerScaleFactor:.2f}" --format
+      "forceScaleFactor={forceScaleFactor:.2f}" --format
+      "massScaleFactor={massScaleFactor:.2f}" --format
+      "ptoSweepMinLCOE_F_max={ptoSweepMinLCOE_F_max/1e6:.2f} MN" --format
+      "ptoSweepMinLCOE_P_max={ptoSweepMinLCOE_P_max/1e3:.0f} kW" --format
+      "ptoSweepMinLCOE_power={ptoSweepMinLCOE_power/1e3:.0f} kW" --format-base64
+      ptoSweepMinLCOE_cost=e3B0b1N3ZWVwTWluTENPRV9jb3N0LzFlNjouMmZ9ICRN
+      --format-base64
+      ptoSweepMinLCOE_LCOE=e3B0b1N3ZWVwTWluTENPRV9MQ09FOi4yZn0gJC9rV2g= --format
+      "meemSweepSize={n_combos:,}"
     deps:
+      - pubs/applied-ocean-research-model/numbers.json
       - results/Parameters/end.json
       - results/RunSingleFigFunc/end.json
       - results/Runtime/end.json
+      - results/SweepGeoms/end.json
       - results/PtoSweep/end.json
       - results/Wecsim/end.json
     outs:
       - pubs/applied-ocean-research-model/numeric-results.tex:
           cache: false
           persist: false
-    desc: Automatically generated from the 'aor-results-to-latex' 
-      stage in calkit.yaml. Changes made here will be overwritten.
+    desc: Automatically generated from the 'aor-results-to-latex' stage in
+      calkit.yaml. Changes made here will be overwritten.
   check-dup-json-keys:
-    cmd: calkit xenv -n pubs --no-check -- python 
+    cmd: calkit xenv -n pubs --no-check -- python
       dev/latex/duplicate_json_key.py
     deps:
       - dev/latex/duplicate_json_key.py
@@ -7513,62 +8467,85 @@ stages:
       - pubs/renewable-energy-mdo/numbers.json
       - .calkit/env-locks/pubs
     outs: []
-    desc: Automatically generated from the 'check-dup-json-keys' stage
-      in calkit.yaml. Changes made here will be overwritten.
+    desc: Automatically generated from the 'check-dup-json-keys' stage in
+      calkit.yaml. Changes made here will be overwritten.
   re-results-to-latex:
-    cmd: "calkit latex from-json 'pubs/renewable-energy-mdo/numbers.json'
-      'results/Comparison/end.json' 'results/Constraints/end.json' 'results/ForceSaturationFigFunc/end.json'
-      'results/GradientOptimFigFunc/end.json' 'results/ParamSensitivities/end.json'
-      'results/Parameters/end.json' 'results/ParetoFigFunc/end.json' 'results/Runtime/end.json'
-      'results/RunSingleFigFunc/end.json' --output 'pubs/renewable-energy-mdo/numeric-results.tex'
-      --command resultsRE --format-json '{\"nominalLCOE\": \"{nominalLCOE:.2f}
-      $/kWh\", \"minLCOE\": \"{minLCOE:.2f} $/kWh\", \"powerAvgNominal\"\
-      : \"{powerAvgNominal/1000:.0f} kW\", \"powerMaxAtMinLCOE\": \"{powerMaxAtMinLCOE/1000:.0f}
-      kW\", \"powerAvgAtMinLCOE\": \"{powerAvgAtMinLCOE/1000:.0f} kW\",
-      \"powerAvgAtMinCapex\": \"{powerAvgAtMinCapex/1000:.0f} kW\", \"powerAvgMaxPower\"\
-      : \"{powerAvgMaxPower/1000:.0f} kW\", \"powerBalanced\": \"{powerBalanced/1000:.0f}
-      kW\", \"powerWhereCusp\": \"{powerWhereCusp/1000:.0f} kW\", \"powerWhereNonconvexEnds\"\
-      : \"{powerWhereNonconvexEnds/1000:.0f} kW\", \"dampingReactivePowerIntersect\"\
-      : \"{dampingReactivePowerIntersect/1000:.0f} kW\", \"structMassAtMinLCOE\"\
-      : \"{structMassAtMinLCOE/1000:.0f} Mg\", \"DfoptMinLCOE\": \"{DfoptMinLCOE:.1f}
-      m\", \"forceMaxAtMinLCOE\": \"{forceMaxAtMinLCOE/1e6:.0f} MN\", \"\
-      surgeForceFloatAtMinLCOE\": \"{surgeForceFloatAtMinLCOE/1e6:.0f} MN\"\
-      , \"surgeForceSparAtMinLCOE\": \"{surgeForceSparAtMinLCOE/1e6:.0f}
-      MN\", \"surgeForceFloatNominal\": \"{surgeForceFloatNominal/1e6:.0f}
-      MN\", \"surgeForceSparNominal\": \"{surgeForceSparNominal/1e6:.0f}
-      MN\", \"capexAtMinLCOE\": \"{capexAtMinLCOE/1e6:.0f} $M\", \"capexDesignAtMinLCOE\"\
-      : \"{capexDesignAtMinLCOE/1e6:.2f} $M\", \"capexDesignNominal\": \"\
-      {capexDesignNominal/1e6:.2f} $M\", \"capexDesignMinCapex\": \"{capexDesignMinCapex/1e6:.2f}
-      $M\", \"capexDesignMaxPower\": \"{capexDesignMaxPower/1e6:.2f} $M\"\
-      , \"simRuntime\": \"{simRuntime*1000:.0f} ms\", \"MEEMRuntime\": \"\
-      {pctRuntimeMEEM/100*simRuntime*1000:.0f} ms\", \"singleObjRuntime\"\
-      : \"{singleObjRuntime/60:.1f} min\", \"paretoRuntime\": \"{paretoRuntime/60:.0f}
-      min\", \"gradientSensRuntime\": \"{runtime_post_optim/60:.1f} min\"\
-      , \"reoptimSensRuntime\": \"{runtime_re_optim/60:.0f} min\", \"pctImproveLCOEMinLCOE\"\
-      : \"{(nominalLCOE - minLCOE)/nominalLCOE*100:.0f}%\", \"pctImproveDesignCostMinLCOE\"\
-      : \"{(capexDesignNominal - capexDesignAtMinLCOE)/capexDesignNominal*100:.0f}%\"\
-      , \"pctImprovePowerMinLCOE\": \"{(powerAvgAtMinLCOE - powerAvgNominal)/powerAvgNominal*100:.0f}%\"\
-      , \"pctImproveDesignCostMinCapex\": \"{(capexDesignNominal - capexDesignMinCapex)/capexDesignNominal*100:.0f}%\"\
-      , \"pctWorsePowerMinCapex\": \"{(powerAvgNominal - powerAvgAtMinCapex)/powerAvgNominal*100:.0f}%\"\
-      , \"pctImprovePowerMaxPower\": \"{(powerAvgMaxPower - powerAvgNominal)/powerAvgNominal*100:.0f}%\"\
-      , \"pctWorseDesignCostMaxPower\": \"{(capexDesignNominal - capexDesignMaxPower)/capexDesignNominal*100:.0f}%\"\
-      , \"pctCostSavingsFromPTO\": \"{pctCostSavingsFromPTO:.0f}%\", \"\
-      lowestFmaxFactorMinLCOE\": \"{lowestFmaxFactorMinLCOE*100:.0f}%\"\
-      , \"percentParamsRightSign\": \"{percentParamsRightSign:.0f}%\", \"\
-      percentMeanAbsErrorParamSens\": \"{percentMeanAbsErrorParamSens:.0f}%\"\
-      , \"powerLossForceSatMinLCOE\": \"{powerLossForceSatMinLCOE:.1f} W\"\
-      , \"pctPowerLossForceSatMinLCOE\": \"{pctPowerLossForceSatMinLCOE:.3f}%\"\
-      , \"pctPTOSavingsForceSatMinLCOE\": \"{pctPTOSavingsForceSatMinLCOE:.0f}%\"\
-      , \"pctImproveLCOEForceSatMinLCOE\": \"{pctImproveLCOEForceSatMinLCOE:.0f}%\"\
-      , \"pctPowerGainForceSatOptMinLCOE\": \"{pctPowerGainForceSatOptMinLCOE:.1f}%\"\
-      , \"pctPTOCostIncreaseForceSatOptMinLCOE\": \"{pctPTOCostIncreaseForceSatOptMinLCOE:.0f}%\"\
-      , \"pctStructCostIncreaseForceSatOptMinLCOE\": \"{pctStructCostIncreaseForceSatOptMinLCOE:.0f}%\"\
-      , \"pctLCOEIncreaseForceSatOptMinLCOE\": \"{pctLCOEIncreaseForceSatOptMinLCOE:.0f}%\"\
-      , \"singleObjIters\": \"{singleObjIters:.0f}\", \"singleObjFcnEvals\"\
-      : \"{singleObjFcnEvals:,.0f}\", \"numReoptims\": \"{numReoptims:.0f}\"\
-      , \"paretoFcnEvals\": \"{paretoFcnEvals:,.0f}\", \"paretoPctTimeSeeds\"\
-      : \"{paretoPctTimeSeeds*100:.0f}%\", \"paretoPctTimePatternSearch\"\
-      : \"{paretoPctTimePatternSearch*100:.0f}%\"}'"
+    cmd: calkit latex from-json pubs/renewable-energy-mdo/numbers.json
+      results/Comparison/end.json results/Constraints/end.json
+      results/ForceSaturationFigFunc/end.json
+      results/GradientOptimFigFunc/end.json results/ParamSensitivities/end.json
+      results/Parameters/end.json results/ParetoFigFunc/end.json
+      results/Runtime/end.json results/RunSingleFigFunc/end.json --output
+      pubs/renewable-energy-mdo/numeric-results.tex --command resultsRE
+      --format-base64 nominalLCOE=e25vbWluYWxMQ09FOi4yZn0gJC9rV2g=
+      --format-base64 minLCOE=e21pbkxDT0U6LjJmfSAkL2tXaA== --format
+      "powerAvgNominal={powerAvgNominal/1000:.0f} kW" --format
+      "powerMaxAtMinLCOE={powerMaxAtMinLCOE/1000:.0f} kW" --format
+      "powerAvgAtMinLCOE={powerAvgAtMinLCOE/1000:.0f} kW" --format
+      "powerAvgAtMinCapex={powerAvgAtMinCapex/1000:.0f} kW" --format
+      "powerAvgMaxPower={powerAvgMaxPower/1000:.0f} kW" --format
+      "powerBalanced={powerBalanced/1000:.0f} kW" --format
+      "powerWhereCusp={powerWhereCusp/1000:.0f} kW" --format
+      "powerWhereNonconvexEnds={powerWhereNonconvexEnds/1000:.0f} kW" --format
+      "dampingReactivePowerIntersect={dampingReactivePowerIntersect/1000:.0f}
+      kW" --format "structMassAtMinLCOE={structMassAtMinLCOE/1000:.0f} Mg"
+      --format "DfoptMinLCOE={DfoptMinLCOE:.1f} m" --format
+      "forceMaxAtMinLCOE={forceMaxAtMinLCOE/1e6:.0f} MN" --format
+      "surgeForceFloatAtMinLCOE={surgeForceFloatAtMinLCOE/1e6:.0f} MN" --format
+      "surgeForceSparAtMinLCOE={surgeForceSparAtMinLCOE/1e6:.0f} MN" --format
+      "surgeForceFloatNominal={surgeForceFloatNominal/1e6:.0f} MN" --format
+      "surgeForceSparNominal={surgeForceSparNominal/1e6:.0f} MN" --format-base64
+      capexAtMinLCOE=e2NhcGV4QXRNaW5MQ09FLzFlNjouMGZ9ICRN --format-base64
+      capexDesignAtMinLCOE=e2NhcGV4RGVzaWduQXRNaW5MQ09FLzFlNjouMmZ9ICRN
+      --format-base64
+      capexDesignNominal=e2NhcGV4RGVzaWduTm9taW5hbC8xZTY6LjJmfSAkTQ==
+      --format-base64
+      capexDesignMinCapex=e2NhcGV4RGVzaWduTWluQ2FwZXgvMWU2Oi4yZn0gJE0=
+      --format-base64
+      capexDesignMaxPower=e2NhcGV4RGVzaWduTWF4UG93ZXIvMWU2Oi4yZn0gJE0= --format
+      "simRuntime={simRuntime*1000:.0f} ms" --format
+      "MEEMRuntime={pctRuntimeMEEM/100*simRuntime*1000:.0f} ms" --format
+      "singleObjRuntime={singleObjRuntime/60:.1f} min" --format
+      "paretoRuntime={paretoRuntime/60:.0f} min" --format
+      "gradientSensRuntime={runtime_post_optim/60:.1f} min" --format
+      "reoptimSensRuntime={runtime_re_optim/60:.0f} min" --format
+      "pctImproveLCOEMinLCOE={(nominalLCOE - minLCOE)/nominalLCOE*100:.0f}%"
+      --format "pctImproveDesignCostMinLCOE={(capexDesignNominal -
+      capexDesignAtMinLCOE)/capexDesignNominal*100:.0f}%" --format
+      "pctImprovePowerMinLCOE={(powerAvgAtMinLCOE -
+      powerAvgNominal)/powerAvgNominal*100:.0f}%" --format
+      "pctImproveDesignCostMinCapex={(capexDesignNominal -
+      capexDesignMinCapex)/capexDesignNominal*100:.0f}%" --format
+      "pctWorsePowerMinCapex={(powerAvgNominal -
+      powerAvgAtMinCapex)/powerAvgNominal*100:.0f}%" --format
+      "pctImprovePowerMaxPower={(powerAvgMaxPower -
+      powerAvgNominal)/powerAvgNominal*100:.0f}%" --format
+      "pctWorseDesignCostMaxPower={(capexDesignNominal -
+      capexDesignMaxPower)/capexDesignNominal*100:.0f}%" --format
+      "pctCostSavingsFromPTO={pctCostSavingsFromPTO:.0f}%" --format
+      "lowestFmaxFactorMinLCOE={lowestFmaxFactorMinLCOE*100:.0f}%" --format
+      "percentParamsRightSign={percentParamsRightSign:.0f}%" --format
+      "percentMeanAbsErrorParamSens={percentMeanAbsErrorParamSens:.0f}%"
+      --format "powerLossForceSatMinLCOE={powerLossForceSatMinLCOE:.1f} W"
+      --format "pctPowerLossForceSatMinLCOE={pctPowerLossForceSatMinLCOE:.3f}%"
+      --format
+      "pctPTOSavingsForceSatMinLCOE={pctPTOSavingsForceSatMinLCOE:.0f}%"
+      --format
+      "pctImproveLCOEForceSatMinLCOE={pctImproveLCOEForceSatMinLCOE:.0f}%"
+      --format
+      "pctPowerGainForceSatOptMinLCOE={pctPowerGainForceSatOptMinLCOE:.1f}%"
+      --format
+      "pctPTOCostIncreaseForceSatOptMinLCOE={pctPTOCostIncreaseForceSatOptMinLCOE:.0f}%"
+      --format
+      "pctStructCostIncreaseForceSatOptMinLCOE={pctStructCostIncreaseForceSatOptMinLCOE:.0f}%"
+      --format
+      "pctLCOEIncreaseForceSatOptMinLCOE={pctLCOEIncreaseForceSatOptMinLCOE:.0f}%"
+      --format "singleObjIters={singleObjIters:.0f}" --format
+      "singleObjFcnEvals={singleObjFcnEvals:,.0f}" --format
+      "numReoptims={numReoptims:.0f}" --format
+      "paretoFcnEvals={paretoFcnEvals:,.0f}" --format
+      "paretoPctTimeSeeds={paretoPctTimeSeeds*100:.0f}%" --format
+      "paretoPctTimePatternSearch={paretoPctTimePatternSearch*100:.0f}%"
     deps:
       - pubs/renewable-energy-mdo/numbers.json
       - results/Comparison/end.json
@@ -7584,43 +8561,106 @@ stages:
       - pubs/renewable-energy-mdo/numeric-results.tex:
           cache: false
           persist: false
-    desc: Automatically generated from the 're-results-to-latex' stage
+    desc: Automatically generated from the 're-results-to-latex' stage in
+      calkit.yaml. Changes made here will be overwritten.
+  copy-dissertation-only-figs:
+    cmd: calkit map-paths --file-to-file
+      "results/SparHydro/spar_added_mass.pdf->pubs/dissertation/figs/from-matlab/spar_added_mass.pdf"
+    deps:
+      - results/SparHydro/spar_added_mass.pdf
+    outs:
+      - pubs/dissertation/figs/from-matlab/spar_added_mass.pdf:
+          cache: false
+          persist: true
+    desc: Automatically generated from the 'copy-dissertation-only-figs' stage
+      in calkit.yaml. Changes made here will be overwritten.
+  copy-dissertation-only-figs-2:
+    cmd: calkit map-paths --file-to-file
+      "mdocean/plots/non_matlab_figs/pdf/two_port_dimension_coeff_chain.pdf->pubs/dissertation/figs/two_port_dimension_coeff_chain.pdf"
+    deps:
+      - mdocean/plots/non_matlab_figs/pdf/two_port_dimension_coeff_chain.pdf
+    outs:
+      - pubs/dissertation/figs/two_port_dimension_coeff_chain.pdf:
+          cache: false
+          persist: true
+    desc: Automatically generated from the 'copy-dissertation-only-figs-2' stage
       in calkit.yaml. Changes made here will be overwritten.
   copy-shared-latex:
-    cmd: calkit map-paths --file-to-file 
-      'pubs/shared/references.bib->pubs/applied-ocean-research-model/references.bib'
-      --file-to-file 
-      'pubs/shared/references.bib->pubs/renewable-energy-mdo/references.bib'
-      --file-to-file 
-      'pubs/shared/references.bib->pubs/dissertation/references.bib' 
-      --file-to-file 
-      'pubs/shared/references.bib->pubs/UMERC-2025-grid-value/references.bib'
-      --file-to-file 
-      'mdocean/simulation/modules/OpenFLASH/pubs/JFM/zotero-meem-refs.bib->pubs/applied-ocean-research-model/zotero-meem-refs.bib'
-      --file-to-file 
-      'mdocean/simulation/modules/OpenFLASH/pubs/JFM/zotero-meem-refs.bib->pubs/renewable-energy-mdo/zotero-meem-refs.bib'
-      --file-to-file 
-      'mdocean/simulation/modules/OpenFLASH/pubs/JFM/zotero-meem-refs.bib->pubs/UMERC-2025-grid-value/zotero-meem-refs.bib'
-      --file-to-file 
-      'pubs/shared/elsarticle-num-names.bst->pubs/applied-ocean-research-model/elsarticle-num-names.bst'
-      --file-to-file 
-      'pubs/shared/elsarticle-num-names.bst->pubs/renewable-energy-mdo/elsarticle-num-names.bst'
-      --file-to-file 
-      'pubs/shared/shared-pkg.tex->pubs/applied-ocean-research-model/shared-pkg.tex'
-      --file-to-file 
-      'pubs/shared/shared-pkg.tex->pubs/renewable-energy-mdo/shared-pkg.tex'
+    cmd: calkit map-paths --file-to-file
+      "pubs/shared/references.bib->pubs/applied-ocean-research-model/references.bib"
+      --file-to-file
+      "pubs/shared/references.bib->pubs/renewable-energy-mdo/references.bib"
+      --file-to-file
+      "pubs/shared/references.bib->pubs/dissertation/references.bib"
+      --file-to-file
+      "pubs/shared/references.bib->pubs/UMERC-2025-grid-value/references.bib"
+      --file-to-file
+      "mdocean/simulation/modules/OpenFLASH/pubs/JFM/zotero-meem-refs.bib->pubs/applied-ocean-research-model/zotero-meem-refs.bib"
+      --file-to-file
+      "mdocean/simulation/modules/OpenFLASH/pubs/JFM/zotero-meem-refs.bib->pubs/renewable-energy-mdo/zotero-meem-refs.bib"
+      --file-to-file
+      "mdocean/simulation/modules/OpenFLASH/pubs/JFM/zotero-meem-refs.bib->pubs/UMERC-2025-grid-value/zotero-meem-refs.bib"
+      --file-to-file
+      "mdocean/simulation/modules/OpenFLASH/pubs/JFM/zotero-meem-refs.bib->pubs/applied-ocean-research-model/zotero-meem-refs.bib"
+      --file-to-file
+      "pubs/shared/elsarticle-num-names.bst->pubs/applied-ocean-research-model/elsarticle-num-names.bst"
+      --file-to-file
+      "pubs/shared/elsarticle-num-names.bst->pubs/renewable-energy-mdo/elsarticle-num-names.bst"
+      --file-to-file
+      "pubs/shared/shared-pkg.tex->pubs/applied-ocean-research-model/shared-pkg.tex"
+      --file-to-file
+      "pubs/shared/shared-pkg.tex->pubs/renewable-energy-mdo/shared-pkg.tex"
+      --file-to-file
+      "pubs/shared/els-cas/cas-dc.cls->pubs/applied-ocean-research-model/cas-dc.cls"
+      --file-to-file
+      "pubs/shared/els-cas/cas-dc.cls->pubs/renewable-energy-mdo/cas-dc.cls"
+      --file-to-file
+      "pubs/shared/els-cas/cas-sc.cls->pubs/renewable-energy-mdo/cas-sc.cls"
+      --file-to-file
+      "pubs/shared/els-cas/cas-common.sty->pubs/applied-ocean-research-model/cas-common.sty"
+      --file-to-file
+      "pubs/shared/els-cas/cas-common.sty->pubs/renewable-energy-mdo/cas-common.sty"
+      --file-to-file
+      "pubs/shared/glossary/glossary-symbols-shared.tex->pubs/applied-ocean-research-model/glossary/glossary-symbols-shared.tex"
+      --file-to-file
+      "pubs/shared/glossary/glossary-symbols-shared.tex->pubs/renewable-energy-mdo/glossary/glossary-symbols-shared.tex"
+      --file-to-file
+      "pubs/shared/glossary/glossary-symbols-shared.tex->pubs/UMERC-2025-grid-value/glossary/glossary-symbols-shared.tex"
+      --file-to-file
+      "pubs/shared/glossary/glossary-symbols-shared.tex->pubs/dissertation/glossary/glossary-symbols-shared.tex"
+      --file-to-file
+      "pubs/shared/glossary/glossary-symbols-shared.tex->mdocean/simulation/modules/OpenFLASH/pubs/JFM/glossary/glossary-symbols-shared.tex"
+      --file-to-file
+      "pubs/shared/glossary/glossary-acronyms.tex->pubs/applied-ocean-research-model/glossary/glossary-acronyms.tex"
+      --file-to-file
+      "pubs/shared/glossary/glossary-acronyms.tex->pubs/renewable-energy-mdo/glossary/glossary-acronyms.tex"
+      --file-to-file
+      "pubs/shared/glossary/glossary-acronyms.tex->pubs/UMERC-2025-grid-value/glossary/glossary-acronyms.tex"
+      --file-to-file
+      "pubs/shared/glossary/glossary-acronyms.tex->pubs/dissertation/glossary/glossary-acronyms.tex"
+      --file-to-file
+      "pubs/shared/glossary/glossary-acronyms.tex->mdocean/simulation/modules/OpenFLASH/pubs/JFM/glossary/glossary-acronyms.tex"
+      --file-to-file
+      "pubs/shared/glossary/glossary-setup.tex->pubs/applied-ocean-research-model/glossary/glossary-setup.tex"
+      --file-to-file
+      "pubs/shared/glossary/glossary-setup.tex->pubs/renewable-energy-mdo/glossary/glossary-setup.tex"
+      --file-to-file
+      "pubs/shared/glossary/glossary-setup.tex->pubs/UMERC-2025-grid-value/glossary/glossary-setup.tex"
+      --file-to-file
+      "pubs/shared/glossary/glossary-setup.tex->pubs/dissertation/glossary/glossary-setup.tex"
+      --file-to-file
+      "pubs/shared/glossary/glossary-setup.tex->mdocean/simulation/modules/OpenFLASH/pubs/JFM/glossary/glossary-setup.tex"
     deps:
       - pubs/shared/references.bib
-      - pubs/shared/references.bib
-      - pubs/shared/references.bib
-      - pubs/shared/references.bib
-      - mdocean/simulation/modules/OpenFLASH/pubs/JFM/zotero-meem-refs.bib
-      - mdocean/simulation/modules/OpenFLASH/pubs/JFM/zotero-meem-refs.bib
       - mdocean/simulation/modules/OpenFLASH/pubs/JFM/zotero-meem-refs.bib
       - pubs/shared/elsarticle-num-names.bst
-      - pubs/shared/elsarticle-num-names.bst
       - pubs/shared/shared-pkg.tex
-      - pubs/shared/shared-pkg.tex
+      - pubs/shared/els-cas/cas-dc.cls
+      - pubs/shared/els-cas/cas-sc.cls
+      - pubs/shared/els-cas/cas-common.sty
+      - pubs/shared/glossary/glossary-symbols-shared.tex
+      - pubs/shared/glossary/glossary-acronyms.tex
+      - pubs/shared/glossary/glossary-setup.tex
     outs:
       - pubs/applied-ocean-research-model/references.bib:
           cache: false
@@ -7643,6 +8683,9 @@ stages:
       - pubs/UMERC-2025-grid-value/zotero-meem-refs.bib:
           cache: false
           persist: true
+      - pubs/applied-ocean-research-model/zotero-meem-refs.bib:
+          cache: false
+          persist: true
       - pubs/applied-ocean-research-model/elsarticle-num-names.bst:
           cache: false
           persist: true
@@ -7655,46 +8698,176 @@ stages:
       - pubs/renewable-energy-mdo/shared-pkg.tex:
           cache: false
           persist: true
-    desc: Automatically generated from the 'copy-shared-latex' stage 
-      in calkit.yaml. Changes made here will be overwritten.
+      - pubs/applied-ocean-research-model/cas-dc.cls:
+          cache: false
+          persist: true
+      - pubs/renewable-energy-mdo/cas-dc.cls:
+          cache: false
+          persist: true
+      - pubs/renewable-energy-mdo/cas-sc.cls:
+          cache: false
+          persist: true
+      - pubs/applied-ocean-research-model/cas-common.sty:
+          cache: false
+          persist: true
+      - pubs/renewable-energy-mdo/cas-common.sty:
+          cache: false
+          persist: true
+      - pubs/applied-ocean-research-model/glossary/glossary-symbols-shared.tex:
+          cache: false
+          persist: true
+      - pubs/renewable-energy-mdo/glossary/glossary-symbols-shared.tex:
+          cache: false
+          persist: true
+      - pubs/UMERC-2025-grid-value/glossary/glossary-symbols-shared.tex:
+          cache: false
+          persist: true
+      - pubs/dissertation/glossary/glossary-symbols-shared.tex:
+          cache: false
+          persist: true
+      - mdocean/simulation/modules/OpenFLASH/pubs/JFM/glossary/glossary-symbols-shared.tex:
+          cache: false
+          persist: true
+      - pubs/applied-ocean-research-model/glossary/glossary-acronyms.tex:
+          cache: false
+          persist: true
+      - pubs/renewable-energy-mdo/glossary/glossary-acronyms.tex:
+          cache: false
+          persist: true
+      - pubs/UMERC-2025-grid-value/glossary/glossary-acronyms.tex:
+          cache: false
+          persist: true
+      - pubs/dissertation/glossary/glossary-acronyms.tex:
+          cache: false
+          persist: true
+      - mdocean/simulation/modules/OpenFLASH/pubs/JFM/glossary/glossary-acronyms.tex:
+          cache: false
+          persist: true
+      - pubs/applied-ocean-research-model/glossary/glossary-setup.tex:
+          cache: false
+          persist: true
+      - pubs/renewable-energy-mdo/glossary/glossary-setup.tex:
+          cache: false
+          persist: true
+      - pubs/UMERC-2025-grid-value/glossary/glossary-setup.tex:
+          cache: false
+          persist: true
+      - pubs/dissertation/glossary/glossary-setup.tex:
+          cache: false
+          persist: true
+      - mdocean/simulation/modules/OpenFLASH/pubs/JFM/glossary/glossary-setup.tex:
+          cache: false
+          persist: true
+    desc: Automatically generated from the 'copy-shared-latex' stage in
+      calkit.yaml. Changes made here will be overwritten.
   paperlint-aor:
-    cmd: calkit xenv -n pubs --no-check -- python 
-      dev/latex/Paper-Linter/paperlint.py 
-      pubs/applied-ocean-research-model/main.tex --ignore 
-      pubs/applied-ocean-research-model/numeric-results.tex --settings
-      dev/latex/Paper-Linter/settings.txt --output 
-      dev/latex/Paper-Linter/lint-aor.txt
+    cmd: calkit xenv -n pubs --no-check -- python
+      dev/latex/Paper-Linter/paperlint.py
+      pubs/applied-ocean-research-model/main.tex --settings
+      dev/latex/Paper-Linter/settings.txt --params
+      dev/latex/Paper-Linter/params-aor.txt
     deps:
       - dev/latex/Paper-Linter/paperlint.py
-      - pubs/applied-ocean-research-model/
+      - pubs/applied-ocean-research-model/commands-aor.tex
+      - pubs/applied-ocean-research-model/content.tex
+      - pubs/applied-ocean-research-model/main.tex
+      - pubs/applied-ocean-research-model/sections/
+      - pubs/applied-ocean-research-model/references.bib
+      - pubs/applied-ocean-research-model/zotero-meem-refs.bib
+      - pubs/applied-ocean-research-model/shared-pkg.tex
+      - dev/latex/Paper-Linter/params-aor.txt
+      - pubs/applied-ocean-research-model/glossary/
+      - dev/latex/Paper-Linter/settings.txt
       - .calkit/env-locks/pubs
     outs:
       - dev/latex/Paper-Linter/lint-aor.txt:
           cache: false
           persist: false
-    desc: Automatically generated from the 'paperlint-aor' stage in 
-      calkit.yaml. Changes made here will be overwritten.
+      - pubs/shared/glossary/glossary-symbols-aor-generated.tex:
+          cache: false
+          persist: false
+    always_changed: true
+    desc: Automatically generated from the 'paperlint-aor' stage in calkit.yaml.
+      Changes made here will be overwritten.
   paperlint-re:
-    cmd: calkit xenv -n pubs --no-check -- python 
-      dev/latex/Paper-Linter/paperlint.py 
-      pubs/renewable-energy-mdo/mdocean.tex --ignore 
-      pubs/renewable-energy-mdo/numeric-results.tex --settings 
-      dev/latex/Paper-Linter/settings.txt --output 
-      dev/latex/Paper-Linter/lint-re.txt
+    cmd: calkit xenv -n pubs --no-check -- python
+      dev/latex/Paper-Linter/paperlint.py pubs/renewable-energy-mdo/mdocean.tex
+      --settings dev/latex/Paper-Linter/settings.txt --params
+      dev/latex/Paper-Linter/params-re.txt
     deps:
       - dev/latex/Paper-Linter/paperlint.py
-      - pubs/renewable-energy-mdo/
+      - pubs/renewable-energy-mdo/commands-re.tex
+      - pubs/renewable-energy-mdo/content-re.tex
+      - pubs/renewable-energy-mdo/mdocean.tex
+      - pubs/renewable-energy-mdo/sections/
+      - pubs/renewable-energy-mdo/references.bib
+      - pubs/renewable-energy-mdo/zotero-meem-refs.bib
+      - pubs/renewable-energy-mdo/shared-pkg.tex
+      - dev/latex/Paper-Linter/params-re.txt
+      - pubs/renewable-energy-mdo/glossary/
+      - dev/latex/Paper-Linter/settings.txt
       - .calkit/env-locks/pubs
     outs:
       - dev/latex/Paper-Linter/lint-re.txt:
           cache: false
           persist: false
-    desc: Automatically generated from the 'paperlint-re' stage in 
+      - pubs/shared/glossary/glossary-symbols-re-generated.tex:
+          cache: false
+          persist: false
+    always_changed: true
+    desc: Automatically generated from the 'paperlint-re' stage in calkit.yaml.
+      Changes made here will be overwritten.
+  paperlint-umerc:
+    cmd: calkit xenv -n pubs --no-check -- python
+      dev/latex/Paper-Linter/paperlint.py
+      pubs/UMERC-2025-grid-value/UMERC_2025_grid_value.tex --settings
+      dev/latex/Paper-Linter/settings.txt --output
+      dev/latex/Paper-Linter/lint-umerc.txt --symbol-glossary-paper umerc
+    deps:
+      - dev/latex/Paper-Linter/paperlint.py
+      - pubs/UMERC-2025-grid-value/UMERC_2025_grid_value.tex
+      - pubs/UMERC-2025-grid-value/references.bib
+      - pubs/UMERC-2025-grid-value/glossary/
+      - dev/latex/Paper-Linter/settings.txt
+      - .calkit/env-locks/pubs
+    outs:
+      - dev/latex/Paper-Linter/lint-umerc.txt:
+          cache: false
+          persist: false
+      - pubs/shared/glossary/glossary-symbols-umerc-generated.tex:
+          cache: false
+          persist: false
+    always_changed: true
+    desc: Automatically generated from the 'paperlint-umerc' stage in
       calkit.yaml. Changes made here will be overwritten.
+  paperlint-jfm:
+    cmd: calkit xenv -n pubs --no-check -- python
+      dev/latex/Paper-Linter/paperlint.py
+      mdocean/simulation/modules/OpenFLASH/pubs/JFM/FLMguide.tex --settings
+      dev/latex/Paper-Linter/settings.txt --params
+      dev/latex/Paper-Linter/params-jfm.txt
+    deps:
+      - dev/latex/Paper-Linter/paperlint.py
+      - mdocean/simulation/modules/OpenFLASH/pubs/JFM/FLMguide.tex
+      - mdocean/simulation/modules/OpenFLASH/pubs/JFM/jfm.bib
+      - mdocean/simulation/modules/OpenFLASH/pubs/JFM/zotero-meem-refs.bib
+      - dev/latex/Paper-Linter/params-jfm.txt
+      - dev/latex/Paper-Linter/settings.txt
+      - mdocean/simulation/modules/OpenFLASH/pubs/JFM/glossary/
+      - .calkit/env-locks/pubs
+    outs:
+      - dev/latex/Paper-Linter/lint-jfm.txt:
+          cache: false
+          persist: false
+      - pubs/shared/glossary/glossary-symbols-jfm-generated.tex:
+          cache: false
+          persist: false
+    always_changed: true
+    desc: Automatically generated from the 'paperlint-jfm' stage in calkit.yaml.
+      Changes made here will be overwritten.
   build-RE-paper:
-    cmd: calkit latex build -e tex --no-check -r 
-      pubs/renewable-energy-mdo/.latexmkrc 
-      pubs/renewable-energy-mdo/mdocean.tex
+    cmd: calkit latex build -e tex --no-check -r
+      pubs/renewable-energy-mdo/.latexmkrc pubs/renewable-energy-mdo/mdocean.tex
     deps:
       - pubs/renewable-energy-mdo/mdocean.tex
       - pubs/renewable-energy-mdo/figs/from-matlab/
@@ -7707,21 +8880,26 @@ stages:
       - pubs/renewable-energy-mdo/commands-re.tex
       - pubs/renewable-energy-mdo/content-re.tex
       - pubs/renewable-energy-mdo/shared-pkg.tex
+      - pubs/renewable-energy-mdo/cas-dc.cls
+      - pubs/renewable-energy-mdo/cas-sc.cls
+      - pubs/renewable-energy-mdo/glossary/
+      - pubs/renewable-energy-mdo/cas-common.sty
       - .calkit/env-locks/tex
+      - pubs/renewable-energy-mdo/cas-model2-names.bst
+      - pubs/renewable-energy-mdo/figs/methodology_flowchart_dissertation.pdf
+      - pubs/shared/figure-widths.tex
+      - pubs/shared/table-column-specs.tex
       - pubs/renewable-energy-mdo/.latexmkrc
     outs:
       - pubs/renewable-energy-mdo/mdocean.pdf
-      - pubs/renewable-energy-mdo/mdocean.synctex.gz:
-          cache: false
-          persist: false
       - pubs/renewable-energy-mdo/aux/:
           cache: false
           persist: true
-    desc: Automatically generated from the 'build-RE-paper' stage in 
+    desc: Automatically generated from the 'build-RE-paper' stage in
       calkit.yaml. Changes made here will be overwritten.
   build-AOR-paper:
-    cmd: calkit latex build -e tex --no-check -r 
-      pubs/applied-ocean-research-model/.latexmkrc 
+    cmd: calkit latex build -e tex --no-check -r
+      pubs/applied-ocean-research-model/.latexmkrc
       pubs/applied-ocean-research-model/main.tex
     deps:
       - pubs/applied-ocean-research-model/main.tex
@@ -7730,28 +8908,33 @@ stages:
       - pubs/applied-ocean-research-model/figs/manual/
       - pubs/applied-ocean-research-model/figs/tikz/
       - pubs/applied-ocean-research-model/tables/
-      - pubs/applied-ocean-research-model/main.tex
-      - pubs/applied-ocean-research-model/numbers.tex
       - pubs/applied-ocean-research-model/numeric-results.tex
       - pubs/applied-ocean-research-model/elsarticle-num-names.bst
       - pubs/applied-ocean-research-model/references.bib
       - pubs/applied-ocean-research-model/zotero-meem-refs.bib
       - pubs/applied-ocean-research-model/commands-aor.tex
       - pubs/applied-ocean-research-model/shared-pkg.tex
+      - pubs/applied-ocean-research-model/cas-dc.cls
+      - pubs/applied-ocean-research-model/cas-common.sty
+      - pubs/applied-ocean-research-model/glossary/
       - .calkit/env-locks/tex
+      - pubs/applied-ocean-research-model/appendices.tex
+      - pubs/applied-ocean-research-model/content.tex
+      - pubs/applied-ocean-research-model/figs/two_port_dimension_coeff_chain.pdf
+      - pubs/applied-ocean-research-model/stars-cc-by-sa.tex
+      - pubs/shared/figure-widths.tex
+      - pubs/shared/table-column-specs.tex
       - pubs/applied-ocean-research-model/.latexmkrc
     outs:
       - pubs/applied-ocean-research-model/main.pdf
-      - pubs/applied-ocean-research-model/main.synctex.gz:
-          cache: false
-          persist: false
       - pubs/applied-ocean-research-model/aux/:
           cache: false
           persist: true
-    desc: Automatically generated from the 'build-AOR-paper' stage in 
+    desc: Automatically generated from the 'build-AOR-paper' stage in
       calkit.yaml. Changes made here will be overwritten.
   build-UMERC-paper:
-    cmd: calkit latex build -e tex --no-check 
+    cmd: calkit latex build -e tex --no-check --aux-dir
+      pubs/UMERC-2025-grid-value/aux/
       pubs/UMERC-2025-grid-value/UMERC_2025_grid_value.tex
     deps:
       - pubs/UMERC-2025-grid-value/UMERC_2025_grid_value.tex
@@ -7759,20 +8942,25 @@ stages:
       - pubs/UMERC-2025-grid-value/references.bib
       - pubs/UMERC-2025-grid-value/zotero-meem-refs.bib
       - pubs/UMERC-2025-grid-value/logo.jpg
+      - pubs/UMERC-2025-grid-value/glossary/
+      - pubs/UMERC-2025-grid-value/appendix-grid.tex
+      - pubs/UMERC-2025-grid-value/content-grid.tex
       - .calkit/env-locks/tex
     outs:
       - pubs/UMERC-2025-grid-value/UMERC_2025_grid_value.pdf
-    desc: Automatically generated from the 'build-UMERC-paper' stage 
-      in calkit.yaml. Changes made here will be overwritten.
+    desc: Automatically generated from the 'build-UMERC-paper' stage in
+      calkit.yaml. Changes made here will be overwritten.
   build-dissertation:
-    cmd: calkit latex build -e tex --no-check -r 
-      pubs/dissertation/.latexmkrc pubs/dissertation/sampleThesis.tex
+    cmd: calkit latex build -e tex --no-check -r pubs/dissertation/.latexmkrc
+      pubs/dissertation/sampleThesis.tex
     deps:
       - pubs/dissertation/sampleThesis.tex
-      - pubs/dissertation/cornell.cls
+      - pubs/dissertation/cornell-modified.cls
       - pubs/dissertation/hangcaption.sty
       - pubs/dissertation/.latexmkrc
       - pubs/dissertation/intro-contrib.tex
+      - pubs/dissertation/abstract.tex
+      - pubs/dissertation/acknowledgements.tex
       - pubs/applied-ocean-research-model/numeric-results.tex
       - pubs/applied-ocean-research-model/content.tex
       - pubs/applied-ocean-research-model/sections/
@@ -7786,27 +8974,30 @@ stages:
       - pubs/renewable-energy-mdo/tables/
       - pubs/renewable-energy-mdo/commands-re.tex
       - pubs/renewable-energy-mdo/content-re.tex
-      - pubs/UMERC-2025-grid-value/
+      - pubs/dissertation/figs/
+      - pubs/dissertation/images/
       - pubs/dissertation/references.bib
+      - pubs/dissertation/dissertation-conclusion.tex
+      - pubs/dissertation/dynamic-toc-depth.tex
       - pubs/shared/shared-pkg.tex
+      - pubs/shared/table-column-specs.tex
+      - pubs/shared/figure-widths.tex
       - mdocean/simulation/modules/OpenFLASH/pubs/JFM/figs/
       - mdocean/simulation/modules/OpenFLASH/pubs/JFM/FLMguide.tex
+      - mdocean/simulation/modules/OpenFLASH/pubs/JFM/jfm-appendix.tex
       - mdocean/simulation/modules/OpenFLASH/pubs/JFM/jfm.bib
       - mdocean/simulation/modules/OpenFLASH/pubs/JFM/zotero-meem-refs.bib
       - .calkit/env-locks/tex
-      - pubs/dissertation/.latexmkrc
+      - mdocean/simulation/modules/OpenFLASH/pubs/JFM/glossary/glossary-symbols-jfm.tex
     outs:
       - pubs/dissertation/sampleThesis.pdf
-      - pubs/dissertation/sampleThesis.synctex.gz:
-          cache: false
-          persist: false
       - pubs/dissertation/aux/:
-          cache: false
+          cache: true
           persist: true
-    desc: Automatically generated from the 'build-dissertation' stage 
-      in calkit.yaml. Changes made here will be overwritten.
+    desc: Automatically generated from the 'build-dissertation' stage in
+      calkit.yaml. Changes made here will be overwritten.
   view-aor-figs:
-    cmd: calkit nb execute --environment pubs --no-check 
+    cmd: calkit nb execute --environment pubs --no-check
       "pubs/applied-ocean-research-model/view_figs.ipynb"
     deps:
       - .calkit/notebooks/cleaned/pubs/applied-ocean-research-model/view_figs.ipynb
@@ -7815,10 +9006,10 @@ stages:
     outs:
       - .calkit/notebooks/executed/pubs/applied-ocean-research-model/view_figs.ipynb:
           cache: false
-    desc: Automatically generated from the 'view-aor-figs' stage in 
-      calkit.yaml. Changes made here will be overwritten.
+    desc: Automatically generated from the 'view-aor-figs' stage in calkit.yaml.
+      Changes made here will be overwritten.
   view-re-figs:
-    cmd: calkit nb execute --environment pubs --no-check 
+    cmd: calkit nb execute --environment pubs --no-check
       "pubs/renewable-energy-mdo/view_figs.ipynb"
     deps:
       - .calkit/notebooks/cleaned/pubs/renewable-energy-mdo/view_figs.ipynb
@@ -7827,11 +9018,11 @@ stages:
     outs:
       - .calkit/notebooks/executed/pubs/renewable-energy-mdo/view_figs.ipynb:
           cache: false
-    desc: Automatically generated from the 'view-re-figs' stage in 
-      calkit.yaml. Changes made here will be overwritten.
+    desc: Automatically generated from the 'view-re-figs' stage in calkit.yaml.
+      Changes made here will be overwritten.
   all-viz:
-    cmd: calkit xenv -n pubs --no-check -- bash --noprofile --norc -c 
-      "echo \"All viz stages complete\""
+    cmd: calkit xenv -n pubs --no-check -- bash --noprofile --norc -c "echo
+      \"All viz stages complete\""
     deps:
       - .calkit/env-locks/pubs
       - .calkit/notebooks/executed/results/fig_notebooks/AllFigCompare.ipynb
@@ -7865,10 +9056,10 @@ stages:
       - .calkit/notebooks/executed/results/fig_notebooks/Validation.ipynb
       - .calkit/notebooks/executed/results/fig_notebooks/Wecsim.ipynb
     outs: []
-    desc: Automatically generated from the 'all-viz' stage in 
-      calkit.yaml. Changes made here will be overwritten.
+    desc: Automatically generated from the 'all-viz' stage in calkit.yaml.
+      Changes made here will be overwritten.
   make-quarto-yaml:
-    cmd: calkit xenv -n pubs --no-check -- python 
+    cmd: calkit xenv -n pubs --no-check -- python
       pubs/defense/quarto/make_quarto_yaml.py
     deps:
       - pubs/defense/quarto/make_quarto_yaml.py
@@ -7887,22 +9078,38 @@ stages:
     desc: Automatically generated from the 'make-quarto-yaml' stage in
       calkit.yaml. Changes made here will be overwritten.
   make-standalone-tex-pdf:
-    cmd: calkit latex build -e tex --no-check 
-      'pubs/defense/latex-standalone/standalone_${item.name}.tex'
+    cmd: calkit latex build -e tex --no-check -r
+      mdocean/plots/non_matlab_figs/.latexmkrc --no-synctex
+      'mdocean/plots/non_matlab_figs/${item.name}.tex'
     deps:
-      - pubs/defense/latex-standalone/standalone_${item.name}.tex
+      - mdocean/plots/non_matlab_figs/${item.name}.tex
+      - pubs/applied-ocean-research-model/figs/tikz/${item.name}.tikz
       - .calkit/env-locks/tex
+      - mdocean/plots/non_matlab_figs/.latexmkrc
     outs:
-      - pubs/defense/latex-standalone/standalone_${item.name}.pdf
-      - pubs/defense/latex-standalone/standalone_${item.name}.log:
+      - mdocean/plots/non_matlab_figs/aux/${item.name}.log:
           cache: true
           persist: true
+      - mdocean/plots/non_matlab_figs/aux/${item.name}.aux:
+          cache: true
+          persist: true
+      - mdocean/plots/non_matlab_figs/aux/${item.name}.fdb_latexmk:
+          cache: true
+          persist: true
+      - mdocean/plots/non_matlab_figs/aux/${item.name}.fls:
+          cache: true
+          persist: true
+      - mdocean/plots/non_matlab_figs/pdf/${item.name}.pdf
     matrix:
       name:
-        - eigenfunctions
-        - A_matrix
-    desc: Automatically generated from the 'make-standalone-tex-pdf' 
-      stage in calkit.yaml. Changes made here will be overwritten.
+        - circuit_intrinsic
+        - circuit_pto
+        - circuit_kinematics
+        - control_method_venn_diagram
+        - meem_dims
+        - two_port_dimension_coeff_chain
+    desc: Automatically generated from the 'make-standalone-tex-pdf' stage in
+      calkit.yaml. Changes made here will be overwritten.
   render-quarto-html:
     cmd: quarto render pubs/defense/quarto/slides.qmd
     deps:
@@ -7920,18 +9127,19 @@ stages:
           cache: false
           persist: false
       - pubs/defense/quarto/slides_files/
-    desc: Automatically generated from the 'render-quarto-html' stage 
-      in calkit.yaml. Changes made here will be overwritten.
-  render-quarto-pdf:
-    cmd: calkit xenv -n playwright --no-check -- bash --noprofile 
-      --norc -c "python pubs/defense/quarto/html_to_pdf.py"
+    desc: Automatically generated from the 'render-quarto-html' stage in
+      calkit.yaml. Changes made here will be overwritten.
+  merge-ours:
+    cmd: bash --noprofile --norc .calkit/stage-commands/merge-ours.sh
     deps:
-      - pubs/defense/quarto/slides.html
-      - pubs/defense/quarto/html_to_pdf.py
-      - .calkit/env-locks/playwright
-    outs:
-      - pubs/defense/quarto/slides.pdf:
-          cache: true
-          persist: false
-    desc: Automatically generated from the 'render-quarto-pdf' stage 
-      in calkit.yaml. Changes made here will be overwritten.
+      - .calkit/stage-commands/merge-ours.sh
+    outs: []
+    desc: Automatically generated from the 'merge-ours' stage in calkit.yaml.
+      Changes made here will be overwritten.
+  merge-theirs:
+    cmd: bash --noprofile --norc .calkit/stage-commands/merge-theirs.sh
+    deps:
+      - .calkit/stage-commands/merge-theirs.sh
+    outs: []
+    desc: Automatically generated from the 'merge-theirs' stage in calkit.yaml.
+      Changes made here will be overwritten.

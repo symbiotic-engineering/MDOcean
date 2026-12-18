@@ -1,6 +1,198 @@
 # Changelog
 ## Unreleased
 
+## [v1.5.5](https://github.com/symbiotic-engineering/MDOcean/releases/tag/v1.5.5) - 2026-12-17
+### Changed
+- CI: run the calkit pipeline workflow on Blacksmith runners with Blacksmith's cached checkout action instead of self-hosted runners
+- CI: update to calkit version 4a67013014639926e9affe2898b9835f1527387a for run action and cli
+- Figure: improve reproducibility of `pyxdsm` by copying `diagram_styles.tex` into this repo
+- Pipeline: split the `pyxdsm` stage into separate tex-creation and compilation stages, to avoid needing tex installed in the `_system` environment
+- Pipeline: pin the mermaid Docker environment to mermaid-cli 11.4.2, since later mermaid-cli releases (e.g. 11.17.1) removed the `-f` (pdfFit) option
+
+## [v1.5.4](https://github.com/symbiotic-engineering/MDOcean/releases/tag/v1.5.4) - 2026-12-12
+### Added
+- CI: create setup-matlab.yml workflow
+
+## [v1.5.3](https://github.com/symbiotic-engineering/MDOcean/releases/tag/v1.5.3) - 2026-11-10
+### Added
+- Readme: remove newlines from license to enable autodetection for license badge on readme
+
+## [v1.5.2](https://github.com/symbiotic-engineering/MDOcean/releases/tag/v1.5.2) - 2026-9-16
+### Added
+- CI/pipeline: Created workflow and pipeline stages for executing a dvc merge of upstream branch
+
+## [v1.5.1](https://github.com/symbiotic-engineering/MDOcean/releases/tag/v1.5.1) - 2026-9-15
+### Added
+- Dissertation: add license for images
+### Changed
+- Paper: add short/long caption pairs (`\caption[short]{long}`) so table of contents uses short captions
+### Fixed
+- Dissertation: fix space after Cayuga in land acknowledgement
+- CI: fix release notes writing to `GITHUB_OUTPUT` without interpreting backslash escapes
+
+## [v1.5.0](https://github.com/symbiotic-engineering/MDOcean/releases/tag/v1.5.0) - 2026-9-13
+### Added
+- Paper: add dissertation glossary of symbols and acronyms. This adds the glossary entries themselves (in `glossary/` folders within each publication), glossary setup in `pubs/shared/shared_pkg.tex`, references of `\gls{}` in every `.tex` file, and `makeglossaries` compilation support in `pubs/dissertation/.latexmkrc`.
+- Dev: AI-coded upgrade to `dev/latex/Paper-Linter/`. Adds ability for linter to correct some issues rather than just identify them, and adds `params.txt` input for paper-specific lint settings. Adds the following check categories: mathmode subscripts, glossary references, unused glossary symbols, Glossary Symbols Missing a Description, Duplicate Glossary Symbols, Math Glossary Reference Coverage, Prefix, and Preferred Terminology. This replaces some standalone python scripts that were in `dev/latex/`.
+- Dev: adds tests for the paper linter.
+- Pipeline: adds stages to run paperlint on JFM and UMERC papers 
+### Changed
+- Paper: changes various symbols to avoid overlaps.
+- Pipeline: changes `dependencies` to `requirements` in `calkit.yaml` to avoid deprecation warning, and moves defense slides from `publications` to `presentations`.
+- Pipeline: make `paperlint-aor` and `paperlint-re` stages run every time.
+### Fixed
+- Dissertation: editorial corrections - fix typos/misspellings, grammar
+
+This version is the closest released version to the `dissertation-submit-proquest` tag (the official version of the dissertation on ProQuest) -- should be identical in content, slightly different in commit history.
+
+## [v1.4.5](https://github.com/symbiotic-engineering/MDOcean/releases/tag/v1.4.5) - 2026-9-11
+### Added
+- Dissertation: add name of all undergrads I've mentored in acknowledgements
+### Fixed
+- Paper: a few misc formatting and notation errors
+- Submodule: fix error introduced in v1.4.3 where a too-recent `OpenFLASH` submodule version (that contained glossary features not present in this branch of MDOcean) was used. This reverts `OpenFLASH` to 20038239, the version it was in MDOcean v1.4.2.
+
+## [v1.4.4](https://github.com/symbiotic-engineering/MDOcean/releases/tag/v1.4.4) - 2026-8-15
+### Fixed
+- Sensitivities: rename mixed-up param sens figures (manually, since the root cause is still unknown)
+
+## [v1.4.3](https://github.com/symbiotic-engineering/MDOcean/releases/tag/v1.4.3) - 2026-8-15
+### Fixed
+- Paper: nicer spacing of tables and equations in dissertation
+- Pipeline: add forgotten JFM appendix dependency to dissertation
+
+## [v1.4.2](https://github.com/symbiotic-engineering/MDOcean/releases/tag/v1.4.2) - 2026-8-11
+### Added
+- Figures: add a TikZ block diagram showing static analyses and dynamics including five two-ports
+### Fixed
+- Paper: avoid `geometry` and `hyperref` option clashes in Elsevier manuscript builds by conditionally loading these packages only for non-Elsevier document classes.
+
+## [v1.4.1](https://github.com/symbiotic-engineering/MDOcean/releases/tag/v1.4.1) - 2026-8-11
+### Added
+- Dissertation: AI acknowledgement, Cayuga nation land acknowledgement, and UTF-8 inputs for Cayuga special characters
+
+## [v1.4.0](https://github.com/symbiotic-engineering/MDOcean/releases/tag/v1.4.0) - 2026-8-5
+Represents changes made after journal submission in preparation for dissertation submission.
+Predominately writing and aesthetics changes, plus some dynamics speedups, a change to the maximum capture width calculation, a runtime measurement fix, and some pipeline cleanup.
+
+## Paper
+### Added
+- Paper: macro to swap between figure widths and table specs depending on dissertation vs journal and 1 vs 2 columns
+- AOR paper: discussion about how to further improve runtime
+- Dissertation: create macro for epigraphs
+- Dissertation: dynamic table of contents depth based on page length of section
+- Dissertation: add images of defense, neurodiversity loop, wave
+- Paper: single column Elsevier cas template
+- Dissertation: conditionally remove DECIDER chapter
+- AOR paper: dynamically get ordinal numbers by integrating `fmtcount` package with json2latex results
+### Changed
+- Paper: change all citations to use `citet` or `citep` (natbib)
+- Paper: various word choice and table formatting improvements
+- Paper: numeric results now throws warning if undetected (will be overwritten by pipeline though)
+- Paper: merge latest `overleaf-sync` updates into this journal-edit branch.
+- Dissertation: remove Moana quote since it's copyrighted
+- Dissertation: change thesis writeup's license to CC BY-NC-ND
+- Dissertation: proper inline full citations with `bibentry` package
+- AOR paper: break up dynamics appendix into separate files
+- AOR paper: revise abstract wording
+- RE paper: delete unused old tables
+- RE paper: switch manuscript from `cas-dc` to `cas-sc` (single column)
+- RE paper: substantial rewrite of results and discussion sections
+### Fixed
+- Paper: add `\` before `%` and `#` in bib file urls to avoid errors with `\bibentry` package
+
+## Model/Optimization/Analysis
+### Added
+- Model: `check_max_CW.m` incorporates slamming-based Budal Upper Bound into maximum capture width calculation (note that this may break `SweepGeoms`, which still only uses radiation-based max capture width) and uses amplitude saturation to compute the drag ratio
+- Figures: create `nested_future_optim` and `methodology_flowchart_dissertation` as dissertation-specific dvc figures
+### Changed
+- Plots: fill markers on PTO sweep
+- Dynamics: pass solved `control_mult` directly out of solver
+- Location sensitivity: add try-catch to prevent drag negative damping
+- Optimization: if converge to infeasible point, use best feasible point
+- Speedup: vectorize and remove unneeded transposes and debug struct creation from analytical QCQP
+- Speedup: reduce complex operations by adding parentheses in `get_response_drag.m` and grouping terms in `multibody_response.m`
+- Speedup: only compute analytical drag integrals for sea states where they apply in `make_drag_LUT.m`
+### Fixed
+- Analysis: fix meem runtime issue which zeroed the time spent unpacking the struct
+- Plots: avoid error in `plot_nominal_constraint_circles` if all sea states are unconstrained
+
+## Pipeline/CI
+### Added
+- Pipeline: output heave force and time per meem sweep run in `json-to-latex` stage
+### Changed
+- CI: change conditional logic so tests only run if publication builds pass
+- CI: change workflow success criterion to be building all pubs and running (not passing) all tests
+- Pipeline: Update calkit stage dependencies for shared Elsevier class files
+- Pipeline: start tracking latex aux outputs on dvc for dissertation and standalone
+- CI: make OpenFLASH + dissertation run on CI: uncomment subproject, use `lntutor/run-action` fork, use calkit branch that changes dvc pull errors to warnings
+### Fixed
+- CI: split publication build and testing into separate actions steps. This prevents later unnecessary reruns of postpro stages that have tables, since their new `end.json` outputs are no longer saved.
+- Pipeline: prevent stale latex stages by dvc-ignoring `synctex.gz`
+- Pipeline: fix `.gitignore` that was messing with dvc-tracking of `pubs/defense/ppt` files
+
+## [v1.3.5](https://github.com/symbiotic-engineering/MDOcean/releases/tag/v1.3.5) - 2026-8-1
+### Fixed
+- Pipeline: include git-stored notebook outputs under `.calkit/notebooks/` in `dev/dvc_lock_merge.py` merge-driver checkout/add guidance.
+
+## [v1.3.4](https://github.com/symbiotic-engineering/MDOcean/releases/tag/v1.3.4) - 2026-7-30
+### Changed
+- CI: use auto-licensed MATLAB binary from `matlab-actions` workflow steps
+- Docs: add image processing, report generation, and curve fitting toolboxes to readme and `dep_check.m`
+- Pipeline: track test-results and code-coverage outputs as a dvc-zip
+- Pipeline: matlab stages use `shell_command: ./mymatlab` instead of `matlab-command` for actions-conditional behavior
+
+## [v1.3.3](https://github.com/symbiotic-engineering/MDOcean/releases/tag/v1.3.3) - 2026-7-14
+### Changed
+- Dev: expand `.github/copilot-instructions.md` with cloud-agent onboarding guidance, targeted Calkit commands, and known error/workaround notes.
+
+## [v1.3.2](https://github.com/symbiotic-engineering/MDOcean/releases/tag/v1.3.2) - 2026-7-14
+### Added
+- Dev: Create copilot agent instructions
+- Dev: Customize copilot setup to include calkit and matlab
+
+## [v1.3.1](https://github.com/symbiotic-engineering/MDOcean/releases/tag/v1.3.1) - 2026-7-13
+### Added
+- Pipeline: feature in dvc_lock_merge.py to checkout git-tracked pipeline outputs consistent with dvc.lock merge
+
+## [v1.3.0](https://github.com/symbiotic-engineering/MDOcean/releases/tag/v1.3.0) - 2026-7-11
+Papers at the state of journal submission, plus a few post-submission edits.
+### Added
+- Paper: custom table column types P, M, L
+- Paper: plain language abstract in dissertation
+- Figures: stacked bar charts for Comparison outputs
+- Figures: create real graphical abstract for RE
+- Figures: create `mod_freq_domain_ctrl_combined` mermaid flowchart
+- Paper: macro to switch between one and two columns
+- Paper: declaration of interests and declaration of generative AI
+- AOR paper: describe spar coefficients Olaya fit
+- AOR paper: use stars instead of low/med/high for method comparison table
+- RE paper: add back design of experiments section
+### Changed
+- Figures: `DesignSpaceExploration` marks infeasibility with x/o
+- Figures: add color to mermaid control flowcharts
+- Figures/tables: format tweaks to `LocationSensitivity`, `FitOlaya`, `PtoSweep` fig/table outputs
+- Figures: fix aspect ratio of `constraint_active_plot.m` 
+- Analysis: `SweepGeoms` real timing as output, increase sweep fidelity from 3 to 5 points per dimension
+- Pipeline: Tikz figures are standalone and part of `ReadNonMatlabFigs` instead of externalized
+- Pipeline: remove pareto search dependence on constraint active figure
+- Pipeline: update overleaf sync paths
+- Paper: use `cas-dc` document class
+- AOR paper: add overlines to hydrostatic stability line segments
+- AOR paper: bring back definition of storm hydro coeffs
+- AOR paper: change modified frequency domain to QLPS and describe dimension of QLPS problem in `module_details.tex`
+- Dissertation: appendices occur after each chapter instead of all at the end
+### Fixed
+- Tables: fix extra math `$` that occurred in `table2latex` entries with subscripts
+- Paper: use pipeline outputs instead of manual figures for power matrix multiplication
+- Paper: appropriate `citet/citep`, capitalization of `Cref`
+- Pipeline: removed unnecessary dependencies in optimization folder from `make-calkit-stages` stage
+### Removed
+- Pipeline: removed overleaf sync for beamer slides
+- Pipeline: removed `sim_runtime.pdf` figure
+- Paper: deleted `numbers.tex` in AOR
+- Paper: commented out multistart bar chart, runtime bar chart, epsilon constraint seed figures and some discussion about sensitivity to drag coefficient in RE
+
 ## [v1.2.17](https://github.com/symbiotic-engineering/MDOcean/releases/tag/v1.2.17) - 2026-7-8
 ### Changed
 - License: updated Copyright to include UMich and all contributors
