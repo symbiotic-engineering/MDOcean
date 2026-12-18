@@ -2,7 +2,7 @@ from pyxdsm.XDSM import XDSM, OPT, SOLVER, FUNC, LEFT
 import shutil
 
 # Change `use_sfmath` to False to use computer modern
-x = XDSM(use_sfmath=True)
+x = XDSM(use_sfmath=True, optional_latex_packages=["CharisSIL"])
 
 x.add_system("opt", OPT, r"\text{Optimizer}")
 x.add_system("geom", FUNC, r"\text{Geometry}")
