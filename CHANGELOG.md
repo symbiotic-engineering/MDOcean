@@ -1,7 +1,7 @@
 # Changelog
 ## Unreleased
 
-## [v1.5.5](https://github.com/symbiotic-engineering/MDOcean/releases/tag/v1.5.5) - 2026-12-16
+## [v1.5.6](https://github.com/symbiotic-engineering/MDOcean/releases/tag/v1.5.6) - 2026-12-17
 ### Added
 - Pipeline: create a marked change version of the AOR paper using latexdiff and DVC dependencies
 - Paper: create response to peer reviewers with line references
