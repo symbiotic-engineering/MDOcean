@@ -6,8 +6,8 @@ function [diagnostic] = save_fig_with_diagnostic(fig, fig_name, folder)
 % :param fig_name: fig_name
 % :param folder: folder
 % :returns: diagnostic
-% saves a pdf, svg, and fig file of a figure, robustly handling cases of 
-% gobjects, deleted handles, and invalid figures
+% saves a vector graphic (svg or pdf) and fig file of a figure,
+% robustly handling cases of gobjects, deleted handles, and invalid figures
     
     if nargin < 2 || isempty(fig_name)
         fig_name = "unnamed_figure";
@@ -43,8 +43,9 @@ function [diagnostic] = save_fig_with_diagnostic(fig, fig_name, folder)
             % save svg - this works with fonts, but inkscape is needed to convert to pdf
             print(fig, svg_name, '-dsvg', '-painters');
 
-            % save pdf from matlab figure output - this does not work with some fonts
-            exportgraphics(fig, pdf_name)
+            % save pdf from matlab figure output
+            % this does not work with some fonts so it's commented out
+            % exportgraphics(fig, pdf_name)
         end
 
         if nargout>0
