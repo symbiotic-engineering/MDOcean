@@ -252,16 +252,19 @@ function make_histogram_on_axis(ax,width,...
         pwr_plot = slog(pwr_err(:));
         amp_plot = slog(amp_err(:));
         all_finite = [pwr_plot(isfinite(pwr_plot)); amp_plot(isfinite(amp_plot))];
-        expected_x_width = 2 * max(abs(all_finite));
-        width = expected_x_width / 20;
+        expected_x_width = 2 * max(abs(all_finite))
+        width = expected_x_width / 20
     else
-        expected_x_width = 2 * min( max(abs([pwr_err(:);amp_err(:)])), xlim_thresh);
-        width = max( min(width, expected_x_width/min_num_bars), expected_x_width/max_num_bars);
+        expected_x_width = 2 * min( max(abs([pwr_err(:);amp_err(:)])), xlim_thresh)
+        width = max( min(width, expected_x_width/min_num_bars), expected_x_width/max_num_bars)
 
         pwr_plot = pwr_err;
         pwr_plot(abs(pwr_plot)>xlim_thresh)=Inf;
         amp_plot = amp_err;
         amp_plot(abs(amp_plot)>xlim_thresh)=Inf;
+    end
+    if isempty(width)
+        width = 1;
     end
 
     % histogram
