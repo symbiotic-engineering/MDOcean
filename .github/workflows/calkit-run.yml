@@ -23,8 +23,8 @@ concurrency:
 jobs:
   main:
     name: Run
-    runs-on: ubuntu-latest #self-hosted
-    timeout-minutes: 1440 # 24 hours
+    runs-on: blacksmith-16vcpu-ubuntu-2604
+    timeout-minutes: 700 # 20 minutes short of Blacksmith's limit of 12 hours clock time
     steps:
       - name: Setup temp environment
         shell: bash
@@ -42,7 +42,7 @@ jobs:
           git submodule deinit --all --force 2>/dev/null || true
           # Now remove the entire gitdir module cache so the next manual init starts clean.
           rm -rf .git/modules 2>/dev/null || true
-      - uses: actions/checkout@v6
+      - uses: useblacksmith/checkout@v1
         with:
           # For PRs, checkout the head ref to avoid detached HEAD
           ref: ${{ github.head_ref || github.ref_name }}
@@ -118,7 +118,7 @@ jobs:
       - name: Generate calkit_stages.yaml
         uses: calkit/calkit/actions/run@4a67013014639926e9affe2898b9835f1527387a
         with:
-          run_args: -s dummy #make-calkit-stages
+          run_args: make-calkit-stages
           save: false
           cache_dvc: false
           install_requirements: true
@@ -133,7 +133,7 @@ jobs:
         id: run_calkit_build
         uses: calkit/calkit/actions/run@4a67013014639926e9affe2898b9835f1527387a
         with:
-          run_args: --keep-going --log -sf test-charis -sf svg2pdf #build-AOR-paper view-aor-figs build-AOR-paper.diffs build-AOR-review-response #view-re-figs build-RE-paper all-viz check-dup-json-keys build-dissertation 
+          run_args: --keep-going --log -s analysis-DescFcns pyxdsm-compile copy-shared-latex #build-AOR-paper view-aor-figs build-AOR-paper.diffs build-AOR-review-response view-re-figs build-RE-paper all-viz check-dup-json-keys build-dissertation
           pull_dvc: false
           save: false
           cache_dvc: false
@@ -178,20 +178,20 @@ jobs:
       #     grep -E "^!" pubs/dissertation/aux/sampleThesis.log || true
       #     grep -E "^!" .calkit/latex-diffs/aor-submitted/pubs/applied-ocean-research-model/main-diff.log || true
           
-      # - name: Run Calkit tests
-      #   id: run_calkit_tests
-      #   uses: calkit/run-action@v2
-      #   with:
-      #     run_args: --keep-going --log test-aor test-re
-      #     pull_dvc: false
-      #     save: false
-      #     cache_dvc: false
-      # - name: calkit save test lockfile
-      #   if: always() && (steps.run_calkit_tests.conclusion == 'success' || steps.run_calkit_tests.conclusion == 'failure')
-      #   run: |
-      #     if ! git status --porcelain | grep -vE '^.. \.calkit/' | grep -q . && dvc status -q --no-updates; then
-      #       exit 0
-      #     fi
+      - name: Run Calkit tests
+        id: run_calkit_tests
+        uses: calkit/calkit/actions/run@4a67013014639926e9affe2898b9835f1527387a
+        with:
+          run_args: --keep-going --log analysis-DescFcns #test-aor test-re
+          pull_dvc: false
+          save: false
+          cache_dvc: false
+      - name: calkit save test lockfile
+        if: always() && (steps.run_calkit_tests.conclusion == 'success' || steps.run_calkit_tests.conclusion == 'failure')
+        run: |
+          if ! git status --porcelain | grep -vE '^.. \.calkit/' | grep -q . && dvc status -q --no-updates; then
+            exit 0
+          fi
 
       #     set +e
       #     PULL_OUTPUT=$(git pull --recurse-submodules 2>&1)

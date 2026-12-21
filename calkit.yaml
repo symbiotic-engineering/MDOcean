@@ -13,7 +13,7 @@ environments:
     python: '3.14'
   mermaid:
     kind: docker
-    image: minlag/mermaid-cli:latest
+    image: minlag/mermaid-cli:11.4.2
     description: Mermaid CLI via Docker.
     wdir: /data
     command_mode: entrypoint
@@ -5483,7 +5483,13 @@ pipeline:
           storage: git
         - path: mdocean/plots/non_matlab_figs/xdsm.tex
           storage: git
-        - mdocean/plots/non_matlab_figs/pdf/xdsm.pdf
+        - path: mdocean/plots/non_matlab_figs/diagram_styles.tex
+          storage: git
+    pyxdsm-compile:
+      kind: latex
+      environment: tex
+      target_path: mdocean/plots/non_matlab_figs/xdsm.tex
+      output_dir: mdocean/plots/non_matlab_figs/pdf/
     move-re-results:
       kind: shell-command
       environment: _system
