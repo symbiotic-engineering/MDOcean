@@ -265,9 +265,9 @@ Avoiding iterative numerical optimization substantially reduces computational co
     Other methods for nonlinear constrained optimal control in the time domain include the already-discussed \gls{acr-pmp} and the control barrier function method.
     Methods to incorporate nonlinearities in the frequency domain include harmonic balance synthesis, which retains full nonlinearity in a sinusoidal-steady state analysis so technically falls in the spectral domain rather than the frequency domain; its linearized counterpart, \gls{acr-df}-based synthesis \citep{atherton_nonlinear_1982,gelb_multiple-input_1968}; and the extension of the latter to broadband inputs, spectral linearization (also called stochastic linearization, Gaussian closure, and quasi-linear control) \citep{roberts_random_2003,ching_quasilinear_2010}.
     These methods are not optimal control methods and do not incorporate constraints, although it is possible to sub-optimally enforce constraints by applying a saturation nonlinearity to the constrained quantity.
-    Finally, methods which combine frequency domain synthesis with constrained optimal control include constrained loop shaping (often enforcing performance constraints while minimizing the distance to an optimal loop shape, in this case the complex-conjugate impedance); linear spectral \acrfull{acr-oc}, which poses a trajectory optimization problem for a linear system represented with global basis functions in the spectral domain; constrained \acrfull{acr-im}, the narrow-band, frequency-domain equivalent of spectral optimal control; and convex control formulated using \glspl{acr-lmi}, typically in the context of robust control \citep{vanantwerp_tutorial_2000}.
+    Finally, methods which combine frequency domain synthesis with constrained optimal control include constrained loop shaping (often enforcing performance constraints while minimizing the distance to an optimal loop shape, in this case the complex-conjugate impedance); linear spectral \glsxtrfull{acr-oc}, which poses a trajectory optimization problem for a linear system represented with global basis functions in the spectral domain; constrained \glsxtrfull{acr-im}, the narrow-band, frequency-domain equivalent of spectral optimal control; and convex control formulated using \glspl{acr-lmi}, typically in the context of robust control \citep{vanantwerp_tutorial_2000}.
 
-    At the intersection of all three categories lies nonlinear spectral \gls{acr-oc}, pseudo-spectral \gls{acr-oc}, and the method used in MDOcean, which we call ``\acrlong{acr-qlps} \gls{acr-oc}.''
+    At the intersection of all three categories lies nonlinear spectral \gls{acr-oc}, pseudo-spectral \gls{acr-oc}, and the method used in MDOcean, which we call ``\glsxtrlong{acr-qlps} \gls{acr-oc}.''
     The pseudospectral method uses the same global basis function representation as spectral \gls{acr-oc}, but instead of enforcing the dynamics at all points in the trajectory, it does so only at specific collocation points, which enables the representation of time-domain constraints and nonlinearities as opposed to harmonic constraints and nonlinearities \citep{elnagar_pseudospectral_1995}.
     Pseudo-spectral methods often employ Legendre or Chebyshev polynomial bases, although in wave energy Fourier bases are more typical.
     In this case, the method is equivalent to a nonlinear trajectory optimization problem that enforces both spectral-domain harmonic balance and time-domain constraints.
@@ -324,8 +324,8 @@ Describing functions make the following assumptions:
     Most physical systems have low-pass behavior due to inertia, and WECs are no exception.
     Since the nonlinearities of \asmpref{nonlinearities-are-harmonics} considered here generate only odd harmonics,
     we define \asmpref{system-low-pass} as applicable when the third harmonic of an incident wave exceeds the system's cutoff frequency.
-    \citet{mccabe_force-limited_2024} discuss further and demonstrate the assumption graphically, and \citet[Figure 3]{mccabe_wec_2025} show that RM3's hydrodynamic response is low-pass for frequencies above 1.2 rad/s.
-    This gives a maximum wave period of 15.7~s,
+    \citet{mccabe_force-limited_2024} discuss further and demonstrate the assumption graphically, and \citet[Figure 3]{mccabe_wec_2025} show that RM3's hydrodynamic response is low-pass for frequencies above \ckrefval{mccabe_wec_2025}{cutoffFrequency}~rad/s.
+    This gives a maximum wave period of \resultsAOR[maxWavePeriodLowpass],
     so \asmpref{system-low-pass} applies for the vast majority of incident energy, even in an irregular sea state.
 
     \item \assumption{quasi-linearized}
@@ -373,7 +373,7 @@ while the control force describing function is implemented indirectly using know
 \label{sec:qlps}
 \paragraph{Motivation}
 The describing functions of \Cref{sec:describing-functions} can evaluate a quasi-linear approximation of a nonlinear dynamic system but cannot directly synthesize an optimal controller.
-For that, we introduce the \acrfull{acr-qlps} optimal control method.
+For that, we introduce the \glsxtrfull{acr-qlps} optimal control method.
 
 \paragraph{Concept}
 \gls{acr-qlps} combines the dynamic analysis concept of quasi-linearization with the pseudo-spectral concept of collocation to yield a simple yet effective method for constrained nonlinear optimal control synthesis.
@@ -421,7 +421,7 @@ evaluation (simulation of an arbitrary controller's power performance, where the
 MDOcean uses \gls{acr-qlps} for both control synthesis and evaluation.
 \begin{figure*}[htbp]
 \centering
-\caption[Flowchart depicting the \gls{acr-qlps} method (M1)]{Flowchart depicting the \gls{acr-qlps} method (M1). The \acrlong{acr-df}s for response/constraint, controller, and plant are shown in yellow, pink, and blue respectively.}
+\caption[Flowchart depicting the \gls{acr-qlps} method (M1)]{Flowchart depicting the \gls{acr-qlps} method (M1). The \glsxtrlong{acr-df}s for response/constraint, controller, and plant are shown in yellow, pink, and blue respectively.}
 \begin{subfigure}[t]{.9\linewidth}
     \ckfigure[\FigureOptions{aor:figs/from-matlab/mod_freq_domain_ctrl_synthesis.pdf}]{pubs/applied-ocean-research-model/figs/from-matlab/mod_freq_domain_ctrl_synthesis.pdf}
     \caption{Control synthesis - applies to (M1.2) only.}
@@ -446,7 +446,7 @@ MDOcean uses \gls{acr-qlps} for both control synthesis and evaluation.
 \subsubsection{Approximate \glsxtrshort{acr-qlps}: Modified Frequency-Domain Methods}
 \label{sec:mod-freq-domain}
 \paragraph{Motivation}
-Viewing DFs (\Cref{sec:describing-functions}) and \gls{acr-qlps} (\Cref{sec:qlps}) as part of the broader family of \acrfull{acr-mfd} methods provides greater context and facilitates comparison to other work.
+Viewing DFs (\Cref{sec:describing-functions}) and \gls{acr-qlps} (\Cref{sec:qlps}) as part of the broader family of \glsxtrfull{acr-mfd} methods provides greater context and facilitates comparison to other work.
 In prior wave energy studies, related approaches have been used for evaluation, with simplified treatments of constraints (see F+ and PI+ entries in \Cref{tab:lit}).
 We refer to these as the \gls{acr-mfd} family of methods, of which \gls{acr-qlps} is the most accurate and optimal.
 In contrast, the present work applies \gls{acr-qlps} and other \gls{acr-mfd} methods to control synthesis, enabling nonlinear controller design within a frequency-domain formulation.
@@ -1142,7 +1142,7 @@ For illustrative purposes only, assuming a fixed maximum stress and considering 
 \subsection{Economics}\label{sec:econ}
 The common economic metric $LCOE$ is calculated as the ratio of annualized expenditures to the annual energy production $\gls{acr-aep}$:
 \begin{equation}\label{eq:lcoe}
-    LCOE = \frac{CAPEX \cdot \acrshort{acr-fcr} + OPEX}{\gls{acr-aep}}
+    LCOE = \frac{CAPEX \cdot \glsxtrshort{acr-fcr} + OPEX}{\gls{acr-aep}}
 \end{equation}
 where the numerator consists of the up-front capital expenditure $CAPEX$, annualized via a fixed charge rate $\gls{acr-fcr}$, plus an annual operational expenditure $OPEX$.
 \ifdefined\DISSERTATION

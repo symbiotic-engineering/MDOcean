@@ -5568,6 +5568,7 @@ pipeline:
         # - results/SparHydro/end.json
         # - results/Validation/end.json
         - results/Wecsim/end.json
+        - .calkit/local/file-parts/calkit.yaml/reference-values/mccabe_wec_2025.json
       outputs:
         - path: pubs/applied-ocean-research-model/numeric-results.tex
           storage: git
@@ -5605,6 +5606,8 @@ pipeline:
         ptoSweepMinLCOE_LCOE: "{ptoSweepMinLCOE_LCOE:.2f} $/kWh"
         # numbers
         meemSweepSize: "{n_combos:,}"
+        # wave periods
+        maxWavePeriodLowpass: "{3*2*3.14159/cutoffFrequency:.1f} s"
     check-dup-json-keys:
       kind: python-script
       environment: pubs
@@ -6428,3 +6431,17 @@ releases:
     stored_path: null
 references:
   - path: references.bib
+    values:
+        trueworthy_wave_2020:
+          number-survey-respondents:
+            value: 25
+            # page: # todo
+            # context: # todo
+          percent-design-concurrently:
+            value: 50
+            # page: # todo
+            # context: # todo
+        mccabe_wec_2025:
+          cutoffFrequency:
+            value: 1.2
+            context: x-axis of Figure 3
