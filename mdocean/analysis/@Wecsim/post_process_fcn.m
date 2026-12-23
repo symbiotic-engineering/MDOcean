@@ -271,7 +271,8 @@ function make_histogram_on_axis(ax,width,...
     axes(ax)
     histogram(ax,pwr_plot(:),'Normalization','probability','BinWidth',width,'DisplayName','Mechanical Power')
     hold(ax,'on')
-    h = histogram(ax,amp_plot(:),'Normalization','probability','BinWidth',width,'HandleVisibility','off');
+    h = histogram(ax,amp_plot(:),'Normalization','probability','BinWidth',width);
+    h.Annotation.LegendInformation.IconDisplayStyle = 'off'; 
     hb = bar(ax,h.BinEdges(1:end-1),-h.Values,'histc');
     hb.FaceColor = [0.8500 0.3250 0.0980];
     hb.FaceAlpha = 0.6; 
@@ -335,6 +336,7 @@ function make_histogram_on_axis(ax,width,...
     else
         xtickformat('percentage')
     end
+    improvePlot
 
 end
 

@@ -31,6 +31,6 @@ function fig = plot_drag_convergence(X_f_guesses, X_s_guesses, phase_X_f_guesses
         plot(x_iter_tol,X_s_guesses(2:end-1)-X_tol,'k--',x_iter_tol,phase_X_s_guesses(2:end-1)-phase_X_tol,'k--','HandleVisibility','off')
     end
     xlabel('Iterations')
-        title('Drag Nonlinearity Convergence')
+    title('Drag Nonlinearity Convergence')
     improvePlot
 end

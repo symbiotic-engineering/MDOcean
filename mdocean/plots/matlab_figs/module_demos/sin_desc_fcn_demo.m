@@ -20,7 +20,7 @@ plot(x,ysat,'r',x,yfund,'b')
 xlabel('Normalized Time (-)')
 ylabel('Normalized Powertrain Force (-)')
 improvePlot
-set(h,'HandleVisibility','off')
+h.Annotation.LegendInformation.IconDisplayStyle = 'off'; 
 
 legend('Saturated Signal','Fundamental Amplitude','Interpreter','latex')
 

@@ -507,13 +507,14 @@ function [fits, fig] = plot_fit_sep_alpha_beta(x_cell, y_cell, alpha_vec, beta_v
                 y_pred = perform_manual_fit(x_pred, alpha_vec(i_alpha), beta_vec(j_beta));
                 h = loglog(x, y);
                 hold on
-                loglog(x_pred,abs(y_pred),'--','Color',h.Color,'HandleVisibility','off')
+                h2 = loglog(x_pred,abs(y_pred),'--','Color',h.Color);
+                h2.Annotation.LegendInformation.IconDisplayStyle = 'off'; 
             else
                 f = perform_auto_fit(x,y,ft,fo);
                 h = plot(f,log(x),log(y));
                 h(1).Color = cols{j_beta};
                 h(2).Color = cols{j_beta};
-                h(1).HandleVisibility = 'off';
+                h(1).Annotation.LegendInformation.IconDisplayStyle = 'off';
                 hold on
                 fits{i_alpha,j_beta} = f;
             end
@@ -564,8 +565,10 @@ function [fits, figs] = plot_fit_all_alpha_beta(x_f1_cell, y_f1_cell, x_f3_cell,
                 f1_plot_fcn(x_f1, y_f1, ['-' mkr], 'Color', col, 'MarkerFaceColor', col, ...
                     'MarkerSize', 4, 'DisplayName', alpha_beta_label);
                 hold on
-                f1_plot_fcn(x_f1, y_f1_pred_cell{i_alpha, j_beta}, '--', ...
-                    'Color', col, 'HandleVisibility', 'off')
+                h1 = f1_plot_fcn(x_f1, y_f1_pred_cell{i_alpha, j_beta}, '--', ...
+                    'Color', col);
+                
+                h1.Annotation.LegendInformation.IconDisplayStyle = 'off'; 
             else
                 f1_plot_fcn(x_f1, y_f1, ['-' mkr], 'Color', col, 'MarkerFaceColor', col, ...
                     'MarkerSize', 4, 'DisplayName', alpha_beta_label)
