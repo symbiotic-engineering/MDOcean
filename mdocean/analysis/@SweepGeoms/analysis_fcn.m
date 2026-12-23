@@ -40,7 +40,7 @@ function intermed_result_struct = analysis_fcn(p, b)
         warning('off', verbosity_warning_ids{k});
     end
 
-    n = 5; % number of points per dimension
+    n = 3; % number of points per dimension
 
     zero_to_one   = linspace(0.01, 0.99, n);
     zero_to_three = linspace(0.01, 3,    n);
