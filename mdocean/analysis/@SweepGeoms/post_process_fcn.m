@@ -144,8 +144,8 @@ function [fig_array,...
     fig2 = figure();
     scatter(m0h_stored(:), hydro_ratio_result(:), size_var, color)
     set(gca, 'XScale', 'log')
-    xlabel('$m_0 h$','Interpreter','latex')
-    ylabel('$CW/CW_{\max}$','Interpreter','latex')
+    xlabel('\fontname{mwa_cmr10}m_0 h')
+    ylabel('\fontname{mwa_cmr10}CW/CW_{\fontname{Charis SIL}max}')
     ylim([0 1])
 
     % ------------------------------------------------------------------

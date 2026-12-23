@@ -351,7 +351,7 @@ function figs = plot_timeseries_figures(wecsim_filename)
     %% Figure 1: Stem plot of Fourier harmonics of float acceleration + THD
     figs(1) = figure;
     tl1 = tiledlayout(2, 2);
-    title(tl1, 'Fourier Harmonics of Float Acceleration', 'Interpreter', 'latex')
+    title(tl1, 'Fourier Harmonics of Float Acceleration')
     for ci = 1:num_corners
         N = data.corner_N_per_T(ci);
         dt = data.dt_sim;
@@ -383,10 +383,10 @@ function figs = plot_timeseries_figures(wecsim_filename)
         nexttile(tl1)
         max_harmonics = min(10, length(amplitudes)-1);
         stem(harmonic_numbers(1:max_harmonics+1), amplitudes(1:max_harmonics+1), 'filled')
-        xlabel('Harmonic Number', 'Interpreter', 'latex')
-        ylabel('Amplitude (m/s$^2$)', 'Interpreter', 'latex')
-        title(sprintf('$H=%.1f$ m, $T=%.0f$ s, THD$=%.1f$\\%%', ...
-            data.corner_HT(ci,1), data.corner_HT(ci,2), THD), 'Interpreter', 'latex')
+        xlabel('Harmonic Number')
+        ylabel('Amplitude (m/s^2)')
+        title(sprintf('\\fontname{mwa_cmr10}H=%.1f \\fontname{Charis SIL}m, \\fontname{mwa_cmr10}T=%.0f \\fontname{Charis SIL}s, \\fontname{mwa_cmr10}THD=%.1f\\%%', ...
+            data.corner_HT(ci,1), data.corner_HT(ci,2), THD))
         grid on
     end
     improvePlot
@@ -398,7 +398,7 @@ function figs = plot_timeseries_figures(wecsim_filename)
     %% Figure 2: Drag force timeseries with cos(wt+phi)*|cos(wt+phi)| approximation
     figs(2) = figure;
     tl2 = tiledlayout(2, 2);
-    title(tl2, 'Float Drag Force: WEC-Sim vs Describing Function Approximation', 'Interpreter', 'latex')
+    title(tl2, 'Float Drag Force: WEC-Sim vs Describing Function Approximation')
     for ci = 1:num_corners
         N = data.corner_N_per_T(ci);
         dt = data.dt_sim;
@@ -420,9 +420,9 @@ function figs = plot_timeseries_figures(wecsim_filename)
         plot(t_vec, F_drag, 'b', 'DisplayName', 'WEC-Sim Drag Force')
         hold on
         plot(t_vec, y_approx, 'r--', 'DisplayName', '$\cos(\omega t + \phi)|\cos(\omega t + \phi)|$ approx')
-        xlabel('Time (s)', 'Interpreter', 'latex')
-        ylabel('Force (N)', 'Interpreter', 'latex')
-        title(sprintf('$H=%.1f$ m, $T=%.0f$ s', data.corner_HT(ci,1), data.corner_HT(ci,2)), 'Interpreter', 'latex')
+        xlabel('Time (s)')
+        ylabel('Force (N)')
+        title(sprintf('\\fontname{mwa_cmr10}H=%.1f \\fontname{Charis SIL}m, \\fontname{mwa_cmr10}T=%.0f \\fontname{Charis SIL}s', data.corner_HT(ci,1), data.corner_HT(ci,2)))
         if ci == 1
             legend('Location', 'best', 'Interpreter', 'latex')
         end
@@ -448,9 +448,9 @@ function figs = plot_timeseries_figures(wecsim_filename)
     h = imagesc(T_uniq, H_uniq*sqrt(2), THD_grid);
     set(gca, 'YDir', 'normal')
     colorbar
-    xlabel('Wave Energy Period $T_e$ (s)', 'Interpreter', 'latex')
-    ylabel('Significant Wave Height $H_s$ (m)', 'Interpreter', 'latex')
-    title('Float Position THD (\%) at All Sea States', 'Interpreter', 'latex')
+    xlabel('Wave Energy Period \fontname{mwa_cmr10}T_e \fontname{Charis SIL}(s)')
+    ylabel('Significant Wave Height \fontname{mwa_cmr10}H_s \fontname{Charis SIL}(m)')
+    title('Float Position THD (\%) at All Sea States')
     xticks(T_uniq)
     yticks(round(H_uniq*sqrt(2), 2))
     improvePlot

@@ -22,7 +22,7 @@ ylabel('Normalized Powertrain Force (-)')
 improvePlot
 h.Annotation.LegendInformation.IconDisplayStyle = 'off'; 
 
-legend('Saturated Signal','Fundamental Amplitude','Interpreter','latex')
+legend('Saturated Signal','Fundamental Amplitude')
 
 % see what happens when added to phase shifted signal
 shift_on = false;

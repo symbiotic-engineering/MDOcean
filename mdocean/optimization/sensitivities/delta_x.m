@@ -45,10 +45,12 @@ var_cats = categorical(var,var,var);
 bar_heights = dJ/J;
 bar(var_cats, bar_heights)
 title('$\frac{\Delta J}{J}$ for $\Delta x = \pm x^*/10$','Interpreter','latex')
-legend('$+\Delta x$: Gradient Estimate','$+\Delta x$: Actual',...
-       '$-\Delta x$: Gradient Estimate','$-\Delta x$: Actual','Interpreter','latex')
-xlabel('$x$','Interpreter','latex')
-ylabel('$\Delta J/J$','Interpreter','latex')
+legend('\fontname{mwa_cmr10}+\Delta x\fontname{Charis SIL}: Gradient Estimate',...
+       '\fontname{mwa_cmr10}+\Delta x\fontname{Charis SIL}: Actual',...
+       '\fontname{mwa_cmr10}-\Delta x\fontname{Charis SIL}: Gradient Estimate',...
+       '\fontname{mwa_cmr10}-\Delta x\fontname{Charis SIL}: Actual')
+xlabel('\fontname{mwa_cmr10}x')
+ylabel('\fontname{mwa_cmr10}\Delta J/J')
 improvePlot
 set(gca(),'TickLabelInterpreter','latex','YGrid','on')
 ylim( 1.1 * [-1 1] * max( abs(bar_heights(:)) ))

@@ -24,7 +24,7 @@ function plot_drag_integral_debug(B_drag,mag_v,phase_v,K_drag,X_guess,phase_X_gu
     
     drag_contour_fcn(abs(F_drag_new),'Strip theory integral',[c_mag_min c_mag_max])
 
-    drag_contour_fcn(angle(F_drag_old_plot)/pi, '$Phase/\pi$', [c_phs_min c_phs_max]/pi)
+    drag_contour_fcn(angle(F_drag_old_plot)/pi, '\fontname{mwa_cmr10}Phase/\pi', [c_phs_min c_phs_max]/pi)
 
     drag_contour_fcn(angle(F_drag_new)/pi, '', [c_phs_min c_phs_max]/pi)
 
@@ -75,5 +75,9 @@ function mycontour(X,Y,Z,my_title,my_clim)
         clim(my_clim)
     end
     colormap(gca,bluewhitered)
-    title(my_title,'Interpreter','latex')
+    if contains(my_title, '$')
+        title(my_title,'Interpreter','latex')
+    else
+        title(my_title)
+    end
 end

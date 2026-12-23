@@ -10,7 +10,7 @@ fonts_java = java.awt.GraphicsEnvironment.getLocalGraphicsEnvironment().getAvail
 f = figure;
 plot(x,y)
 xlabel('Q g')
-ylabel('y-axis')
+ylabel('$\textrm{y-axis} \frac{y}{1}$','Interpreter','latex')
 set(gca,'FontName','Charis SIL')
 drawnow;
 gca().FontName
