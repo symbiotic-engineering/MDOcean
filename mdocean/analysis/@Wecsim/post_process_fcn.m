@@ -33,7 +33,7 @@ function [fig_array,...
     % create new timeseries figures using drag-on multibody wecsim case
     % case_group 1 = wecsim multibody, p_idx 2 = drag on with wamit coefficients
     drag_on_filename = filename_cell{1}{2};
-    ts_figs = plot_timeseries_figures(drag_on_filename);
+    [ts_figs, pctMaxTHDAllSeaStates] = plot_timeseries_figures(drag_on_filename);
 
     fig_array = [existing_figs ts_figs]; 
 
@@ -44,6 +44,7 @@ function [fig_array,...
     tab_colspecs = {[]};
      
     end_result_struct.err_structs = err_structs;
+    end_result_struct.pctMaxTHDAllSeaStates = pctMaxTHDAllSeaStates;
     % Scalar power errors used in the paper text
     % Best case: single-body, baseline (no drag, identical hydro coefficients)
     % Worst case: multi-body, total (drag on, MEEM hydro coefficients)
@@ -340,7 +341,7 @@ function make_histogram_on_axis(ax,width,...
 
 end
 
-function figs = plot_timeseries_figures(wecsim_filename)
+function [figs, pctMaxTHDAllSeaStates] = plot_timeseries_figures(wecsim_filename)
     data = load(wecsim_filename, 'float_accel_ts', 'float_drag_ts', ...
                 'corner_HT', 'corner_N_per_T', 'dt_sim', ...
                 'float_pos_THD', 'case_H', 'case_T');
@@ -443,6 +444,7 @@ function figs = plot_timeseries_figures(wecsim_filename)
             THD_grid(hi, ti) = data.float_pos_THD(si);
         end
     end
+    pctMaxTHDAllSeaStates = max(THD_grid(:));
 
     figs(3) = figure;
     h = imagesc(T_uniq, H_uniq*sqrt(2), THD_grid);
