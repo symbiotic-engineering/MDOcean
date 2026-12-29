@@ -6610,12 +6610,13 @@ stages:
     cmd: calkit latex from-json pubs/applied-ocean-research-model/numbers.json
       results/Parameters/end.json results/RunSingleFigFunc/end.json
       results/Runtime/end.json results/SweepGeoms/end.json
-      results/PtoSweep/end.json results/Wecsim/end.json --output
-      pubs/applied-ocean-research-model/numeric-results.tex --command resultsAOR
-      --format-base64 nominalLCOE=e25vbWluYWxMQ09FOi4yZn0gJC9rV2g= --format
-      "surgeForceFloatNominal={surgeForceFloatNominal/1e6:.0f} MN" --format
-      "surgeForceSparNominal={surgeForceSparNominal/1e6:.0f} MN" --format
-      "heaveForceNominal={heaveForceNominal/1e6:.0f} MN" --format
+      results/PtoSweep/end.json results/Wecsim/end.json
+      .calkit/local/file-parts/calkit.yaml/reference-values/mccabe_wec_2025.json
+      --output pubs/applied-ocean-research-model/numeric-results.tex --command
+      resultsAOR --format-base64 nominalLCOE=e25vbWluYWxMQ09FOi4yZn0gJC9rV2g=
+      --format "surgeForceFloatNominal={surgeForceFloatNominal/1e6:.0f} MN"
+      --format "surgeForceSparNominal={surgeForceSparNominal/1e6:.0f} MN"
+      --format "heaveForceNominal={heaveForceNominal/1e6:.0f} MN" --format
       "simRuntime={simRuntime*1000:.0f} ms" --format
       "MEEMRuntime={pctRuntimeMEEM/100*simRuntime*1000:.0f} ms" --format
       "meemSweepTime={geom_sweep_analysis_time/60:.0f} minutes" --format
@@ -6636,7 +6637,8 @@ stages:
       ptoSweepMinLCOE_cost=e3B0b1N3ZWVwTWluTENPRV9jb3N0LzFlNjouMmZ9ICRN
       --format-base64
       ptoSweepMinLCOE_LCOE=e3B0b1N3ZWVwTWluTENPRV9MQ09FOi4yZn0gJC9rV2g= --format
-      "meemSweepSize={n_combos:,}"
+      "meemSweepSize={n_combos:,}" --format
+      "maxWavePeriodLowpass={3*2*3.14159/cutoffFrequency:.1f} s"
     deps:
       - pubs/applied-ocean-research-model/numbers.json
       - results/Parameters/end.json
@@ -6645,6 +6647,7 @@ stages:
       - results/SweepGeoms/end.json
       - results/PtoSweep/end.json
       - results/Wecsim/end.json
+      - .calkit/local/file-parts/calkit.yaml/reference-values/mccabe_wec_2025.json
     outs:
       - pubs/applied-ocean-research-model/numeric-results.tex:
           cache: false
@@ -7160,7 +7163,12 @@ stages:
       - pubs/applied-ocean-research-model/glossary/
       - .calkit/env-locks/tex
       - pubs/applied-ocean-research-model/figs/from-matlab
+      - pubs/applied-ocean-research-model/numbers.json
+      - .calkit/local/file-parts/calkit.yaml/reference-values/trueworthy_wave_2020.json
+      - .calkit/local/file-parts/calkit.yaml/reference-values/mccabe_wec_2025.json
       - pubs/applied-ocean-research-model/figs/manual
+      - results/SweepGeoms/end.json
+      - results/Wecsim/end.json
       - mdocean/__version__.toml
       - pubs/applied-ocean-research-model/appendices.tex
       - pubs/applied-ocean-research-model/content.tex
@@ -7178,7 +7186,7 @@ stages:
       calkit.yaml. Changes made here will be overwritten.
   build-AOR-paper-diff-aor-submitted:
     cmd: calkit latex diff -e tex --no-check --from aor-submitted --revision-key
-      3196d3124d09 -r pubs/applied-ocean-research-model/.latexmkrc --input
+      e691a3cdeb8a -r pubs/applied-ocean-research-model/.latexmkrc --input
       pubs/applied-ocean-research-model/sections/ --input
       pubs/applied-ocean-research-model/figs/from-matlab/ --input
       pubs/applied-ocean-research-model/figs/manual/ --input
@@ -7195,7 +7203,9 @@ stages:
       pubs/applied-ocean-research-model/stars-cc-by-sa.tex --input
       pubs/applied-ocean-research-model/glossary/ --input
       pubs/applied-ocean-research-model/figs/from-matlab --input
+      pubs/applied-ocean-research-model/numbers.json --input
       pubs/applied-ocean-research-model/figs/manual --input
+      results/SweepGeoms/end.json --input results/Wecsim/end.json --input
       mdocean/__version__.toml --input
       pubs/applied-ocean-research-model/appendices.tex --input
       pubs/applied-ocean-research-model/content.tex --input
@@ -7222,7 +7232,12 @@ stages:
       - pubs/applied-ocean-research-model/glossary/
       - .calkit/env-locks/tex
       - pubs/applied-ocean-research-model/figs/from-matlab
+      - pubs/applied-ocean-research-model/numbers.json
+      - .calkit/local/file-parts/calkit.yaml/reference-values/trueworthy_wave_2020.json
+      - .calkit/local/file-parts/calkit.yaml/reference-values/mccabe_wec_2025.json
       - pubs/applied-ocean-research-model/figs/manual
+      - results/SweepGeoms/end.json
+      - results/Wecsim/end.json
       - mdocean/__version__.toml
       - pubs/applied-ocean-research-model/appendices.tex
       - pubs/applied-ocean-research-model/content.tex
@@ -7237,7 +7252,7 @@ stages:
       calkit.yaml. Changes made here will be overwritten.
   build-AOR-paper-diff-aor-revisions-round-1:
     cmd: calkit latex diff -e tex --no-check --from aor-revisions-round-1
-      --revision-key e7a75cd0310c -r
+      --revision-key b991f3aadee4 -r
       pubs/applied-ocean-research-model/.latexmkrc --input
       pubs/applied-ocean-research-model/sections/ --input
       pubs/applied-ocean-research-model/figs/from-matlab/ --input
@@ -7255,7 +7270,9 @@ stages:
       pubs/applied-ocean-research-model/stars-cc-by-sa.tex --input
       pubs/applied-ocean-research-model/glossary/ --input
       pubs/applied-ocean-research-model/figs/from-matlab --input
+      pubs/applied-ocean-research-model/numbers.json --input
       pubs/applied-ocean-research-model/figs/manual --input
+      results/SweepGeoms/end.json --input results/Wecsim/end.json --input
       mdocean/__version__.toml --input
       pubs/applied-ocean-research-model/appendices.tex --input
       pubs/applied-ocean-research-model/content.tex --input
@@ -7282,7 +7299,12 @@ stages:
       - pubs/applied-ocean-research-model/glossary/
       - .calkit/env-locks/tex
       - pubs/applied-ocean-research-model/figs/from-matlab
+      - pubs/applied-ocean-research-model/numbers.json
+      - .calkit/local/file-parts/calkit.yaml/reference-values/trueworthy_wave_2020.json
+      - .calkit/local/file-parts/calkit.yaml/reference-values/mccabe_wec_2025.json
       - pubs/applied-ocean-research-model/figs/manual
+      - results/SweepGeoms/end.json
+      - results/Wecsim/end.json
       - mdocean/__version__.toml
       - pubs/applied-ocean-research-model/appendices.tex
       - pubs/applied-ocean-research-model/content.tex
@@ -7297,7 +7319,7 @@ stages:
       calkit.yaml. Changes made here will be overwritten.
   build-AOR-paper-diff-main:
     cmd: calkit latex diff -e tex --no-check --from main --revision-key
-      a50ca8911f56 -r pubs/applied-ocean-research-model/.latexmkrc --input
+      ea9a094c767b -r pubs/applied-ocean-research-model/.latexmkrc --input
       pubs/applied-ocean-research-model/sections/ --input
       pubs/applied-ocean-research-model/figs/from-matlab/ --input
       pubs/applied-ocean-research-model/figs/manual/ --input
@@ -7314,7 +7336,9 @@ stages:
       pubs/applied-ocean-research-model/stars-cc-by-sa.tex --input
       pubs/applied-ocean-research-model/glossary/ --input
       pubs/applied-ocean-research-model/figs/from-matlab --input
+      pubs/applied-ocean-research-model/numbers.json --input
       pubs/applied-ocean-research-model/figs/manual --input
+      results/SweepGeoms/end.json --input results/Wecsim/end.json --input
       mdocean/__version__.toml --input
       pubs/applied-ocean-research-model/appendices.tex --input
       pubs/applied-ocean-research-model/content.tex --input
@@ -7340,7 +7364,12 @@ stages:
       - pubs/applied-ocean-research-model/glossary/
       - .calkit/env-locks/tex
       - pubs/applied-ocean-research-model/figs/from-matlab
+      - pubs/applied-ocean-research-model/numbers.json
+      - .calkit/local/file-parts/calkit.yaml/reference-values/trueworthy_wave_2020.json
+      - .calkit/local/file-parts/calkit.yaml/reference-values/mccabe_wec_2025.json
       - pubs/applied-ocean-research-model/figs/manual
+      - results/SweepGeoms/end.json
+      - results/Wecsim/end.json
       - mdocean/__version__.toml
       - pubs/applied-ocean-research-model/appendices.tex
       - pubs/applied-ocean-research-model/content.tex
@@ -7466,6 +7495,11 @@ stages:
       - mdocean/simulation/modules/OpenFLASH/pubs/JFM/zotero-meem-refs.bib
       - pubs/dissertation/glossary/
       - .calkit/env-locks/tex
+      - pubs/applied-ocean-research-model/numbers.json
+      - .calkit/local/file-parts/calkit.yaml/reference-values/trueworthy_wave_2020.json
+      - .calkit/local/file-parts/calkit.yaml/reference-values/mccabe_wec_2025.json
+      - results/SweepGeoms/end.json
+      - results/Wecsim/end.json
       - mdocean/simulation/modules/OpenFLASH/pubs/JFM/glossary/glossary-symbols-jfm.tex
       - pubs/dissertation/calkit.sty
       - pubs/dissertation/_calkit/values.tex
@@ -7478,7 +7512,7 @@ stages:
       calkit.yaml. Changes made here will be overwritten.
   build-dissertation-diff-dissertation-submit-proquest:
     cmd: calkit latex diff -e tex --no-check --from dissertation-submit-proquest
-      --revision-key 2668a307574f -r pubs/dissertation/.latexmkrc --input
+      --revision-key 724da96dba9c -r pubs/dissertation/.latexmkrc --input
       pubs/dissertation/cornell-modified.cls --input
       pubs/dissertation/hangcaption.sty --input
       pubs/dissertation/intro-contrib.tex --input pubs/dissertation/abstract.tex
@@ -7507,6 +7541,8 @@ stages:
       mdocean/simulation/modules/OpenFLASH/pubs/JFM/jfm.bib --input
       mdocean/simulation/modules/OpenFLASH/pubs/JFM/zotero-meem-refs.bib --input
       pubs/dissertation/glossary/ --input
+      pubs/applied-ocean-research-model/numbers.json --input
+      results/SweepGeoms/end.json --input results/Wecsim/end.json --input
       mdocean/simulation/modules/OpenFLASH/pubs/JFM/glossary/glossary-symbols-jfm.tex
       --output-dir .calkit/latex-diffs/dissertation-submit-proquest
       pubs/dissertation/sampleThesis.tex
@@ -7547,6 +7583,11 @@ stages:
       - mdocean/simulation/modules/OpenFLASH/pubs/JFM/zotero-meem-refs.bib
       - pubs/dissertation/glossary/
       - .calkit/env-locks/tex
+      - pubs/applied-ocean-research-model/numbers.json
+      - .calkit/local/file-parts/calkit.yaml/reference-values/trueworthy_wave_2020.json
+      - .calkit/local/file-parts/calkit.yaml/reference-values/mccabe_wec_2025.json
+      - results/SweepGeoms/end.json
+      - results/Wecsim/end.json
       - mdocean/simulation/modules/OpenFLASH/pubs/JFM/glossary/glossary-symbols-jfm.tex
       - pubs/dissertation/calkit.sty
       - pubs/dissertation/_calkit/values.tex
@@ -7556,7 +7597,7 @@ stages:
       calkit.yaml. Changes made here will be overwritten.
   build-dissertation-diff-main:
     cmd: calkit latex diff -e tex --no-check --from main --revision-key
-      5be901d99377 -r pubs/dissertation/.latexmkrc --input
+      4af802159466 -r pubs/dissertation/.latexmkrc --input
       pubs/dissertation/cornell-modified.cls --input
       pubs/dissertation/hangcaption.sty --input
       pubs/dissertation/intro-contrib.tex --input pubs/dissertation/abstract.tex
@@ -7585,6 +7626,8 @@ stages:
       mdocean/simulation/modules/OpenFLASH/pubs/JFM/jfm.bib --input
       mdocean/simulation/modules/OpenFLASH/pubs/JFM/zotero-meem-refs.bib --input
       pubs/dissertation/glossary/ --input
+      pubs/applied-ocean-research-model/numbers.json --input
+      results/SweepGeoms/end.json --input results/Wecsim/end.json --input
       mdocean/simulation/modules/OpenFLASH/pubs/JFM/glossary/glossary-symbols-jfm.tex
       --output-dir .calkit/latex-diffs/main pubs/dissertation/sampleThesis.tex
     deps:
@@ -7624,6 +7667,11 @@ stages:
       - mdocean/simulation/modules/OpenFLASH/pubs/JFM/zotero-meem-refs.bib
       - pubs/dissertation/glossary/
       - .calkit/env-locks/tex
+      - pubs/applied-ocean-research-model/numbers.json
+      - .calkit/local/file-parts/calkit.yaml/reference-values/trueworthy_wave_2020.json
+      - .calkit/local/file-parts/calkit.yaml/reference-values/mccabe_wec_2025.json
+      - results/SweepGeoms/end.json
+      - results/Wecsim/end.json
       - mdocean/simulation/modules/OpenFLASH/pubs/JFM/glossary/glossary-symbols-jfm.tex
       - pubs/dissertation/calkit.sty
       - pubs/dissertation/_calkit/values.tex
