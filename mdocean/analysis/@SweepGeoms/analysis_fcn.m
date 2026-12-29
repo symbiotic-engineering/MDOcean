@@ -176,6 +176,10 @@ function intermed_result_struct = analysis_fcn(p, b)
     intermed_result_struct.n_geoms            = n_geoms;
     intermed_result_struct.elapsed_time       = elapsed_time;
 
+    % Warning counts
+    intermed_result_struct.percentNonFiniteAMatrix = 100 * warning_counts(strcmp(warning_ids, 'MDOcean:RunMEEM:NonFiniteA')) / n_geoms;
+    intermed_result_struct.percentOpenLoopUnstable = 100 * warning_counts(strcmp(warning_ids, 'MDOcean:GetResponseDrag:OpenLoopUnstable')) / n_geoms;
+
     % Dimensional grid arrays (needed for CWR computation)
     intermed_result_struct.H     = H;
     intermed_result_struct.A1_A2 = A1_A2;

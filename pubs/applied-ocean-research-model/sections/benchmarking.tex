@@ -11,12 +11,15 @@ To verify and validate MDOcean's hydrodynamics module, we compare against analyt
 Hydrodynamic calibration is not necessary.
 
 \subsubsection{Hydrodynamics Verification}
-MDOcean's results satisfy analytically expected behaviors for a set of 6,250 geometries representing a full-factorial design sweep.
+MDOcean's results satisfy analytically expected behaviors for a set of \ckvalue[,]{results/SweepGeoms/end.json}{n_combos} geometries representing a full-factorial design sweep.
 We confirm that:
 damping goes to zero at high and low frequency;
-added mass is logarithmically singular at low frequency (16.8\% of geometries have at least one frequency where a non-finite value is capped) and constant at high frequency;
+added mass is logarithmically singular at low frequency
+(\ckvalue{results/SweepGeoms/intermed.json}{percentNonFiniteAMatrix}\%
+of geometries have at least one frequency where a non-finite value is capped) and constant at high frequency;
 added mass and damping matrices are positive definite
-(6.9\% of geometries require truncating the coupling terms as described in \Cref{sec:appendix-additional-hydro});
+(\ckvalue{results/SweepGeoms/intermed.json}{percentOpenLoopUnstable}\%
+of geometries require truncating the coupling terms as described in \Cref{sec:appendix-additional-hydro});
 potential and radial velocity match at the boundary of adjacent fluid regions
 (see \cite[Fig.~7]{mccabe_open-source_2024});
 and
@@ -65,7 +68,7 @@ Promisingly, the mode of the histogram is less than one percent error,
 although a minority of sea states exhibit substantially larger errors.
 These large errors vanish when drag is turned on or when control is switched to a damping scheme.
 We theorize that this represents an error in the WEC-Sim results, rather than in MDOcean, arising from transient normal modes that have not had enough time to decay in the highly-undamped system.
-Future work should confirm this hypothesis by extending the time-domain simulation period past the current 200~s duration.
+Future work should confirm this hypothesis by extending the time-domain simulation period past the current \ckvalue{pubs/applied-ocean-research-model/numbers.json}{wecsimDuration}~s duration.
 Because the same percent error can have disproportionate impact in different sea states,
 vertical lines indicate the most relevant summary statistic for each metric:
 maximum float amplitude and annual average power (\resultsAOR[wecsimAvgPowerErrorBestCase] error). %(\resultsAOR[wecsimMaxAmpErrorBestCase] error).
@@ -86,11 +89,11 @@ Prior to calibration, the structural force in storm waves differs significantly 
 \fi
 
 \ifdefined\DISSERTATION
-    As with force, a tuned scale factor of \resultsAOR[powerScaleFactor] is also applied to the power when the geometry is set to the nominal \gls{acr-rm3} geometry to obtain an equal average power to the reference model report (86~kW).
+    As with force, a tuned scale factor of \resultsAOR[powerScaleFactor] is also applied to the power when the geometry is set to the nominal \gls{acr-rm3} geometry to obtain an equal average power to the reference model report (\ckvalue{results/Validation/intermed.json}{RM3ReportAveragePower}~kW).
     Unlike the force, the power discrepancy is not attributed to a modeling error because the separate power validation against WEC-Sim tracks extremely well as described in \Cref{sec:dynamic-validation}.
     Rather, the discrepancy is attributed to the fact that the reference model report uses a different dynamic model that is not described in detail, and does not document the hydrodynamic coefficients, water depth, drag coefficient, and other necessary input parameters that would be required to obtain a close match.
 \else
-    A power scale factor of \resultsAOR[powerScaleFactor] is similarly applied to match the reference report's 86~kW average power.
+    A power scale factor of \resultsAOR[powerScaleFactor] is similarly applied to match the reference report's \ckvalue{results/Validation/intermed.json}{RM3ReportAveragePower}~kW average power.
     The discrepancy is attributed to the reference report's use of an undocumented dynamic model rather than to a modeling error in MDOcean
     since the WEC-Sim validation of \Cref{sec:dynamic-validation} tracks closely.
 \fi
@@ -302,14 +305,18 @@ The structures, geometry, and economics modules are not computationally expensiv
 \ifdefined\DISSERTATION
     \Cref{sec:validation-benchmarking} demonstrates that MDOcean achieves accuracies generally within single-digit-percent \gls{acr-jpd}-weighted annual average power under realistic conditions, despite worst-case per-sea-state errors that can be larger due to drag and inter-body phase sensitivity in the 2-\gls{acr-dof} model %within 10\% of established models and benchmarks both at the individual subsystem level and at the system level.
     Just three scale factors are used to tune results across disciplines and achieve an interdisciplinary model fully consistent with all relevant outputs in the reference model report, providing a valuable benchmark to compare technology improvements while retaining the flexibility to adjust scale factors as needed to represent other scenarios.
-    The model is quite accurate for inputs near the nominal \gls{acr-rm3} design and therefore its ability to capture multidisciplinary interactions in a single software package while running 1-3 orders of magnitude faster than established software is considered a major success.
-    Still, the model is not perfect, and although only minor tuning was performed, the model's development centers around the Reference Model 3 and there may be unidentified discrepancies for geometries far from the reference design.
+    The model is quite accurate for inputs near the nominal \gls{acr-rm3} design and therefore its ability to capture multidisciplinary interactions in a single software package while running
+    \ckvalue{pubs/applied-ocean-research-model/numbers.json}{runtimeMultiplierLowLog10}-\ckvalue{pubs/applied-ocean-research-model/numbers.json}{runtimeMultiplierHighLog10}
+    orders of magnitude faster than established software is considered a major success.
+    Still, the model is not perfect, and although only minor tuning was performed, the model's development centers around the \gls{acr-rm3} and there may be unidentified discrepancies for geometries far from the reference design.
     We emphasize that the model is not intended to replace detailed models for final design and analysis, but rather to enable rapid design space exploration and optimization in the early stages of design.
     Since the values without scale factors are of the correct order of magnitude and the trends are reasonable, the use of scale factors to resolve discrepancies in the force, power, and mass models is deemed acceptable for the purposes of this study.
 \else
     MDOcean reproduces the dynamics of an established time-domain solver within a few percent under matched modeling assumptions and within single-digit-percent \gls{acr-jpd}-weighted annual average power under realistic conditions, despite worst-case per-sea-state errors that can be larger due to drag and inter-body phase sensitivity in the 2-\gls{acr-dof} model.
     Three scale factors are used to tune force, power, and mass outputs across disciplines for consistency with the reference model report.
-    The \resultsAOR[simRuntime] runtime is 1-3 orders of magnitude faster than established software, enabling multidisciplinary optimization workflows that would otherwise be prohibitive.
+    The \resultsAOR[simRuntime] runtime is
+    \ckvalue{pubs/applied-ocean-research-model/numbers.json}{runtimeMultiplierLowLog10}-\ckvalue{pubs/applied-ocean-research-model/numbers.json}{runtimeMultiplierHighLog10}
+    orders of magnitude faster than established software, enabling multidisciplinary optimization workflows that would otherwise be prohibitive.
     The model is intended to support rapid design-space exploration in early design, not to replace detailed \gls{acr-fem} or \gls{acr-bem} simulations for final analysis.
     Accuracy may degrade for geometries far from the reference design; users should validate against detailed models before drawing conclusions about previously-unexplored regions of the design space.
 \fi
