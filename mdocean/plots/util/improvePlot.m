@@ -128,4 +128,12 @@ function [] = improvePlot()
         end
     end
 
+    % Change font of text boxes
+    h = findobj(hFig,'type','text');
+    for k = 1:length(h)
+        set(h(k), 'FontName', font_name);
+    end
+
+    fontname(hFig, font_name) % change font of all text
+
 end
