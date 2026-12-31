@@ -71,7 +71,7 @@ simu.explorer = 'off';                   % Turn SimMechanics Explorer (on/off)
 simu.startTime = 0;                     % Simulation Start Time [s]
 simu.rampTime = 100;                    % Wave Ramp Time [s]
 if p.C_d_spar == 0 && p.C_d_float == 0 && strcmp(p.control_type,'reactive')
-    simu.endTime = 600;                     % Simulation End Time [s]
+    simu.endTime = 400;                     % Simulation End Time [s]
 else
     simu.endTime = 200;                     % Simulation End Time [s]
 end
