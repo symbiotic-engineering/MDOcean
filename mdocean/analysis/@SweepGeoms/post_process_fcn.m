@@ -281,7 +281,7 @@ function [fig,ax] = make_pareto_fig(x_to_max, y_to_min, color_pareto, size_var_p
         idx_marker = strcmp(marker_pareto, uq_markers{i});
         h_scatter = scatter(ax, x_to_max(idx_marker), y_to_min(idx_marker), ...
                 size_mult * size_var_pareto(idx_marker), ...
-                color_pareto(idx_marker,:), uq_markers{i})
+                color_pareto(idx_marker,:), uq_markers{i});
         h_scatter.Annotation.LegendInformation.IconDisplayStyle = 'off';
         hold on
     end
