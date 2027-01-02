@@ -1,4 +1,4 @@
-FROM minlag/mermaid-cli:latest
+FROM minlag/mermaid-cli:12.0.0
 
 USER root
 RUN apk add --no-cache fontconfig
