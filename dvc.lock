@@ -4110,7 +4110,8 @@ stages:
   aor-results-to-latex:
     cmd: calkit latex from-json pubs/applied-ocean-research-model/numbers.json 
       results/Parameters/end.json results/RunSingleFigFunc/end.json 
-      results/Runtime/end.json results/PtoSweep/end.json results/Wecsim/end.json
+      results/Runtime/end.json results/SweepGeoms/end.json 
+      results/PtoSweep/end.json results/Wecsim/end.json 
       .calkit/local/file-parts/calkit.yaml/reference-values/mccabe_wec_2025.json
       --output pubs/applied-ocean-research-model/numeric-results.tex --command 
       resultsAOR --format-base64 nominalLCOE=e25vbWluYWxMQ09FOi4yZn0gJC9rV2g= 
@@ -4119,7 +4120,9 @@ stages:
       --format "heaveForceNominal={heaveForceNominal/1e6:.0f} MN" --format 
       "simRuntime={simRuntime*1000:.0f} ms" --format 
       "MEEMRuntime={pctRuntimeMEEM/100*simRuntime*1000:.0f} ms" --format 
-      "simRuntimeOld={simRuntimeOldSeconds*1000:.0f} ms" --format 
+      "meemSweepTime={geom_sweep_analysis_time/60:.0f} minutes" --format 
+      "meemSweepTimePerCombo={geom_sweep_analysis_time/n_combos*1000:.0f} ms" 
+      --format "simRuntimeOld={simRuntimeOldSeconds*1000:.0f} ms" --format 
       "multiplierOldRuntime={simRuntime/simRuntimeOldSeconds:.0f}" --format 
       "pctRuntimeMEEM={pctRuntimeMEEM:.0f}%" --format 
       "pctRuntimeDynamics={pctRuntimeDynamics:.0f}%" --format 
@@ -4135,6 +4138,7 @@ stages:
       ptoSweepMinLCOE_cost=e3B0b1N3ZWVwTWluTENPRV9jb3N0LzFlNjouMmZ9ICRN 
       --format-base64 
       ptoSweepMinLCOE_LCOE=e3B0b1N3ZWVwTWluTENPRV9MQ09FOi4yZn0gJC9rV2g= --format
+      "meemSweepSize={n_combos:,}" --format 
       "maxWavePeriodLowpass={3*2*3.14159/cutoffFrequency:.1f} s"
     deps:
     - path: 
@@ -4144,33 +4148,37 @@ stages:
       size: 29
     - path: pubs/applied-ocean-research-model/numbers.json
       hash: md5
-      md5: cb2817e47274e7c71be8902b7f0607dd
-      size: 331
+      md5: 84a3b92fe8f09ddb6105f1cda5ece467
+      size: 356
     - path: results/Parameters/end.json
       hash: md5
       md5: e2164232cc6390a47bb1e4f1d987409c
       size: 142
     - path: results/PtoSweep/end.json
       hash: md5
-      md5: 598f12f70e377e606ff5bf334d80c877
-      size: 273
+      md5: 17c430b9344d5088daeebc2fef502572
+      size: 274
     - path: results/RunSingleFigFunc/end.json
       hash: md5
-      md5: 487c6fc742cc523abd1a0ebb030cc0da
-      size: 331
+      md5: eec0dcc1af9ace87467e3de75ea55f62
+      size: 332
     - path: results/Runtime/end.json
       hash: md5
       md5: be92d50cd20e6afdad79fbb683135e1b
       size: 214
+    - path: results/SweepGeoms/end.json
+      hash: md5
+      md5: bb8e57f5e817bd34598efeda7f88016c
+      size: 163
     - path: results/Wecsim/end.json
       hash: md5
-      md5: ecf29c236e41bd9df47b83ffa01331cc
-      size: 1448
+      md5: 7d812dd05b1ee1f9e06a8f8c81350832
+      size: 1494
     outs:
     - path: pubs/applied-ocean-research-model/numeric-results.tex
       hash: md5
-      md5: 7cb9419f67a071649e8556f07d2a4095
-      size: 18892
+      md5: 7d727323a951e08be40cace8d9b8bc75
+      size: 21677
   build-AOR-paper:
     cmd: calkit latex build -e tex --no-check -r 
       pubs/applied-ocean-research-model/.latexmkrc 
@@ -4201,8 +4209,8 @@ stages:
       size: 1146
     - path: pubs/applied-ocean-research-model/_calkit/values.tex
       hash: md5
-      md5: d61ecc60723d77faa7f40c1f9a81a6f3
-      size: 1176
+      md5: 776a22e2802acbf8b8fb407d75119494
+      size: 1258
     - path: pubs/applied-ocean-research-model/appendices.tex
       hash: md5
       md5: 2457b0cd90f944966e36fffd5f650b99
@@ -4233,13 +4241,13 @@ stages:
       size: 28896
     - path: pubs/applied-ocean-research-model/figs/from-matlab
       hash: md5
-      md5: 448ec964d7a1bb34537c1d35b32ac55b.dir
-      size: 12830146
+      md5: 32e9534409bf0e00d24710f7f4f5325b.dir
+      size: 8807782
       nfiles: 60
     - path: pubs/applied-ocean-research-model/figs/from-matlab/
       hash: md5
-      md5: 448ec964d7a1bb34537c1d35b32ac55b.dir
-      size: 12830146
+      md5: 32e9534409bf0e00d24710f7f4f5325b.dir
+      size: 8807782
       nfiles: 60
     - path: pubs/applied-ocean-research-model/figs/manual
       hash: md5
@@ -4275,21 +4283,21 @@ stages:
       size: 356
     - path: pubs/applied-ocean-research-model/numeric-results.tex
       hash: md5
-      md5: 7cb9419f67a071649e8556f07d2a4095
-      size: 18892
+      md5: 7d727323a951e08be40cace8d9b8bc75
+      size: 21677
     - path: pubs/applied-ocean-research-model/references.bib
       hash: md5
       md5: 6094ee325e9e00334598587bb220ca01
       size: 544369
     - path: pubs/applied-ocean-research-model/sections/
       hash: md5
-      md5: 94160863c043648abc91b8e00e92a523.dir
-      size: 495712
+      md5: 3d4b68adf0a38dfce90fda7e70a145b8.dir
+      size: 495711
       nfiles: 17
     - path: pubs/applied-ocean-research-model/shared-pkg.tex
       hash: md5
-      md5: 97b4826e8bb9ee92317377922d100d2c
-      size: 5883
+      md5: ed5440216afadddeb5c1b4df643e522f
+      size: 5919
     - path: pubs/applied-ocean-research-model/stars-cc-by-sa.tex
       hash: md5
       md5: 378d8f198d1909dfd5021d8c8d445467
@@ -4309,26 +4317,25 @@ stages:
       size: 47709
     - path: results/SweepGeoms/end.json
       hash: md5
-      md5: 93cdd2890c835f1cd5b91834c6047e4c
-      size: 157
+      md5: bb8e57f5e817bd34598efeda7f88016c
+      size: 163
     - path: results/Wecsim/end.json
       hash: md5
-      md5: 34395b8b4b32b30386410f53152ec411
-      size: 1132
+      md5: 7d812dd05b1ee1f9e06a8f8c81350832
+      size: 1494
     outs:
     - path: pubs/applied-ocean-research-model/aux/
       hash: md5
-      md5: 8f1b5741a3417c4dfe4fd6faa910969e.dir
-      size: 1673255
+      md5: 94ee14e339c4199330947c5582ede583.dir
+      size: 1673815
       nfiles: 393
     - path: pubs/applied-ocean-research-model/main.pdf
       hash: md5
-      md5: d65238eafd9c4678c51a313698edab36
-      size: 13573371
+      md5: 14115bb09a02beca11dd685be99f34cc
+      size: 9552303
   build-AOR-paper-diff-aor-submitted:
-    cmd: calkit latex diff -e tex --no-check --from aor-submitted --to HEAD 
-      --revision-key ecd622a0fa34..522308fb4033 -r 
-      pubs/applied-ocean-research-model/.latexmkrc --input 
+    cmd: calkit latex diff -e tex --no-check --from aor-submitted --revision-key
+      e691a3cdeb8a -r pubs/applied-ocean-research-model/.latexmkrc --input 
       pubs/applied-ocean-research-model/sections/ --input 
       pubs/applied-ocean-research-model/figs/from-matlab/ --input 
       pubs/applied-ocean-research-model/figs/manual/ --input 
@@ -4343,22 +4350,57 @@ stages:
       pubs/applied-ocean-research-model/cas-dc.cls --input 
       pubs/applied-ocean-research-model/cas-common.sty --input 
       pubs/applied-ocean-research-model/stars-cc-by-sa.tex --input 
-      pubs/applied-ocean-research-model/glossary/ --output-dir 
+      pubs/applied-ocean-research-model/glossary/ --input 
+      pubs/applied-ocean-research-model/figs/from-matlab --input 
+      pubs/applied-ocean-research-model/numbers.json --input 
+      pubs/applied-ocean-research-model/figs/manual --input 
+      results/SweepGeoms/end.json --input results/Wecsim/end.json --input 
+      mdocean/__version__.toml --input 
+      pubs/applied-ocean-research-model/appendices.tex --input 
+      pubs/applied-ocean-research-model/content.tex --input 
+      pubs/applied-ocean-research-model/figure-widths.tex --input 
+      pubs/applied-ocean-research-model/table-column-specs.tex --output-dir 
       .calkit/latex-diffs/aor-submitted 
       pubs/applied-ocean-research-model/main.tex
     deps:
     - path: .calkit/env-locks/tex
       hash: md5
-      md5: 1baad93bd0a9cc150be103fe351d3c79.dir
+      md5: 72f03b31a33ecf030bb7b6fb7f244d72.dir
       size: 2136
       nfiles: 2
+    - path: 
+        .calkit/local/file-parts/calkit.yaml/reference-values/mccabe_wec_2025.json
+      hash: md5
+      md5: d5fd66da742aeb8fc7614322be967536
+      size: 29
+    - path: 
+        .calkit/local/file-parts/calkit.yaml/reference-values/trueworthy_wave_2020.json
+      hash: md5
+      md5: ab1eaa36969ab7f72d45ec0fca5f4829
+      size: 75
+    - path: mdocean/__version__.toml
+      hash: md5
+      md5: 59d0361a2702431d9aff1fe774474dd9
+      size: 22
     - path: pubs/applied-ocean-research-model/.latexmkrc
       hash: md5
       md5: b929f922205382057613f24887ca40c6
       size: 1146
+    - path: pubs/applied-ocean-research-model/_calkit/values.tex
+      hash: md5
+      md5: 776a22e2802acbf8b8fb407d75119494
+      size: 1258
+    - path: pubs/applied-ocean-research-model/appendices.tex
+      hash: md5
+      md5: 2457b0cd90f944966e36fffd5f650b99
+      size: 68
+    - path: pubs/applied-ocean-research-model/calkit.sty
+      hash: md5
+      md5: 911e67a5dd86bd69226395f651ae1ce5
+      size: 25404
     - path: pubs/applied-ocean-research-model/cas-common.sty
       hash: md5
-      md5: 33ec0c91fd7e02fb9b10c2abe8498293
+      md5: 00242fc4952e03b29bc3a5df9464e1bf
       size: 76688
     - path: pubs/applied-ocean-research-model/cas-dc.cls
       hash: md5
@@ -4366,17 +4408,31 @@ stages:
       size: 4428
     - path: pubs/applied-ocean-research-model/commands-aor.tex
       hash: md5
-      md5: be20a136e9803a038193df7039c2eb84
-      size: 1258
+      md5: c86a58b17789706fef20e2c062320575
+      size: 975
+    - path: pubs/applied-ocean-research-model/content.tex
+      hash: md5
+      md5: 6ebaed4407d8da81a258c19f51e4bbc1
+      size: 6123
     - path: pubs/applied-ocean-research-model/elsarticle-num-names.bst
       hash: md5
       md5: b24eb82d1afd0a3fa7d82c6efbe1f559
       size: 28896
+    - path: pubs/applied-ocean-research-model/figs/from-matlab
+      hash: md5
+      md5: 32e9534409bf0e00d24710f7f4f5325b.dir
+      size: 8807782
+      nfiles: 60
     - path: pubs/applied-ocean-research-model/figs/from-matlab/
       hash: md5
-      md5: 9a7ad34975959020c1964a76e706a3f5.dir
-      size: 7345256
+      md5: 32e9534409bf0e00d24710f7f4f5325b.dir
+      size: 8807782
       nfiles: 60
+    - path: pubs/applied-ocean-research-model/figs/manual
+      hash: md5
+      md5: f694732c6fc628d1af03704b3fb76756.dir
+      size: 365432
+      nfiles: 4
     - path: pubs/applied-ocean-research-model/figs/manual/
       hash: md5
       md5: f694732c6fc628d1af03704b3fb76756.dir
@@ -4387,36 +4443,48 @@ stages:
       md5: 0b455113aed924840efbdb36b8a15844.dir
       size: 91516
       nfiles: 9
+    - path: pubs/applied-ocean-research-model/figure-widths.tex
+      hash: md5
+      md5: 1f17bb2c22685c70069cd385456c0b99
+      size: 9061
     - path: pubs/applied-ocean-research-model/glossary/
       hash: md5
-      md5: b3f74508c0dfa352c9428048731a07f5.dir
-      size: 91819
+      md5: be3fb31541dcab624d595657c67cbd47.dir
+      size: 102541
       nfiles: 7
     - path: pubs/applied-ocean-research-model/main.tex
       hash: md5
-      md5: f7c38aeb7407a61964d14a68f6957391
-      size: 16852
+      md5: 62d26f29aada30c41c341c330115c7fa
+      size: 14069
+    - path: pubs/applied-ocean-research-model/numbers.json
+      hash: md5
+      md5: 84a3b92fe8f09ddb6105f1cda5ece467
+      size: 356
     - path: pubs/applied-ocean-research-model/numeric-results.tex
       hash: md5
-      md5: 782e3e97ac73a9bb669a7fc8e2f4095c
-      size: 18298
+      md5: 7d727323a951e08be40cace8d9b8bc75
+      size: 21677
     - path: pubs/applied-ocean-research-model/references.bib
       hash: md5
-      md5: 64b6330983ee628b4b8012622df5161c
-      size: 541316
+      md5: 6094ee325e9e00334598587bb220ca01
+      size: 544369
     - path: pubs/applied-ocean-research-model/sections/
       hash: md5
-      md5: 534e562e92d05bddd5ba5e085a010f58.dir
-      size: 491189
+      md5: 3d4b68adf0a38dfce90fda7e70a145b8.dir
+      size: 495711
       nfiles: 17
     - path: pubs/applied-ocean-research-model/shared-pkg.tex
       hash: md5
-      md5: 533c712f55174572fbe6ef765752a162
-      size: 5286
+      md5: ed5440216afadddeb5c1b4df643e522f
+      size: 5919
     - path: pubs/applied-ocean-research-model/stars-cc-by-sa.tex
       hash: md5
       md5: 378d8f198d1909dfd5021d8c8d445467
       size: 664
+    - path: pubs/applied-ocean-research-model/table-column-specs.tex
+      hash: md5
+      md5: 78ef8fe93270cf75650bbb458b8bfac8
+      size: 4697
     - path: pubs/applied-ocean-research-model/tables/
       hash: md5
       md5: b6e0efc77eb330f15f637f9361f510bc.dir
@@ -4426,12 +4494,20 @@ stages:
       hash: md5
       md5: 2b239e27c2b3fe0e1ff79c16314db608
       size: 47709
+    - path: results/SweepGeoms/end.json
+      hash: md5
+      md5: bb8e57f5e817bd34598efeda7f88016c
+      size: 163
+    - path: results/Wecsim/end.json
+      hash: md5
+      md5: 7d812dd05b1ee1f9e06a8f8c81350832
+      size: 1494
     outs:
     - path: 
         .calkit/latex-diffs/aor-submitted/pubs/applied-ocean-research-model/main.pdf
       hash: md5
-      md5: ae26c24a68a1382f0145e00eeda6c18f
-      size: 11748296
+      md5: 5a901a690a9d622ebb51f6bb00bc3c30
+      size: 14822350
   build-AOR-paper-diff-c767dee:
     cmd: calkit latex diff -e tex --no-check --from c767dee --to HEAD 
       --revision-key cbc2dad0c474..96baee73799c -r 
@@ -5652,9 +5728,9 @@ stages:
       size: 2084
     - path: mdocean/plots/non_matlab_figs/pdf/
       hash: md5
-      md5: 7b1a6e0a1127f179f93e041e3e2c2b77.dir
-      size: 4139186
-      nfiles: 38
+      md5: fabacea7db0bab78c61decea85fea786.dir
+      size: 4174374
+      nfiles: 39
     - path: results/Cost/
       hash: md5
       md5: 19db399d02afa356735265f9633157a8.dir
@@ -5662,99 +5738,99 @@ stages:
       nfiles: 4
     - path: results/DampingPlateStructures/
       hash: md5
-      md5: cf91581ad7b784efa7f8aa21c4fc084c.dir
-      size: 382032
+      md5: 79dce05d21abd63b86fac6fc3818f826.dir
+      size: 382034
       nfiles: 16
     - path: results/DescFcns/
       hash: md5
-      md5: 594bb46b9073ed64081234a9c6f67cb2.dir
-      size: 455441
-      nfiles: 16
+      md5: f7151d37b38f0f6e8caebb6986a67ff1.dir
+      size: 441363
+      nfiles: 15
     - path: results/DesignSpaceExploration/
       hash: md5
-      md5: e830e14818124ce1f10d4ca965d46005.dir
+      md5: 3001292ccff42b87345c8e0e2d1665bd.dir
       size: 309877
       nfiles: 8
     - path: results/DragIntegral/
       hash: md5
-      md5: 2af957ab857b12abe51cb023a2dbe56f.dir
-      size: 14486553
-      nfiles: 19
+      md5: 0611b6b78ac9a1ddeb1b86ea21d9d3bf.dir
+      size: 14372346
+      nfiles: 17
     - path: results/FitOlaya/
       hash: md5
-      md5: 6fecdf1651cdfc899df0c714276de494.dir
-      size: 13382860
-      nfiles: 160
+      md5: 255a54c9554985d7376bb3765a1dd81c.dir
+      size: 12000779
+      nfiles: 109
     - path: results/ForceSaturationFigFunc/
       hash: md5
-      md5: ff0858779360cc754695a43855430d10.dir
-      size: 186288
-      nfiles: 12
+      md5: be2ffe6c885dc21f257f87e094963387.dir
+      size: 284580
+      nfiles: 11
     - path: results/HydroCoeffFigFunc/
       hash: md5
-      md5: 036515e7030e81802f5862375ecaf140.dir
-      size: 333189
-      nfiles: 8
+      md5: e0dcc86dc34470fadcbea88ba6fc23a3.dir
+      size: 318471
+      nfiles: 7
     - path: results/Meem/
       hash: md5
-      md5: 7e2c57e7f9bcaf1cd53f071070ad8f03.dir
-      size: 1200601
-      nfiles: 29
+      md5: 14bf01c11ec999fa09c9a92e2fd86c5b.dir
+      size: 1345690
+      nfiles: 28
     - path: results/PtoSweep/
       hash: md5
-      md5: db32dd696017a88e1c205bf49dbf94ad.dir
-      size: 448085
-      nfiles: 10
+      md5: a4d19d1189005a051ea7a829e0e5edec.dir
+      size: 782227
+      nfiles: 9
     - path: results/QPCircles/
       hash: md5
-      md5: af6a892ef6cac0236310bc9bae070dc2.dir
+      md5: 77f460d2abfedb75608d0319d5a9f35f.dir
       size: 330916
       nfiles: 8
     - path: results/ReadNonMatlabFigs/
       hash: md5
-      md5: cc68ce389bbf1dcf217439c411649a26.dir
-      size: 4699780
+      md5: 79fbeb3415176b7f2802fcd269927e2e.dir
+      size: 4345264
       nfiles: 30
     - path: results/RunSingleFigFunc/
       hash: md5
-      md5: c9772510cf6854acc0c11a87b749e2c5.dir
-      size: 33209592
-      nfiles: 42
+      md5: 13b89e352e175fde11b2078f858e7e6d.dir
+      size: 33449621
+      nfiles: 34
     - path: results/Runtime/
       hash: md5
-      md5: c8866ea08f0c240342096aecf6cd9a71.dir
-      size: 33180122
-      nfiles: 16
+      md5: 7ef6721e747230594f59fd8130474622.dir
+      size: 33177271
+      nfiles: 15
     - path: results/Slamming/
       hash: md5
-      md5: ecc98abc960b8f69943a4c638e833fb5.dir
-      size: 2178967
+      md5: 5630c7039f2beaca659022cd71627432.dir
+      size: 2196054
       nfiles: 8
     - path: results/SparHydro/
       hash: md5
-      md5: a03d8aa93c2a5ae9e91b175f7582bfd5.dir
-      size: 82310
-      nfiles: 8
+      md5: 38295b60e0f5333638eb2162326c7201.dir
+      size: 68537
+      nfiles: 7
     - path: results/SweepGeoms/
       hash: md5
-      md5: 6f34db673d087901e2eb97203fd02308.dir
-      size: 359306486
-      nfiles: 37
+      md5: 1074bc93ee56ec890614c1a825ccfc1d.dir
+      size: 207962168
+      nfiles: 33
     - path: results/Validation/
       hash: md5
-      md5: 3666c7535e8ab5ade21bae5754c72921.dir
-      size: 577121
+      md5: a7943873c66939657cc478aac930d9c9.dir
+      size: 688453
       nfiles: 10
     - path: results/Wecsim/
       hash: md5
-      md5: 4bfd7318253919ac8079cd811a7213fe.dir
-      size: 482064985
-      nfiles: 587
+      md5: e61be33fa8f8c2fd68202fefa47e9444.dir
+      size: 491827916
+      nfiles: 413
     outs:
     - path: pubs/applied-ocean-research-model/figs/from-matlab/
       hash: md5
-      md5: 448ec964d7a1bb34537c1d35b32ac55b.dir
-      size: 12830146
+      md5: 32e9534409bf0e00d24710f7f4f5325b.dir
+      size: 8807782
       nfiles: 60
     - path: pubs/applied-ocean-research-model/tables/from-matlab/
       hash: md5
@@ -9577,15 +9653,15 @@ stages:
       size: 668
     - path: pubs/applied-ocean-research-model/figs/
       hash: md5
-      md5: 440d9f2d0b069890e7d48be9e11d09e6.dir
-      size: 13287219
+      md5: e5f7aa11f61c23d557c0aeb11f79dd0d.dir
+      size: 9264855
       nfiles: 75
     outs:
     - path: 
         .calkit/notebooks/executed/pubs/applied-ocean-research-model/view_figs.ipynb
       hash: md5
-      md5: 01ee64d830aaccbfd8dffa2e9cf6af07
-      size: 4273620
+      md5: 5e695bfb306f3cedee971a4816f1433a
+      size: 3800548
   view-re-figs:
     cmd: calkit nb execute --environment pubs --no-check 
       "pubs/renewable-energy-mdo/view_figs.ipynb"
@@ -13575,13 +13651,13 @@ stages:
     deps:
     - path: .calkit/env-locks/tex
       hash: md5
-      md5: 1baad93bd0a9cc150be103fe351d3c79.dir
+      md5: 72f03b31a33ecf030bb7b6fb7f244d72.dir
       size: 2136
       nfiles: 2
     - path: pubs/applied-ocean-research-model/aux/main.aux
       hash: md5
-      md5: 00b0e30bb3e8312757d822a4f424858c
-      size: 21502
+      md5: c7c756f66d3356d424ed57bd27484c00
+      size: 26734
     - path: pubs/applied-ocean-research-model/reviewer_response.tex
       hash: md5
       md5: d0c0d4ba27f70b8ac1770c981a5d9c6e
@@ -13589,8 +13665,8 @@ stages:
     outs:
     - path: pubs/applied-ocean-research-model/reviewer_response.pdf
       hash: md5
-      md5: d8a910ede9b519e40ed55776dcf78f28
-      size: 288236
+      md5: c36dabd226879df95d6865420af58552
+      size: 288845
   merge-ours:
     cmd: bash --noprofile --norc -c "git fetch origin $UPSTREAM && git merge 
       origin/$UPSTREAM <<< \"o\""
@@ -14222,7 +14298,7 @@ stages:
     deps:
     - path: .calkit/env-locks/mermaid-w-font
       hash: md5
-      md5: 4e4614c32c7ea22353c6710aecf4e9d3.dir
+      md5: 9575b8004cab23867bfc099c2e6864f8.dir
       size: 2099
       nfiles: 1
     - path: 
@@ -14237,19 +14313,19 @@ stages:
     outs:
     - path: mdocean/plots/non_matlab_figs/pdf/mod_freq_domain_ctrl_synthesis.pdf
       hash: md5
-      md5: b925dd5f52e2b23478e4efad0f062ee5
+      md5: fd167c1740ce1dcea8b83f185c3cfde2
       size: 65796
   mermaid-make-pngs@assumptions-no-custom-style:
-    cmd: calkit xenv -n mermaid --no-check -- -i 
+    cmd: calkit xenv -n mermaid-w-font --no-check -- -i 
       mdocean/plots/non_matlab_figs/mermaid/assumptions.mmd -o 
       mdocean/plots/non_matlab_figs/img/assumptions.png --cssFile 
       mdocean/plots/non_matlab_figs/mermaid/no-custom-style.css
     deps:
-    - path: .calkit/env-locks/mermaid
+    - path: .calkit/env-locks/mermaid-w-font
       hash: md5
-      md5: 3543416f8ad347b7acd2813dd520bd54.dir
-      size: 2616
-      nfiles: 2
+      md5: 9575b8004cab23867bfc099c2e6864f8.dir
+      size: 2099
+      nfiles: 1
     - path: mdocean/plots/non_matlab_figs/mermaid/assumptions.mmd
       hash: md5
       md5: 13f96a82a3f8bfc28f1887f16baf4672
@@ -14261,8 +14337,8 @@ stages:
     outs:
     - path: mdocean/plots/non_matlab_figs/img/assumptions.png
       hash: md5
-      md5: 2f631143c7bb87a260a1a398dab0248c
-      size: 38087
+      md5: c61642f434583a1b742b7d5159534da9
+      size: 51030
   mermaid-make-pdfs@assumptions-no-custom-style:
     cmd: calkit xenv -n mermaid-w-font --no-check -- -i 
       mdocean/plots/non_matlab_figs/mermaid/assumptions.mmd -o 
@@ -14271,7 +14347,7 @@ stages:
     deps:
     - path: .calkit/env-locks/mermaid-w-font
       hash: md5
-      md5: 4e4614c32c7ea22353c6710aecf4e9d3.dir
+      md5: 9575b8004cab23867bfc099c2e6864f8.dir
       size: 2099
       nfiles: 1
     - path: mdocean/plots/non_matlab_figs/mermaid/assumptions.mmd
@@ -14285,7 +14361,7 @@ stages:
     outs:
     - path: mdocean/plots/non_matlab_figs/pdf/assumptions.pdf
       hash: md5
-      md5: 6462d741a59195501cbb9605eb7b373d
+      md5: 1e11f9e8e2a22ffc5fc3dca1fe773b15
       size: 100599
   mermaid-make-pdfs@taxonomy-clear-arrowheads:
     cmd: calkit xenv -n mermaid-w-font --no-check -- -i 
@@ -14295,7 +14371,7 @@ stages:
     deps:
     - path: .calkit/env-locks/mermaid-w-font
       hash: md5
-      md5: 4e4614c32c7ea22353c6710aecf4e9d3.dir
+      md5: 9575b8004cab23867bfc099c2e6864f8.dir
       size: 2099
       nfiles: 1
     - path: mdocean/plots/non_matlab_figs/mermaid/clear-arrowheads.css
@@ -14309,7 +14385,7 @@ stages:
     outs:
     - path: mdocean/plots/non_matlab_figs/pdf/taxonomy.pdf
       hash: md5
-      md5: bf6d250b6c7ccc8b02f40a6637ab7dad
+      md5: 3a997c51760af4a2dba4d111366ac1c9
       size: 124070
   mermaid-make-pdfs@mod_freq_domain_ctrl_combined-no-custom-style:
     cmd: calkit xenv -n mermaid-w-font --no-check -- -i 
@@ -14319,7 +14395,7 @@ stages:
     deps:
     - path: .calkit/env-locks/mermaid-w-font
       hash: md5
-      md5: 4e4614c32c7ea22353c6710aecf4e9d3.dir
+      md5: 9575b8004cab23867bfc099c2e6864f8.dir
       size: 2099
       nfiles: 1
     - path: 
@@ -14334,19 +14410,19 @@ stages:
     outs:
     - path: mdocean/plots/non_matlab_figs/pdf/mod_freq_domain_ctrl_combined.pdf
       hash: md5
-      md5: fdd7142e32e7a54fb51ccd8be2378b6b
+      md5: f47b5928b33d006d5bcfa55a1a50d60e
       size: 80497
   mermaid-make-pngs@mod_freq_domain_ctrl_synthesis-no-custom-style:
-    cmd: calkit xenv -n mermaid --no-check -- -i 
+    cmd: calkit xenv -n mermaid-w-font --no-check -- -i 
       mdocean/plots/non_matlab_figs/mermaid/mod_freq_domain_ctrl_synthesis.mmd 
       -o mdocean/plots/non_matlab_figs/img/mod_freq_domain_ctrl_synthesis.png 
       --cssFile mdocean/plots/non_matlab_figs/mermaid/no-custom-style.css
     deps:
-    - path: .calkit/env-locks/mermaid
+    - path: .calkit/env-locks/mermaid-w-font
       hash: md5
-      md5: 3543416f8ad347b7acd2813dd520bd54.dir
-      size: 2616
-      nfiles: 2
+      md5: 9575b8004cab23867bfc099c2e6864f8.dir
+      size: 2099
+      nfiles: 1
     - path: 
         mdocean/plots/non_matlab_figs/mermaid/mod_freq_domain_ctrl_synthesis.mmd
       hash: md5
@@ -14359,19 +14435,19 @@ stages:
     outs:
     - path: mdocean/plots/non_matlab_figs/img/mod_freq_domain_ctrl_synthesis.png
       hash: md5
-      md5: 243637a23216c5d9b6fef244828da346
-      size: 56872
+      md5: 7fbb7a5a97e9b5c3d6a1c88d86511bbe
+      size: 56217
   mermaid-make-pngs@mod_freq_domain_ctrl_combined-no-custom-style:
-    cmd: calkit xenv -n mermaid --no-check -- -i 
+    cmd: calkit xenv -n mermaid-w-font --no-check -- -i 
       mdocean/plots/non_matlab_figs/mermaid/mod_freq_domain_ctrl_combined.mmd -o
       mdocean/plots/non_matlab_figs/img/mod_freq_domain_ctrl_combined.png 
       --cssFile mdocean/plots/non_matlab_figs/mermaid/no-custom-style.css
     deps:
-    - path: .calkit/env-locks/mermaid
+    - path: .calkit/env-locks/mermaid-w-font
       hash: md5
-      md5: 3543416f8ad347b7acd2813dd520bd54.dir
-      size: 2616
-      nfiles: 2
+      md5: 9575b8004cab23867bfc099c2e6864f8.dir
+      size: 2099
+      nfiles: 1
     - path: 
         mdocean/plots/non_matlab_figs/mermaid/mod_freq_domain_ctrl_combined.mmd
       hash: md5
@@ -14384,19 +14460,19 @@ stages:
     outs:
     - path: mdocean/plots/non_matlab_figs/img/mod_freq_domain_ctrl_combined.png
       hash: md5
-      md5: 6d4a688bbad521a610fafbe66b88b0ab
-      size: 76138
+      md5: 723c22034384ef54cfde2afa1ef3827a
+      size: 72921
   mermaid-make-pngs@taxonomy-clear-arrowheads:
-    cmd: calkit xenv -n mermaid --no-check -- -i 
+    cmd: calkit xenv -n mermaid-w-font --no-check -- -i 
       mdocean/plots/non_matlab_figs/mermaid/taxonomy.mmd -o 
       mdocean/plots/non_matlab_figs/img/taxonomy.png --cssFile 
       mdocean/plots/non_matlab_figs/mermaid/clear-arrowheads.css
     deps:
-    - path: .calkit/env-locks/mermaid
+    - path: .calkit/env-locks/mermaid-w-font
       hash: md5
-      md5: 3543416f8ad347b7acd2813dd520bd54.dir
-      size: 2616
-      nfiles: 2
+      md5: 9575b8004cab23867bfc099c2e6864f8.dir
+      size: 2099
+      nfiles: 1
     - path: mdocean/plots/non_matlab_figs/mermaid/clear-arrowheads.css
       hash: md5
       md5: 495832e9c6c28d4d638554f2b5814b2a
@@ -14408,19 +14484,19 @@ stages:
     outs:
     - path: mdocean/plots/non_matlab_figs/img/taxonomy.png
       hash: md5
-      md5: c548887bea3f70c04efae64790efa064
-      size: 52717
+      md5: 7d04aa6193601a433d8a7c43253ddf5f
+      size: 39983
   mermaid-make-pngs@mod_freq_domain_ctrl_evaluation-no-custom-style:
-    cmd: calkit xenv -n mermaid --no-check -- -i 
+    cmd: calkit xenv -n mermaid-w-font --no-check -- -i 
       mdocean/plots/non_matlab_figs/mermaid/mod_freq_domain_ctrl_evaluation.mmd 
       -o mdocean/plots/non_matlab_figs/img/mod_freq_domain_ctrl_evaluation.png 
       --cssFile mdocean/plots/non_matlab_figs/mermaid/no-custom-style.css
     deps:
-    - path: .calkit/env-locks/mermaid
+    - path: .calkit/env-locks/mermaid-w-font
       hash: md5
-      md5: 3543416f8ad347b7acd2813dd520bd54.dir
-      size: 2616
-      nfiles: 2
+      md5: 9575b8004cab23867bfc099c2e6864f8.dir
+      size: 2099
+      nfiles: 1
     - path: 
         mdocean/plots/non_matlab_figs/mermaid/mod_freq_domain_ctrl_evaluation.mmd
       hash: md5
@@ -14434,8 +14510,8 @@ stages:
     - path: 
         mdocean/plots/non_matlab_figs/img/mod_freq_domain_ctrl_evaluation.png
       hash: md5
-      md5: 943d2d474c89c98587a34bd054bcb1be
-      size: 55921
+      md5: 133fa47eb3219557c24df50e26277636
+      size: 54258
   mermaid-make-pdfs@mod_freq_domain_ctrl_evaluation-no-custom-style:
     cmd: calkit xenv -n mermaid-w-font --no-check -- -i 
       mdocean/plots/non_matlab_figs/mermaid/mod_freq_domain_ctrl_evaluation.mmd 
@@ -14444,7 +14520,7 @@ stages:
     deps:
     - path: .calkit/env-locks/mermaid-w-font
       hash: md5
-      md5: 4e4614c32c7ea22353c6710aecf4e9d3.dir
+      md5: 9575b8004cab23867bfc099c2e6864f8.dir
       size: 2099
       nfiles: 1
     - path: 
@@ -14460,7 +14536,7 @@ stages:
     - path: 
         mdocean/plots/non_matlab_figs/pdf/mod_freq_domain_ctrl_evaluation.pdf
       hash: md5
-      md5: f8cc0391b014b9ad11ed046cc663c6be
+      md5: e5afe86e6f4b0fc215f8969261d67b20
       size: 63967
   test-charis:
     cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path(); 
@@ -14645,13 +14721,13 @@ stages:
       nfiles: 2
     - path: results/Wecsim/wecsim_wcsm_multi__histogram.svg
       hash: md5
-      md5: c0cbb2454242d58a6b76c83723246363
-      size: 312669
+      md5: c07367e2f1b3c564e29bcd8ae07c399e
+      size: 422554
     outs:
     - path: results/Wecsim/wecsim_wcsm_multi__histogram.pdf
       hash: md5
-      md5: c4a1f39d4db71036a7af3d9144b9ae2e
-      size: 128766
+      md5: 2b9fc48a2c9b55f707baebb6a8398d18
+      size: 166652
   svg2pdf-figs@Runtime/sim_runtime:
     cmd: calkit export inkscape "results/Runtime/sim_runtime.svg" -o 
       "results/Runtime/sim_runtime.pdf" --env inkscape
@@ -15003,14 +15079,14 @@ stages:
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__power_mech_unsat.svg
       hash: md5
-      md5: 0e49d86044515afced3e665bd307fd41
-      size: 72026
+      md5: 1f9c727ba78c9f72b578d8d32cc355e2
+      size: 274292
     outs:
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__power_mech_unsat.pdf
       hash: md5
-      md5: a8486d1474f74d709e7c73f40599a91a
-      size: 17488
+      md5: 06523a4e458e4655e9185f6ac4ce0790
+      size: 104837
   svg2pdf-figs@Wecsim/wecsim_wcsm_multi_drag_on_meem_off__float_drag_force_fund:
     cmd: calkit export inkscape 
       "results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__float_drag_force_fund.svg"
@@ -15026,14 +15102,14 @@ stages:
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__float_drag_force_fund.svg
       hash: md5
-      md5: e33c0d73734f2f6f5bab533101cad53a
-      size: 124986
+      md5: be2974f0c12b762d674dc34a2714c5b2
+      size: 142053
     outs:
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__float_drag_force_fund.pdf
       hash: md5
-      md5: 639482bdbf5ca3f9b513066406e19603
-      size: 41490
+      md5: 609177a53124c034061f3d4daef91707
+      size: 48556
   svg2pdf-figs@Wecsim/position_THD_contour:
     cmd: calkit export inkscape "results/Wecsim/position_THD_contour.svg" -o 
       "results/Wecsim/position_THD_contour.pdf" --env inkscape
@@ -15045,13 +15121,13 @@ stages:
       nfiles: 2
     - path: results/Wecsim/position_THD_contour.svg
       hash: md5
-      md5: 35695f5b9881d17e5d508ea2b384d228
-      size: 182821
+      md5: e25190e769c87dceec4de885c2c3ffdd
+      size: 206582
     outs:
     - path: results/Wecsim/position_THD_contour.pdf
       hash: md5
-      md5: e4bbc73deb2736d37aebe83c3b806633
-      size: 73206
+      md5: 86b818342842677516c5b975644babdb
+      size: 92609
   svg2pdf-figs@Wecsim/drag_force_desc_fcn:
     cmd: calkit export inkscape "results/Wecsim/drag_force_desc_fcn.svg" -o 
       "results/Wecsim/drag_force_desc_fcn.pdf" --env inkscape
@@ -15063,13 +15139,13 @@ stages:
       nfiles: 2
     - path: results/Wecsim/drag_force_desc_fcn.svg
       hash: md5
-      md5: 12c739bc3e0bc7df8dc6f776589cc026
-      size: 376178
+      md5: 80ddda2faa628fb2f3d5c2c19f636047
+      size: 434348
     outs:
     - path: results/Wecsim/drag_force_desc_fcn.pdf
       hash: md5
-      md5: 4e7d545dd90bce3b19e947a0d283a82b
-      size: 92796
+      md5: 5ca49a53b1a2810541d582b3c8abecf5
+      size: 150507
   svg2pdf-figs@Wecsim/wecsim_rpt_multi_drag_on_meem_on__power_mech_unsat:
     cmd: calkit export inkscape 
       "results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__power_mech_unsat.svg" -o
@@ -15084,14 +15160,14 @@ stages:
     - path: 
         results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__power_mech_unsat.svg
       hash: md5
-      md5: e4e257966b95fa94c441f57db7d971be
-      size: 145205
+      md5: 45b95b2178d963fa87ba915a9bf290ca
+      size: 164349
     outs:
     - path: 
         results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__power_mech_unsat.pdf
       hash: md5
-      md5: ab793475f81df268f0c26656cd3a206e
-      size: 28072
+      md5: 606df61387275d4d194278697c6cc2c4
+      size: 31511
   svg2pdf-figs@Validation/cost_vs_N_WEC:
     cmd: calkit export inkscape "results/Validation/cost_vs_N_WEC.svg" -o 
       "results/Validation/cost_vs_N_WEC.pdf" --env inkscape
@@ -15216,14 +15292,14 @@ stages:
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__power_mech_unsat.svg
       hash: md5
-      md5: 3cd4076ca41f37248271d37f77ed6890
-      size: 74905
+      md5: ffffba4ea74fea768fbbd18e0c53b536
+      size: 80595
     outs:
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__power_mech_unsat.pdf
       hash: md5
-      md5: 7982b13555091aaf4f40987255e619e7
-      size: 17753
+      md5: 363befd85e58208316f00cdd49fa5f60
+      size: 19089
   svg2pdf-figs@Wecsim/wecsim_wcsm_multi_drag_off_meem_on__power_mech_unsat:
     cmd: calkit export inkscape 
       "results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__power_mech_unsat.svg" 
@@ -15239,14 +15315,14 @@ stages:
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__power_mech_unsat.svg
       hash: md5
-      md5: 7d99dd3f0627b94d928e5f30b674f539
-      size: 84065
+      md5: 8c68df6a2dfd5f2fe404964d9e4a99bb
+      size: 268667
     outs:
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__power_mech_unsat.pdf
       hash: md5
-      md5: e0e4ae64a8b46d3ac2ccf36ab2fea99a
-      size: 19226
+      md5: e13d9d0577d2807687dc3718be60fbfa
+      size: 96372
   svg2pdf-figs@Wecsim/wecsim_wcsm_multi_drag_on_meem_on__power_mech_unsat:
     cmd: calkit export inkscape 
       "results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__power_mech_unsat.svg" 
@@ -15262,14 +15338,14 @@ stages:
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__power_mech_unsat.svg
       hash: md5
-      md5: 2ddb7cf3cb48df68bc72ff624543c9f7
-      size: 72236
+      md5: e1371526ff3edcb7526542abe445d4e9
+      size: 100355
     outs:
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__power_mech_unsat.pdf
       hash: md5
-      md5: 11eab936e13c17feee8a9689de339299
-      size: 17541
+      md5: 4abb860453e340413b1398188d1a78ad
+      size: 22366
   svg2pdf-figs@Wecsim/wecsim_wcsm_multi_drag_on_meem_off__spar_drag_force_fund:
     cmd: calkit export inkscape 
       "results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__spar_drag_force_fund.svg"
@@ -15285,14 +15361,14 @@ stages:
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__spar_drag_force_fund.svg
       hash: md5
-      md5: 6f98d6db6ea91bcd16e998e732b5b3ac
-      size: 129912
+      md5: 684a43b1953d538c740a0dba1b734df7
+      size: 160788
     outs:
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__spar_drag_force_fund.pdf
       hash: md5
-      md5: 375fe27c827bc32bf8266bf825c3c8dc
-      size: 42449
+      md5: cf05980a74a0b4ccd883b449aab20407
+      size: 54169
   svg2pdf-figs@Wecsim/wecsim_wcsm_multi_drag_on_meem_off__spar_drag_force_phase:
     cmd: calkit export inkscape 
       "results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__spar_drag_force_phase.svg"
@@ -15308,14 +15384,14 @@ stages:
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__spar_drag_force_phase.svg
       hash: md5
-      md5: a3ca458488ca41a45410d6f15d8e4ea5
-      size: 75206
+      md5: a229577a45d66af06f5c6caa2e84f37c
+      size: 118609
     outs:
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__spar_drag_force_phase.pdf
       hash: md5
-      md5: f8a1dd4a03b9fe4e0f2cf59adef1d418
-      size: 18014
+      md5: f41efd91fc69925b829732efbb38ca1d
+      size: 25181
   svg2pdf-figs@Wecsim/wecsim_wcsm_multi_drag_on_meem_off__float_drag_force_phase:
     cmd: calkit export inkscape 
       "results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__float_drag_force_phase.svg"
@@ -15331,14 +15407,14 @@ stages:
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__float_drag_force_phase.svg
       hash: md5
-      md5: ddab859779282c94389094f57f875337
-      size: 69597
+      md5: 8207d82389c189bf78db3b956228038e
+      size: 110721
     outs:
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__float_drag_force_phase.pdf
       hash: md5
-      md5: b5b6ad7dc7365a3292815e2100896dbf
-      size: 17362
+      md5: f1042c0014a0b5dcc2720eb45e2af32f
+      size: 23993
   svg2pdf-figs@DampingPlateStructures/damping_plate_deflection:
     cmd: calkit export inkscape 
       "results/DampingPlateStructures/damping_plate_deflection.svg" -o 
@@ -22677,8 +22753,8 @@ stages:
     deps:
     - path: ./mdocean/analysis/@Wecsim/Wecsim.m
       hash: md5
-      md5: d1a4ae59f6766aaf1c03eb6681d27e56
-      size: 5810
+      md5: af361c9c3eed99299f0ca0c1c63630c1
+      size: 5889
     - path: ./mdocean/analysis/@Wecsim/analysis_fcn.m
       hash: md5
       md5: e31038d1af1b95851f5dcd1ec3d2250c
@@ -22921,68 +22997,68 @@ stages:
     outs:
     - path: results/Wecsim/intermed.mat
       hash: md5
-      md5: 07cdea716917267af218564313938ba8
-      size: 94947738
+      md5: 1f4c657610c5a8f45eb28a3ae7db2aad
+      size: 94947228
     - path: 
         results/Wecsim/wecsim_sparcd0_floatcd0_multibody_0_meem_10_geom_wecsim.mat
       hash: md5
-      md5: 51e5d66eddef8167741c68da689a5c9a
-      size: 29623474
+      md5: e907f1adba1358dbcba4ffb4000984a2
+      size: 29664413
     - path: 
         results/Wecsim/wecsim_sparcd0_floatcd0_multibody_0_meem_off_geom_wecsim.mat
       hash: md5
-      md5: 738a38c176fa3eb83b9822568c6bf616
-      size: 29623474
+      md5: b83fd8c5d271f8259b9775f0e2cc47b7
+      size: 29664413
     - path: 
         results/Wecsim/wecsim_sparcd0_floatcd0_multibody_1_meem_10_geom_report.mat
       hash: md5
-      md5: 62c95dd89a76db20bbb18698b68fec7b
-      size: 29624297
+      md5: 30527adb9561464cc5579e3972777434
+      size: 29671336
     - path: 
         results/Wecsim/wecsim_sparcd0_floatcd0_multibody_1_meem_10_geom_wecsim.mat
       hash: md5
-      md5: 8d98474c4b28d80e346286e4f14e34c7
-      size: 29624108
+      md5: dd4abf20f9c69f1d207ac87143083af7
+      size: 29671001
     - path: 
         results/Wecsim/wecsim_sparcd0_floatcd0_multibody_1_meem_off_geom_report.mat
       hash: md5
-      md5: 0d700e2a15810f176d17c7bb3d0e061b
-      size: 29624297
+      md5: 57de7fa2600f7a499525f91c41c6ea55
+      size: 29671336
     - path: 
         results/Wecsim/wecsim_sparcd0_floatcd0_multibody_1_meem_off_geom_wecsim.mat
       hash: md5
-      md5: fc673f699513fb22d182eb5417028b90
-      size: 29624108
+      md5: 8885c62e4b0e9af9430bd21af8590a00
+      size: 29671001
     - path: 
         results/Wecsim/wecsim_sparcd1_floatcd1_multibody_0_meem_10_geom_wecsim.mat
       hash: md5
-      md5: f14b80552642bd1a6a8b4653e47477cf
-      size: 29624390
+      md5: ff6db539541a668eb0da223d05c84059
+      size: 29699046
     - path: 
         results/Wecsim/wecsim_sparcd1_floatcd1_multibody_0_meem_off_geom_wecsim.mat
       hash: md5
-      md5: 2569a432e2f10738bde5150aa0f4816f
-      size: 29624390
+      md5: 6e2d3338fb890fca9413e3f6f2ff3e4c
+      size: 29699046
     - path: 
         results/Wecsim/wecsim_sparcd1_floatcd1_multibody_1_meem_10_geom_report.mat
       hash: md5
-      md5: aec6e917aac018802ff1437649dc6610
-      size: 29625123
+      md5: 2f56313f4d61a8456e8d74c253f4dd94
+      size: 29711311
     - path: 
         results/Wecsim/wecsim_sparcd1_floatcd1_multibody_1_meem_10_geom_wecsim.mat
       hash: md5
-      md5: 850e0ab41abfc09f469d0ba3abae0782
-      size: 29625090
+      md5: 5c7b6678c6e9293d9f5349bf35060f66
+      size: 29710845
     - path: 
         results/Wecsim/wecsim_sparcd1_floatcd1_multibody_1_meem_off_geom_report.mat
       hash: md5
-      md5: 8dbb8704bbce7c5ef0e72ec2906918d5
-      size: 29625123
+      md5: ee640d6f19c747c78a2c6a00069bd2b0
+      size: 29711311
     - path: 
         results/Wecsim/wecsim_sparcd1_floatcd1_multibody_1_meem_off_geom_wecsim.mat
       hash: md5
-      md5: 7f2e23785b4bea906e738f3d6d71c22c
-      size: 29625090
+      md5: b74a32a94ba313a245befb2f373fdc43
+      size: 29710845
   copy-shared-latex:
     cmd: calkit map-paths --file-to-file 
       "pubs/shared/references.bib->pubs/applied-ocean-research-model/references.bib"
@@ -23285,8 +23361,8 @@ stages:
     deps:
     - path: mdocean/analysis/
       hash: md5
-      md5: 990322a337918ca2f0e3f8518dc8ab94.dir
-      size: 253143
+      md5: f422c8b3d1b00c3bc79bb2f48d4fd115.dir
+      size: 253222
       nfiles: 94
     - path: mdocean/inputs/
       hash: md5
@@ -23405,8 +23481,8 @@ stages:
     outs:
     - path: calkit_stages.yaml
       hash: md5
-      md5: 8fe244b1932d99a2a2c15d75e0c7f519
-      size: 264436
+      md5: 11b8692440fbfe9a7833cc3ccc6a43c4
+      size: 264482
   postpro-AllFigCompare:
     cmd: bash --noprofile --norc -c "./mymatlab \"add_mdocean_path(); 
       obj=AllFigCompare; obj.run_all_from_load();\""
@@ -30135,14 +30211,14 @@ stages:
       size: 11816
     - path: mdocean/plots/non_matlab_figs/img/
       hash: md5
-      md5: f700e4d924aeb722357aa115acccb9ff.dir
-      size: 8152586
+      md5: 34a9a495cec8848f36ba9d0ab767d4c4.dir
+      size: 8147260
       nfiles: 42
     - path: mdocean/plots/non_matlab_figs/pdf/
       hash: md5
-      md5: 2dba8efad336c0b0406540dd5011cf5c.dir
-      size: 4255052
-      nfiles: 43
+      md5: fabacea7db0bab78c61decea85fea786.dir
+      size: 4174374
+      nfiles: 39
     - path: results/ReadNonMatlabFigs/intermed.mat
       hash: md5
       md5: dfd50aa614f4eda7bd547b5644e50a35
@@ -30162,7 +30238,7 @@ stages:
       size: 195794
     - path: results/ReadNonMatlabFigs/assumptions.pdf
       hash: md5
-      md5: 6462d741a59195501cbb9605eb7b373d
+      md5: 1e11f9e8e2a22ffc5fc3dca1fe773b15
       size: 100599
     - path: results/ReadNonMatlabFigs/circuit_intrinsic.pdf
       hash: md5
@@ -30194,11 +30270,11 @@ stages:
       size: 208187
     - path: results/ReadNonMatlabFigs/end.json
       hash: md5
-      md5: f128525419fc6f2b58240a2c9f10589d
+      md5: db6d9c21374e2b52d0da3e952db61de9
       size: 86
     - path: results/ReadNonMatlabFigs/end.mat
       hash: md5
-      md5: e6913fffdfb7dc0fb81ec093799fa6ff
+      md5: b9fb409a00ea68df2310f5ab37217c09
       size: 311
     - path: results/ReadNonMatlabFigs/equivalent_stiffness.pdf
       hash: md5
@@ -30222,15 +30298,15 @@ stages:
       size: 401345
     - path: results/ReadNonMatlabFigs/mod_freq_domain_ctrl_combined.pdf
       hash: md5
-      md5: fdd7142e32e7a54fb51ccd8be2378b6b
+      md5: f47b5928b33d006d5bcfa55a1a50d60e
       size: 80497
     - path: results/ReadNonMatlabFigs/mod_freq_domain_ctrl_evaluation.pdf
       hash: md5
-      md5: f8cc0391b014b9ad11ed046cc663c6be
+      md5: e5afe86e6f4b0fc215f8969261d67b20
       size: 63967
     - path: results/ReadNonMatlabFigs/mod_freq_domain_ctrl_synthesis.pdf
       hash: md5
-      md5: b925dd5f52e2b23478e4efad0f062ee5
+      md5: fd167c1740ce1dcea8b83f185c3cfde2
       size: 65796
     - path: results/ReadNonMatlabFigs/optimization_flowchart.pdf
       hash: md5
@@ -30242,11 +30318,11 @@ stages:
       size: 399180
     - path: results/ReadNonMatlabFigs/sim_runtime.pdf
       hash: md5
-      md5: 81e01b295261bb06617b2f0879b46d54
+      md5: 22e167c13f48e964cc459de58440e4dc
       size: 170946
     - path: results/ReadNonMatlabFigs/taxonomy.pdf
       hash: md5
-      md5: bf6d250b6c7ccc8b02f40a6637ab7dad
+      md5: 3a997c51760af4a2dba4d111366ac1c9
       size: 124070
     - path: results/ReadNonMatlabFigs/trapezoid.pdf
       hash: md5
@@ -31997,8 +32073,8 @@ stages:
     deps:
     - path: ./mdocean/analysis/@Wecsim/Wecsim.m
       hash: md5
-      md5: d1a4ae59f6766aaf1c03eb6681d27e56
-      size: 5810
+      md5: af361c9c3eed99299f0ca0c1c63630c1
+      size: 5889
     - path: ./mdocean/analysis/@Wecsim/post_process_fcn.m
       hash: md5
       md5: b78203da56c070943380cc53b6e8630a
@@ -32228,125 +32304,125 @@ stages:
       size: 11816
     - path: results/Wecsim/intermed.mat
       hash: md5
-      md5: 07cdea716917267af218564313938ba8
-      size: 94947738
+      md5: 1f4c657610c5a8f45eb28a3ae7db2aad
+      size: 94947228
     - path: 
         results/Wecsim/wecsim_sparcd0_floatcd0_multibody_0_meem_10_geom_wecsim.mat
       hash: md5
-      md5: 51e5d66eddef8167741c68da689a5c9a
-      size: 29623474
+      md5: e907f1adba1358dbcba4ffb4000984a2
+      size: 29664413
     - path: 
         results/Wecsim/wecsim_sparcd0_floatcd0_multibody_0_meem_off_geom_wecsim.mat
       hash: md5
-      md5: 738a38c176fa3eb83b9822568c6bf616
-      size: 29623474
+      md5: b83fd8c5d271f8259b9775f0e2cc47b7
+      size: 29664413
     - path: 
         results/Wecsim/wecsim_sparcd0_floatcd0_multibody_1_meem_10_geom_report.mat
       hash: md5
-      md5: 62c95dd89a76db20bbb18698b68fec7b
-      size: 29624297
+      md5: 30527adb9561464cc5579e3972777434
+      size: 29671336
     - path: 
         results/Wecsim/wecsim_sparcd0_floatcd0_multibody_1_meem_10_geom_wecsim.mat
       hash: md5
-      md5: 8d98474c4b28d80e346286e4f14e34c7
-      size: 29624108
+      md5: dd4abf20f9c69f1d207ac87143083af7
+      size: 29671001
     - path: 
         results/Wecsim/wecsim_sparcd0_floatcd0_multibody_1_meem_off_geom_report.mat
       hash: md5
-      md5: 0d700e2a15810f176d17c7bb3d0e061b
-      size: 29624297
+      md5: 57de7fa2600f7a499525f91c41c6ea55
+      size: 29671336
     - path: 
         results/Wecsim/wecsim_sparcd0_floatcd0_multibody_1_meem_off_geom_wecsim.mat
       hash: md5
-      md5: fc673f699513fb22d182eb5417028b90
-      size: 29624108
+      md5: 8885c62e4b0e9af9430bd21af8590a00
+      size: 29671001
     - path: 
         results/Wecsim/wecsim_sparcd1_floatcd1_multibody_0_meem_10_geom_wecsim.mat
       hash: md5
-      md5: f14b80552642bd1a6a8b4653e47477cf
-      size: 29624390
+      md5: ff6db539541a668eb0da223d05c84059
+      size: 29699046
     - path: 
         results/Wecsim/wecsim_sparcd1_floatcd1_multibody_0_meem_off_geom_wecsim.mat
       hash: md5
-      md5: 2569a432e2f10738bde5150aa0f4816f
-      size: 29624390
+      md5: 6e2d3338fb890fca9413e3f6f2ff3e4c
+      size: 29699046
     - path: 
         results/Wecsim/wecsim_sparcd1_floatcd1_multibody_1_meem_10_geom_report.mat
       hash: md5
-      md5: aec6e917aac018802ff1437649dc6610
-      size: 29625123
+      md5: 2f56313f4d61a8456e8d74c253f4dd94
+      size: 29711311
     - path: 
         results/Wecsim/wecsim_sparcd1_floatcd1_multibody_1_meem_10_geom_wecsim.mat
       hash: md5
-      md5: 850e0ab41abfc09f469d0ba3abae0782
-      size: 29625090
+      md5: 5c7b6678c6e9293d9f5349bf35060f66
+      size: 29710845
     - path: 
         results/Wecsim/wecsim_sparcd1_floatcd1_multibody_1_meem_off_geom_report.mat
       hash: md5
-      md5: 8dbb8704bbce7c5ef0e72ec2906918d5
-      size: 29625123
+      md5: ee640d6f19c747c78a2c6a00069bd2b0
+      size: 29711311
     - path: 
         results/Wecsim/wecsim_sparcd1_floatcd1_multibody_1_meem_off_geom_wecsim.mat
       hash: md5
-      md5: 7f2e23785b4bea906e738f3d6d71c22c
-      size: 29625090
+      md5: b74a32a94ba313a245befb2f373fdc43
+      size: 29710845
     outs:
     - path: results/Wecsim/WECSim_errors.tex
       hash: md5
-      md5: f0d3cfb98143b091dfd6241e0892a0d4
-      size: 424
+      md5: e52065a1c56838e4630b0ae0ffc3020a
+      size: 463
     - path: results/Wecsim/accel_fourier_harmonics.fig
       hash: md5
-      md5: cb6cc7717edaa1c62d3ee51baeb5cd6d
-      size: 23316
+      md5: cc7b1b0a2085b948812cfc147e059bfa
+      size: 24252
     - path: results/Wecsim/accel_fourier_harmonics.svg
       hash: md5
-      md5: 2c6f23027f30bdf5f58a40eeb5650acd
-      size: 711093
+      md5: bba05fb749519db9e73dae8899ca58e6
+      size: 724195
     - path: results/Wecsim/drag_force_desc_fcn.fig
       hash: md5
-      md5: 59abd295410b9584875a03ad2dfbdc60
-      size: 63507
+      md5: d8859cdebaf9e55751554b40447283c4
+      size: 129329
     - path: results/Wecsim/drag_force_desc_fcn.svg
       hash: md5
-      md5: 12c739bc3e0bc7df8dc6f776589cc026
-      size: 376178
+      md5: 80ddda2faa628fb2f3d5c2c19f636047
+      size: 434348
     - path: results/Wecsim/end.json
       hash: md5
-      md5: 4a843026292f74e917d2a37e18d3d30c
-      size: 1167
+      md5: 7d812dd05b1ee1f9e06a8f8c81350832
+      size: 1494
     - path: results/Wecsim/end.mat
       hash: md5
-      md5: bcb364c3948f0a2aebb9639c982454cb
-      size: 677
+      md5: 73033c383cf27092369edbd899afe437
+      size: 843
     - path: results/Wecsim/position_THD_contour.fig
       hash: md5
-      md5: 5d22b5caaeee4cf8731e8deec242362f
-      size: 17669
+      md5: 0552f39f6a63750c5bca08c8aa4aec2e
+      size: 19284
     - path: results/Wecsim/position_THD_contour.svg
       hash: md5
-      md5: 35695f5b9881d17e5d508ea2b384d228
-      size: 182821
+      md5: e25190e769c87dceec4de885c2c3ffdd
+      size: 206582
     - path: results/Wecsim/wecsim_rpt_multi__histogram.fig
       hash: md5
-      md5: 73f786412c44d3070048229c866ededb
-      size: 50632
+      md5: a4449dd899aed1e6bcbebf59b44ac613
+      size: 52594
     - path: results/Wecsim/wecsim_rpt_multi__histogram.svg
       hash: md5
-      md5: ee04c18fd95bb9cc6364c44ee84a00e9
-      size: 375964
+      md5: a81b6818fd0626a18bb1c5db56526714
+      size: 373881
     - path: results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__CW_to_CW_max.fig
       hash: md5
-      md5: 210a26cc92b92ed60df7c7f9f3113abe
-      size: 65057
+      md5: ebcaa19e840bd7a9a1e9adc415e70b2b
+      size: 71095
     - path: results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__CW_to_CW_max.svg
       hash: md5
-      md5: 7490efc726e6e11d028e4d47d4af099f
-      size: 133062
+      md5: 89b2d2e1a7ef820a1f8a4235373151ed
+      size: 159492
     - path: results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__PTO_damping.fig
       hash: md5
-      md5: c47167e696378633df357dbb999f5afd
-      size: 64516
+      md5: 186631ba5b133e515b783a8fe0bfc4b1
+      size: 64517
     - path: results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__PTO_damping.svg
       hash: md5
       md5: 0cf4722272abee82e169c49019be88c4
@@ -32354,54 +32430,54 @@ stages:
     - path: 
         results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__float_amplitude.fig
       hash: md5
-      md5: 65f2d0b16ddaf19c92b8cfee88812a23
-      size: 60214
+      md5: 7ed9c0e4755632f0d001fcde70b43ad6
+      size: 61841
     - path: 
         results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__float_amplitude.svg
       hash: md5
-      md5: db185a3e6d232c521acc6e358ca70998
-      size: 100651
+      md5: b1f99e84debb867098b05adfb62d5944
+      size: 103431
     - path: 
         results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__float_drag_force_fund.fig
       hash: md5
-      md5: 4ff5618688adcd8460ccef2b948d5a97
-      size: 59076
+      md5: af922191596d4fa4a0440c8b628d51ca
+      size: 59102
     - path: 
         results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__float_drag_force_fund.svg
       hash: md5
-      md5: f1b0718fc450814a890dd61276cfe990
-      size: 107066
+      md5: 09cbc4c676999aec9411fd79a5c38f99
+      size: 108627
     - path: 
         results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__float_drag_force_phase.fig
       hash: md5
-      md5: 657ea02cb131e487b8c14cb2d94521de
-      size: 59071
+      md5: 308a3aebd9a5e4ef03e7920d802f1b23
+      size: 59100
     - path: 
         results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__float_drag_force_phase.svg
       hash: md5
-      md5: f1b0718fc450814a890dd61276cfe990
-      size: 107066
+      md5: 09cbc4c676999aec9411fd79a5c38f99
+      size: 108627
     - path: results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__float_phase.fig
       hash: md5
-      md5: ad4e916fadd487d04938311384e911d0
-      size: 60069
+      md5: 73c8e4e637f5b571fb87639e4acd724b
+      size: 62123
     - path: results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__float_phase.svg
       hash: md5
-      md5: 2ba8f8c7bd1a76085bd94d1453c1d41e
-      size: 110261
+      md5: c0d72091c7531b123e11e9e6a851bb67
+      size: 118676
     - path: results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__force_pto.fig
       hash: md5
-      md5: 7a4f76ebc71fdcedca6606d0081a1952
-      size: 63456
+      md5: 526dc430f36dac26037cb6e49a94ac36
+      size: 66492
     - path: results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__force_pto.svg
       hash: md5
-      md5: 7c9fcb4c8affae3cb8a451a360aa825c
-      size: 231018
+      md5: c8e460b7674296ad917ef3f645b409ec
+      size: 230410
     - path: 
         results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__power_elec_sat.fig
       hash: md5
-      md5: 8bf406a9ecf45483170e1b830486417c
-      size: 66492
+      md5: 4c84c48e97c9355e0eef3c92c1302b71
+      size: 66488
     - path: 
         results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__power_elec_sat.svg
       hash: md5
@@ -32410,81 +32486,81 @@ stages:
     - path: 
         results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__power_mech_unsat.fig
       hash: md5
-      md5: 255fbab863f9ef4c99a5737a304b121d
-      size: 66015
+      md5: a9c0e620f04089825304390ea85736c6
+      size: 71727
     - path: 
         results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__power_mech_unsat.svg
       hash: md5
-      md5: 5395a24c1b6a0572d37ce8081e4297dd
-      size: 138060
+      md5: 4aa12f22af014ebc967dbe215717d7fb
+      size: 154409
     - path: results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__rel_phase.fig
       hash: md5
-      md5: 63630c5a413e5b756184421cb132ee96
-      size: 60046
+      md5: 705fbdeb854ae597d9edbd8cd6c201eb
+      size: 61965
     - path: results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__rel_phase.svg
       hash: md5
-      md5: 3c1013a52225154440eb07f12738e13c
-      size: 106186
+      md5: 4f7355af4d3f14c1759a86607ce4ec46
+      size: 110788
     - path: 
         results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__relative_amplitude.fig
       hash: md5
-      md5: 8e31fe68e70c254837a97e558e970ec7
-      size: 60706
+      md5: b5866631d7b073eea25f7c13af02f74a
+      size: 62985
     - path: 
         results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__relative_amplitude.svg
       hash: md5
-      md5: d06ffa2108ae96dadc1c7ec7ae3cdd41
-      size: 106003
+      md5: b45f5780763c621eb2682983295413d6
+      size: 111628
     - path: 
         results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__spar_amplitude.fig
       hash: md5
-      md5: bfb74fb15f1b84df1468b49e89626c56
-      size: 60201
+      md5: 6f7d7d286a886579e9f55fac23059f65
+      size: 61898
     - path: 
         results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__spar_amplitude.svg
       hash: md5
-      md5: 2cd6392dadbea53462f7b42965cced74
-      size: 100708
+      md5: 6e9c68d26cadf5a2b0af3e6b47c0099a
+      size: 103629
     - path: 
         results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__spar_drag_force_fund.fig
       hash: md5
-      md5: 90079c70569218b9d3f341ff1f018fcd
-      size: 59073
+      md5: d4a5df8c92ca0c11936f81876376c425
+      size: 59101
     - path: 
         results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__spar_drag_force_fund.svg
       hash: md5
-      md5: f1b0718fc450814a890dd61276cfe990
-      size: 107066
+      md5: 09cbc4c676999aec9411fd79a5c38f99
+      size: 108627
     - path: 
         results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__spar_drag_force_phase.fig
       hash: md5
-      md5: a7d8eb373469f5414261bc95b97fac54
-      size: 59071
+      md5: 8df493efa91a2fe79e81c6501b0a0042
+      size: 59102
     - path: 
         results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__spar_drag_force_phase.svg
       hash: md5
-      md5: f1b0718fc450814a890dd61276cfe990
-      size: 107066
+      md5: 09cbc4c676999aec9411fd79a5c38f99
+      size: 108627
     - path: results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__spar_phase.fig
       hash: md5
-      md5: e942768cb97dd238b18c5ec4b940414f
-      size: 60370
+      md5: e363095242a6fc4ebc380506b66e482d
+      size: 62927
     - path: results/Wecsim/wecsim_rpt_multi_drag_off_meem_off__spar_phase.svg
       hash: md5
-      md5: f080e7ac6aacafc4a5965f15a30da798
-      size: 103819
+      md5: 722052895b991fe823d24a2aded17fc8
+      size: 110234
     - path: results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__CW_to_CW_max.fig
       hash: md5
-      md5: 42bdb0969bfd241eca699cc7964ec811
-      size: 65834
+      md5: 3fd6781ded8754abc5645db9b851c590
+      size: 71360
     - path: results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__CW_to_CW_max.svg
       hash: md5
-      md5: a6ac03c4a2a97fb72077dc59482368f8
-      size: 129871
+      md5: 5cb6c8ea0c7ed205ee3e096e05972615
+      size: 156542
     - path: results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__PTO_damping.fig
       hash: md5
-      md5: 4fd7806d7c79c21693e2606d6960e595
-      size: 63491
+      md5: f62ab37e360ed3b580074ca7fe297b22
+      size: 63490
     - path: results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__PTO_damping.svg
       hash: md5
       md5: f916b398ec6bb2ea97503152deaee52d
@@ -32492,266 +32568,266 @@ stages:
     - path: 
         results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__float_amplitude.fig
       hash: md5
-      md5: ca9fcff759c1b0a367ae29e691c2ab50
-      size: 61012
+      md5: eb48ed9d838e1bed329a18c6d3475f51
+      size: 63026
     - path: 
         results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__float_amplitude.svg
       hash: md5
-      md5: a2cbb51437c0fb5fee2c8bfb6e99a57d
-      size: 109300
+      md5: 44946c71f50f7ad6ed0fcdb63c2d9452
+      size: 106734
     - path: 
         results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__float_drag_force_fund.fig
       hash: md5
-      md5: 9dc024d896b8b3f1f225f78173224f99
-      size: 59071
+      md5: c455aedc449a83d1e89a9ab408c38452
+      size: 59104
     - path: 
         results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__float_drag_force_fund.svg
       hash: md5
-      md5: f1b0718fc450814a890dd61276cfe990
-      size: 107066
+      md5: 09cbc4c676999aec9411fd79a5c38f99
+      size: 108627
     - path: 
         results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__float_drag_force_phase.fig
       hash: md5
-      md5: b13e131ac6bb202be1fc69781323652e
-      size: 59073
+      md5: ad9efe9103871f9327531cbcdf3bf984
+      size: 59104
     - path: 
         results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__float_drag_force_phase.svg
       hash: md5
-      md5: f1b0718fc450814a890dd61276cfe990
-      size: 107066
+      md5: 09cbc4c676999aec9411fd79a5c38f99
+      size: 108627
     - path: results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__float_phase.fig
       hash: md5
-      md5: 1013a001a4f1e1b61cb292baecee4241
-      size: 62254
+      md5: 680fcf34c34f9e55244707d68de2ee06
+      size: 63641
     - path: results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__float_phase.svg
       hash: md5
-      md5: 66aebec172f286199386153353c5a963
-      size: 124266
+      md5: b99b20b9a2633d9bcbd6baf1e81f6f6e
+      size: 127386
     - path: results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__force_pto.fig
       hash: md5
-      md5: b63d26c9632587dbff0b4c003d158fa1
-      size: 61734
+      md5: 97024a93fe040959162e479f256dddf6
+      size: 66194
     - path: results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__force_pto.svg
       hash: md5
-      md5: 27b9a2b1fbada11f4e1673059b49d7ec
-      size: 214202
+      md5: 20ba88cff6303ff8cbf44049d48f8f28
+      size: 227313
     - path: results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__power_elec_sat.fig
       hash: md5
-      md5: 9e7c3596fe750d456b60532b696cb89b
-      size: 66363
+      md5: a6929da129c2821e5618ef46b200c1c9
+      size: 66369
     - path: results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__power_elec_sat.svg
       hash: md5
-      md5: e18b697c5b009b2779710c3e4725c5c4
-      size: 124247
+      md5: 22f73d7f7e6f26c8af801620fc0823e8
+      size: 124181
     - path: 
         results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__power_mech_unsat.fig
       hash: md5
-      md5: d11843b369d2a7da730f4b552781619d
-      size: 67048
+      md5: 7a6418f03a715a7ef8f38887dbf7fd3e
+      size: 72344
     - path: 
         results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__power_mech_unsat.svg
       hash: md5
-      md5: f8aac8cf65d1265c95cc76aa316ef185
-      size: 121601
+      md5: 5b4b16a075af5a20deb35262ad91cce5
+      size: 137896
     - path: results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__rel_phase.fig
       hash: md5
-      md5: ff38296c78016115e499fbc236cbb1ca
-      size: 60041
+      md5: 66522cbdb944f0049e71f074d0a5fcd5
+      size: 61871
     - path: results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__rel_phase.svg
       hash: md5
-      md5: 6d1ee305a872ca60350be0b4da128492
-      size: 103587
+      md5: f5fb0ce74b04426ee46ef4b86cb72f81
+      size: 107906
     - path: 
         results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__relative_amplitude.fig
       hash: md5
-      md5: e177c47bb889a2bd82a9bf67b7535be7
-      size: 60748
+      md5: b8f941c1120b93d677247ef81aec10e6
+      size: 62955
     - path: 
         results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__relative_amplitude.svg
       hash: md5
-      md5: 8eab11efacbd78194f8812f1bc5b67bb
-      size: 105749
+      md5: 931b3448bc38841cb171ebb84e820cf0
+      size: 111374
     - path: results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__spar_amplitude.fig
       hash: md5
-      md5: ea8cfc28ba754d4970e84edb6eb293b1
-      size: 61062
+      md5: 242328d12facabc0118d08e21726d292
+      size: 63017
     - path: results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__spar_amplitude.svg
       hash: md5
-      md5: 1a22dce00ace6dc9beb5a0fdd4ba7df9
-      size: 109352
+      md5: fb19943e9ba5f476ebaa6d3e8fbdc423
+      size: 106866
     - path: 
         results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__spar_drag_force_fund.fig
       hash: md5
-      md5: 2bf0b3cf40163610a66d2e55945aee3f
-      size: 59075
+      md5: fbc45d74f46981b7220350c5283ab2a7
+      size: 59101
     - path: 
         results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__spar_drag_force_fund.svg
       hash: md5
-      md5: f1b0718fc450814a890dd61276cfe990
-      size: 107066
+      md5: 09cbc4c676999aec9411fd79a5c38f99
+      size: 108627
     - path: 
         results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__spar_drag_force_phase.fig
       hash: md5
-      md5: 3f4273e9aba8cb38bb9a2a483bcf48b8
-      size: 59072
+      md5: e1d0af4c7639bec81f5125dcfa841c90
+      size: 59098
     - path: 
         results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__spar_drag_force_phase.svg
       hash: md5
-      md5: f1b0718fc450814a890dd61276cfe990
-      size: 107066
+      md5: 09cbc4c676999aec9411fd79a5c38f99
+      size: 108627
     - path: results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__spar_phase.fig
       hash: md5
-      md5: e31ecc9af94e3324f90cfd2d50480d8f
-      size: 59818
+      md5: 1bf6d668411d538529705b93d06c710e
+      size: 62192
     - path: results/Wecsim/wecsim_rpt_multi_drag_off_meem_on__spar_phase.svg
       hash: md5
-      md5: 2feeb23b83898303ef14fc285b7b0e7e
-      size: 102530
+      md5: db082097367f303bb16ef8c1e94ab52d
+      size: 108885
     - path: results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__CW_to_CW_max.fig
       hash: md5
-      md5: 8e99e18b9e8ef5cca15a21ca519e4a13
-      size: 67788
+      md5: 113fa684c1896b73017d45259584b69a
+      size: 73669
     - path: results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__CW_to_CW_max.svg
       hash: md5
-      md5: d65cfdf8a98118a973d91641fd6ae3ee
-      size: 145614
+      md5: 80e2b250f638319b636e278cc2d8184b
+      size: 173092
     - path: results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__PTO_damping.fig
       hash: md5
-      md5: 2ad4a73daf78cb33f8100773d9d36aa7
-      size: 64769
+      md5: 73084210010de2c7086353b3403ffa14
+      size: 64793
     - path: results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__PTO_damping.svg
       hash: md5
-      md5: 05bafbd670af5d39b80fe35c258b1e4b
-      size: 212901
+      md5: a4f5f46b01d7f530350a3b4a9e8d0d01
+      size: 212966
     - path: 
         results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__float_amplitude.fig
       hash: md5
-      md5: 497b2c47720cd0aaa53519902093927e
-      size: 60668
+      md5: ed2a1b642ba85228de8a750c28f2eff6
+      size: 63013
     - path: 
         results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__float_amplitude.svg
       hash: md5
-      md5: 464b15b28ef321e9f857c1d995d818d5
-      size: 106308
+      md5: 4a11ea2eea3bcdd57a270ea0bab08a2a
+      size: 110663
     - path: 
         results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__float_drag_force_fund.fig
       hash: md5
-      md5: 627592a0b14a763feb14ea847d1b7824
-      size: 59919
+      md5: 0742bccd3792bd9b6e5344f2df191df8
+      size: 63586
     - path: 
         results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__float_drag_force_fund.svg
       hash: md5
-      md5: 399ca13b8ad35d7bb7b3168ba62a29c0
-      size: 204545
+      md5: 9d2737fbb1b1ffc69fa5007d227aa5ec
+      size: 204014
     - path: 
         results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__float_drag_force_phase.fig
       hash: md5
-      md5: bfaefe3e5daa227bb45636d9e0cd9f06
-      size: 60405
+      md5: 706f8811a2cdadb4d0d81c7f849b816d
+      size: 62827
     - path: 
         results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__float_drag_force_phase.svg
       hash: md5
-      md5: 0b9e1a43b8a9ac33f97458163c8fa3f2
-      size: 101223
+      md5: 8de13c41c74f507c549257533856b1ef
+      size: 110077
     - path: results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__float_phase.fig
       hash: md5
-      md5: b770af278f0fe1601de7252f6bcb1649
-      size: 60900
+      md5: bd9d3ed876341a95c52abb9f938c12c5
+      size: 64174
     - path: results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__float_phase.svg
       hash: md5
-      md5: 9badff750775f769a59543b634c13108
-      size: 120557
+      md5: e010c545d88a926d72e4630accd8e22e
+      size: 140608
     - path: results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__force_pto.fig
       hash: md5
-      md5: 173e34353d70ab7a87cf1921e7c13f2d
-      size: 62524
+      md5: d0912027ec0bf2e795a211ffaa46c594
+      size: 64491
     - path: results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__force_pto.svg
       hash: md5
-      md5: 84578c53b4f1ff248bd22c32a7e46563
-      size: 211788
+      md5: 4e5c34a0146b9907483d9e38a48bc1c7
+      size: 208142
     - path: results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__power_elec_sat.fig
       hash: md5
-      md5: ccb5df6be83a7633e84ae8ed9ac71389
-      size: 68074
+      md5: f7d411c1819ce61d96188dfee00554e7
+      size: 68107
     - path: results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__power_elec_sat.svg
       hash: md5
-      md5: 1fbb54453e1c68edd6c27f7f71f8a89d
-      size: 131370
+      md5: 593c0b9a3ecb501b967b17a7c815b2d7
+      size: 131227
     - path: 
         results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__power_mech_unsat.fig
       hash: md5
-      md5: 9d21528ebf9ded8fcad19ad85b2987a1
-      size: 68323
+      md5: 7c76af76ccea82a1a843d2eb2bb1e4a6
+      size: 73834
     - path: 
         results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__power_mech_unsat.svg
       hash: md5
-      md5: 332799ef1634a3f0e02743c863144ab8
-      size: 139794
+      md5: 3a551d21ff065be9119713431aefaebc
+      size: 158794
     - path: results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__rel_phase.fig
       hash: md5
-      md5: 80f66d6b1b8869983d6cd83d1d2f8eba
-      size: 61694
+      md5: 4085b4313864a7e8151c133f47937417
+      size: 63854
     - path: results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__rel_phase.svg
       hash: md5
-      md5: 494edd80d8d42e5b48c4eb04a7eb84cb
-      size: 116471
+      md5: 3b317842285a55ebfb1eab11cb4ec814
+      size: 121911
     - path: 
         results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__relative_amplitude.fig
       hash: md5
-      md5: eaaac70c7bffd729e16467bff738ef42
-      size: 61529
+      md5: 3afb42136e2ef068fae105224ac9d4f9
+      size: 64381
     - path: 
         results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__relative_amplitude.svg
       hash: md5
-      md5: dc2f70463af148ba92ea5fa648bccdb2
-      size: 110777
+      md5: dcbd8a0405afe63387ce22d6be941a0d
+      size: 118717
     - path: results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__spar_amplitude.fig
       hash: md5
-      md5: 8c30bc2989a7a68c0c40930ebec6a8c2
-      size: 60519
+      md5: 753433f558e960416fa04f43cbcc912c
+      size: 62656
     - path: results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__spar_amplitude.svg
       hash: md5
-      md5: 5ae25e1b2db997e5279a1f871f3a2c4d
-      size: 105879
+      md5: 78966ef9443a56bde3afcd5e78dd7aff
+      size: 109518
     - path: 
         results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__spar_drag_force_fund.fig
       hash: md5
-      md5: 7cfb7704d646b97befa86708e55d2b37
-      size: 62160
+      md5: 66dc1fffad3166a5b9622a05b95c29d7
+      size: 64889
     - path: 
         results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__spar_drag_force_fund.svg
       hash: md5
-      md5: 36d1d0862dddd0f443347b8fea8559e1
-      size: 210712
+      md5: c2e4acdeb23887f5b1865b91fcd1a9ac
+      size: 211075
     - path: 
         results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__spar_drag_force_phase.fig
       hash: md5
-      md5: 2f2758c8574b28f4228fd60c8544e85b
-      size: 61216
+      md5: cdda3b8b6eee3e25d36c302fc0dcb2df
+      size: 63709
     - path: 
         results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__spar_drag_force_phase.svg
       hash: md5
-      md5: b1c371ba8d0252239d2a5b36a544a6e0
-      size: 108217
+      md5: 1f152bb022aa05cc19f794188c9fbd2d
+      size: 119151
     - path: results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__spar_phase.fig
       hash: md5
-      md5: 230bbe4ad5d816594678d8f25b9e4011
-      size: 61163
+      md5: 30353873e87d52474abadf46e4903980
+      size: 63603
     - path: results/Wecsim/wecsim_rpt_multi_drag_on_meem_off__spar_phase.svg
       hash: md5
-      md5: bc30f7950e590abefbd7155a31c7a5ee
-      size: 110152
+      md5: 1af19a4f0acad0593b44f6e31e707c14
+      size: 116737
     - path: results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__CW_to_CW_max.fig
       hash: md5
-      md5: 513ed46ea20818b47b17fea47f7e3dcd
-      size: 69464
+      md5: db1be44c3028a76500922c0b8f5bdd3f
+      size: 75513
     - path: results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__CW_to_CW_max.svg
       hash: md5
-      md5: 356a20e4bf7788f652f2cd05d07b4af2
-      size: 150863
+      md5: 289497340d7c62abbbce021c5c78f35a
+      size: 178559
     - path: results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__PTO_damping.fig
       hash: md5
-      md5: b4fb6f3f6c4939958ce277c8cb94c94e
+      md5: f1515b737be1a208f52d185d49b176a4
       size: 64244
     - path: results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__PTO_damping.svg
       hash: md5
@@ -32759,52 +32835,52 @@ stages:
       size: 211448
     - path: results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__float_amplitude.fig
       hash: md5
-      md5: 5282348f63257318a44b39075b5432a3
-      size: 60646
+      md5: f31b972645df8446a2ae34600bf0981f
+      size: 62982
     - path: results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__float_amplitude.svg
       hash: md5
-      md5: 98618468d1e83b9927ec6334b03a3ce8
-      size: 106242
+      md5: 7552d5e10eec2ef499f940edab9fa13e
+      size: 110570
     - path: 
         results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__float_drag_force_fund.fig
       hash: md5
-      md5: a95c275e1f6a2cc535f88af9935b41c7
-      size: 59997
+      md5: 0ee0e31f368a7a3d802a474dca453459
+      size: 63592
     - path: 
         results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__float_drag_force_fund.svg
       hash: md5
-      md5: 7fcb03d5b64b369f09a97f0b57bda51e
-      size: 204620
+      md5: a70996ea1a18c5d9bcc8c98abe1e4d01
+      size: 204020
     - path: 
         results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__float_drag_force_phase.fig
       hash: md5
-      md5: 3740bf638b883721c497f5ca3ffa157a
-      size: 61856
+      md5: 83e16cbd1d312c0fe301529cb28f1a44
+      size: 64054
     - path: 
         results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__float_drag_force_phase.svg
       hash: md5
-      md5: 5ab67e02d9ba464bc3a08ad8da3d76f0
-      size: 111233
+      md5: 58286d434ccee3f9f887c621e618a65f
+      size: 116058
     - path: results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__float_phase.fig
       hash: md5
-      md5: 47758624cfcbcb1f036755be3ca1dddb
-      size: 61836
+      md5: 510731cb2444936613291b698a3bc7d8
+      size: 66070
     - path: results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__float_phase.svg
       hash: md5
-      md5: ff4e17ee27473e72a8112c56d2cf0143
-      size: 110735
+      md5: 2c0f5b24d38b85b369795e6b602a4706
+      size: 130786
     - path: results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__force_pto.fig
       hash: md5
-      md5: d9d84512dce8ba5e90cb975f8c3bb87e
-      size: 62333
+      md5: 5e7ca532130b4050561b12bc8274ec05
+      size: 64372
     - path: results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__force_pto.svg
       hash: md5
-      md5: d73b6ba6e157f98a3081edaea741b789
-      size: 211587
+      md5: d0a46045a33b1f3d3b48ae96a97a4662
+      size: 207941
     - path: results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__power_elec_sat.fig
       hash: md5
-      md5: 1845565344b3311fd8e6adf84b1d3765
-      size: 69153
+      md5: f61519cabef8f7bd9af2d9338152b518
+      size: 69156
     - path: results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__power_elec_sat.svg
       hash: md5
       md5: 2123235086f690c410c71b54e7371eb7
@@ -32812,147 +32888,147 @@ stages:
     - path: 
         results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__power_mech_unsat.fig
       hash: md5
-      md5: 35cd957fb8374e40e818f16bf05f4014
-      size: 70195
+      md5: 6d515abc2c92d5857a7baf8123f8e1b6
+      size: 75727
     - path: 
         results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__power_mech_unsat.svg
       hash: md5
-      md5: e4e257966b95fa94c441f57db7d971be
-      size: 145205
+      md5: 45b95b2178d963fa87ba915a9bf290ca
+      size: 164349
     - path: results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__rel_phase.fig
       hash: md5
-      md5: 5433f51bc1b210171800102a1ec4f5b1
-      size: 62150
+      md5: 9032c107a170abf317055f6b7866d071
+      size: 64603
     - path: results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__rel_phase.svg
       hash: md5
-      md5: ae787fdcd939f64d4b557548e2881fb4
-      size: 119337
+      md5: 78ce5e923bbade5cda3d59542d253fcc
+      size: 131475
     - path: 
         results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__relative_amplitude.fig
       hash: md5
-      md5: 393a220d7e55364162748289d57db0c7
-      size: 61733
+      md5: bc17847edb601d013c5fb1aa7f3c8be6
+      size: 64464
     - path: 
         results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__relative_amplitude.svg
       hash: md5
-      md5: 35a9be29530f64dda068047287bf7d1a
-      size: 112055
+      md5: 7924a9bfb4af2d53b240f578daa62c81
+      size: 119968
     - path: results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__spar_amplitude.fig
       hash: md5
-      md5: 3c042cba7eaaa13e4e0e793b329f3af8
-      size: 60582
+      md5: 15fb1e44fe57fa31ea57320555eb588b
+      size: 62716
     - path: results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__spar_amplitude.svg
       hash: md5
-      md5: a306f279fc3bab6d49e062b42f04bc20
-      size: 105918
+      md5: 4d7ccbc52d4747f16f0a2ff839cd5d1c
+      size: 109622
     - path: 
         results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__spar_drag_force_fund.fig
       hash: md5
-      md5: 97626c0383731d5e2fcf5c5c0581d389
-      size: 62723
+      md5: 3d7aef21cbeba39ed8c061a702dcc5e5
+      size: 65004
     - path: 
         results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__spar_drag_force_fund.svg
       hash: md5
-      md5: 665d054f6e38586cf629cc09e188ad98
-      size: 214623
+      md5: 61f544cf6905d3885d8fa61dae4201c3
+      size: 211548
     - path: 
         results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__spar_drag_force_phase.fig
       hash: md5
-      md5: a6d1795271ec341c3a9fcb4f939ba14a
-      size: 61495
+      md5: e29f2141a7348f26434e3727af1602b5
+      size: 63713
     - path: 
         results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__spar_drag_force_phase.svg
       hash: md5
-      md5: e52e54d2a84432e6437aaa278ecff8f6
-      size: 108782
+      md5: 670fe0df25f0fe1ea7554641e376e6cd
+      size: 119716
     - path: results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__spar_phase.fig
       hash: md5
-      md5: d49e729778aca4a16681ea3f34d50914
-      size: 60765
+      md5: 5c509d6feae25af49fdfdafae2263635
+      size: 63585
     - path: results/Wecsim/wecsim_rpt_multi_drag_on_meem_on__spar_phase.svg
       hash: md5
-      md5: 00e977f62509b78b994126914c1065ba
-      size: 113763
+      md5: a88b214c385933d45e3a1d0296e0ea05
+      size: 121708
     - path: 
         results/Wecsim/wecsim_sparcd0_floatcd0_multibody_0_meem_10_geom_wecsim.pdf
       hash: md5
-      md5: 1a3e8cce654f02d05dae74e3ea3bf7ca
-      size: 148940
+      md5: 9541d092f2210d89650c34f7f88fead3
+      size: 183459
     - path: 
         results/Wecsim/wecsim_sparcd0_floatcd0_multibody_0_meem_off_geom_wecsim.pdf
       hash: md5
-      md5: df44630293d9492f1b7a58c16b119c69
-      size: 141269
+      md5: 3336857e71c1c781fb5f37e7ae2224d9
+      size: 198711
     - path: 
         results/Wecsim/wecsim_sparcd0_floatcd0_multibody_1_meem_10_geom_report.pdf
       hash: md5
-      md5: fcb584b68890359a767cdfe29d986616
-      size: 196949
+      md5: 7ef35262d637afc7079271f3319a5318
+      size: 230775
     - path: 
         results/Wecsim/wecsim_sparcd0_floatcd0_multibody_1_meem_10_geom_wecsim.pdf
       hash: md5
-      md5: f9396edb3ae52f99b3a372ebd86de23f
-      size: 170048
+      md5: b27ff7f09de8a35247803e539ea040d5
+      size: 609071
     - path: 
         results/Wecsim/wecsim_sparcd0_floatcd0_multibody_1_meem_off_geom_report.pdf
       hash: md5
-      md5: 866ebeff2dcfda3aeb2aeae5b86403a3
-      size: 192717
+      md5: f644fa8cdc542938b87f67ae508e87c0
+      size: 229776
     - path: 
         results/Wecsim/wecsim_sparcd0_floatcd0_multibody_1_meem_off_geom_wecsim.pdf
       hash: md5
-      md5: 5417b0416891b7122c7abe715fd3605f
-      size: 148214
+      md5: d4599b056f842c57dfa45d3bc24c4798
+      size: 636798
     - path: 
         results/Wecsim/wecsim_sparcd1_floatcd1_multibody_0_meem_10_geom_wecsim.pdf
       hash: md5
-      md5: ed4bcc7644b8ab08189aff489a3a22d4
-      size: 188252
+      md5: db9ed21668e89533cfcb11161f1a302b
+      size: 277731
     - path: 
         results/Wecsim/wecsim_sparcd1_floatcd1_multibody_0_meem_off_geom_wecsim.pdf
       hash: md5
-      md5: a2f7b7c7d5a25b4b06cacbe2c7d35ace
-      size: 178283
+      md5: e5d8f0df6459968f5d4f2d68b639721a
+      size: 279178
     - path: 
         results/Wecsim/wecsim_sparcd1_floatcd1_multibody_1_meem_10_geom_report.pdf
       hash: md5
-      md5: 875bdf1bbf07e93d54c31732ba8ad9dd
-      size: 275481
+      md5: 5ed10a9b12fac63afb7c31e42fa56f82
+      size: 341349
     - path: 
         results/Wecsim/wecsim_sparcd1_floatcd1_multibody_1_meem_10_geom_wecsim.pdf
       hash: md5
-      md5: 17a773f86b76ac8db726348f974cea5d
-      size: 215680
+      md5: 1973242ca2eef5e0f6de527969a7cbe8
+      size: 341622
     - path: 
         results/Wecsim/wecsim_sparcd1_floatcd1_multibody_1_meem_off_geom_report.pdf
       hash: md5
-      md5: 805231b7e6d885cac917649505eb33d5
-      size: 271159
+      md5: b5425caa8156c20494ba9a8254bd2213
+      size: 338622
     - path: 
         results/Wecsim/wecsim_sparcd1_floatcd1_multibody_1_meem_off_geom_wecsim.pdf
       hash: md5
-      md5: dbdb42805741a65aab7ff428402d4e61
-      size: 202863
+      md5: 783870ee463982ec7c6ab4e478381040
+      size: 311194
     - path: results/Wecsim/wecsim_wcsm_multi__histogram.fig
       hash: md5
-      md5: 3bbc1b0fc3b4ab6b6678d53e140b9a21
-      size: 46699
+      md5: ae4c7a458ae434a7defac9e88ef91baf
+      size: 56462
     - path: results/Wecsim/wecsim_wcsm_multi__histogram.svg
       hash: md5
-      md5: c0cbb2454242d58a6b76c83723246363
-      size: 312669
+      md5: c07367e2f1b3c564e29bcd8ae07c399e
+      size: 422554
     - path: results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__CW_to_CW_max.fig
       hash: md5
-      md5: e19d77d81815203bbee37c603ea7e7d7
-      size: 40447
+      md5: a8a0f89e1b788bbed6987e31e8e6949d
+      size: 50833
     - path: results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__CW_to_CW_max.svg
       hash: md5
-      md5: 5be731d16c2587a0ddc87276cfc7a7d3
-      size: 85739
+      md5: e7547d105358cc6e9649e3676b582450
+      size: 288201
     - path: results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__PTO_damping.fig
       hash: md5
-      md5: 7dfa4c598135446afc6195fa0ffb3c22
-      size: 42521
+      md5: 4c5b84024d606cb6b389725d1dfa6266
+      size: 42523
     - path: results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__PTO_damping.svg
       hash: md5
       md5: 88e615be74c34f7cae2a85885d90497f
@@ -32960,54 +33036,54 @@ stages:
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__float_amplitude.fig
       hash: md5
-      md5: 805c9a8083e57a719f6ef26c0ac5c1e6
-      size: 39171
+      md5: cd545e8d60c18ec945d7f895afe7fe3e
+      size: 48944
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__float_amplitude.svg
       hash: md5
-      md5: 5c6b429399360ff1704df7cf78700cdc
-      size: 69227
+      md5: 9884796c12823673940dd01781e2f475
+      size: 240977
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__float_drag_force_fund.fig
       hash: md5
-      md5: 23826cb70615fc51d30927a8c0f2e3dd
-      size: 37940
+      md5: 6cc2e38189da22c1d140b812c3001bff
+      size: 38827
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__float_drag_force_fund.svg
       hash: md5
-      md5: 6612464eb8d08dbdf02d438de1780739
-      size: 75004
+      md5: f770b4465ee2aa0d526429d221ad484f
+      size: 78929
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__float_drag_force_phase.fig
       hash: md5
-      md5: ea1a545bc21942c8d5aace612241c9eb
-      size: 37943
+      md5: 8c1f07b56c7079fef4a526d567c0ba8c
+      size: 38825
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__float_drag_force_phase.svg
       hash: md5
-      md5: 6612464eb8d08dbdf02d438de1780739
-      size: 75004
+      md5: f770b4465ee2aa0d526429d221ad484f
+      size: 78929
     - path: results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__float_phase.fig
       hash: md5
-      md5: a1ab1df83e7eb5e919ce1597bb6e29d8
-      size: 39411
+      md5: 469ec3f6eac6118cedbd7026f219a47a
+      size: 48918
     - path: results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__float_phase.svg
       hash: md5
-      md5: a437897d5938ddf5ef59387ae566620c
-      size: 72302
+      md5: 36fa10ef7e56085b34f17165a803b311
+      size: 290105
     - path: results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__force_pto.fig
       hash: md5
-      md5: 8193e95cd9b5004673c34463eed45e2b
-      size: 39560
+      md5: f34b179372dd79b4908fed2bddc47c2c
+      size: 51491
     - path: results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__force_pto.svg
       hash: md5
-      md5: 22506c81fdc801eaddbe9652f91e2b11
-      size: 138397
+      md5: c8d37d6aa74d6e83ab910da54b2bfe73
+      size: 314971
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__power_elec_sat.fig
       hash: md5
-      md5: 9029706072ffeef21a6f688fef1c264c
-      size: 39359
+      md5: 16ee27635561021790eb804166a3d3b2
+      size: 39360
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__power_elec_sat.svg
       hash: md5
@@ -33016,80 +33092,80 @@ stages:
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__power_mech_unsat.fig
       hash: md5
-      md5: 7823c6d7fa59f10da577a75c15170f77
-      size: 39942
+      md5: abb71771d00c37d98a86bc771312f497
+      size: 49866
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__power_mech_unsat.svg
       hash: md5
-      md5: 0e49d86044515afced3e665bd307fd41
-      size: 72026
+      md5: 1f9c727ba78c9f72b578d8d32cc355e2
+      size: 274292
     - path: results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__rel_phase.fig
       hash: md5
-      md5: 6946f8182b5d188cde66e2cfbaf42c2a
-      size: 39492
+      md5: 6bc3c6a2ab6bae17da29b77c34dd2276
+      size: 49826
     - path: results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__rel_phase.svg
       hash: md5
-      md5: fb597a1c75ae95a45d71ba392d0a07ba
-      size: 73021
+      md5: 6d4cb2c4f1f97397bd999f3667c546fb
+      size: 325532
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__relative_amplitude.fig
       hash: md5
-      md5: 1641ebc26546b1ec1b4508cffb4ac3dc
-      size: 39971
+      md5: f338f00b96594ad06989259d96ca9ac6
+      size: 50028
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__relative_amplitude.svg
       hash: md5
-      md5: 51c7f594b44b2aeb66951dabd263ddc1
-      size: 72347
+      md5: 11e7be855f1019b317203ebe7d9201ca
+      size: 290511
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__spar_amplitude.fig
       hash: md5
-      md5: 9459f133b12e2651ab54f1f20e5eebf5
-      size: 39460
+      md5: 6748328e434a88d01637206f543a3884
+      size: 49943
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__spar_amplitude.svg
       hash: md5
-      md5: 9fb305504f2d7554a12324176bd4b1b6
-      size: 70944
+      md5: c95afabc58ee4a7e26cdcee4c4f4ffc5
+      size: 271506
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__spar_drag_force_fund.fig
       hash: md5
-      md5: b0285b4b9f9e8b7523d82aa8f20d4b38
-      size: 37938
+      md5: 29ab8c4aa2df71b84ce966f914cbbe9a
+      size: 38827
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__spar_drag_force_fund.svg
       hash: md5
-      md5: 6612464eb8d08dbdf02d438de1780739
-      size: 75004
+      md5: f770b4465ee2aa0d526429d221ad484f
+      size: 78929
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__spar_drag_force_phase.fig
       hash: md5
-      md5: 1cb52dd7ce8ae2bd2b573932f7c0b906
-      size: 37937
+      md5: eb1973ac5ca9ea32f48755b7ac257e4d
+      size: 38828
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__spar_drag_force_phase.svg
       hash: md5
-      md5: 6612464eb8d08dbdf02d438de1780739
-      size: 75004
+      md5: f770b4465ee2aa0d526429d221ad484f
+      size: 78929
     - path: results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__spar_phase.fig
       hash: md5
-      md5: 65b3808188627c2a8c2016810d37eb08
-      size: 39688
+      md5: b6aae60c130f631c7d1f410f8015f4dd
+      size: 49417
     - path: results/Wecsim/wecsim_wcsm_multi_drag_off_meem_off__spar_phase.svg
       hash: md5
-      md5: c8c17ab186f9e46df3a3b98191d92e48
-      size: 72507
+      md5: 2df85b1acab7e56b495a1dc76211da8a
+      size: 265183
     - path: results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__CW_to_CW_max.fig
       hash: md5
-      md5: ef9a5d2af78f07a71f312b16a3dfb5e2
-      size: 40686
+      md5: 8ae33baa23250f015b087cdbed701e83
+      size: 50731
     - path: results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__CW_to_CW_max.svg
       hash: md5
-      md5: 04ad058d368c269942af79f17c603644
-      size: 87534
+      md5: 60b9a88564e381ede00d15987bda56c6
+      size: 269923
     - path: results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__PTO_damping.fig
       hash: md5
-      md5: 77ff13b6071c85735192370bd6bd6951
+      md5: 3893d435cf7aa5e169125e6b255760f3
       size: 49045
     - path: results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__PTO_damping.svg
       hash: md5
@@ -33098,192 +33174,192 @@ stages:
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__float_amplitude.fig
       hash: md5
-      md5: 06484bedbd76a3152a71e9eb12b07e3d
-      size: 39917
+      md5: d1a57f5d90ef07ea3077f0c59c332473
+      size: 49484
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__float_amplitude.svg
       hash: md5
-      md5: acd326de2057c7213b89309094b912a7
-      size: 72261
+      md5: d490083873119ae110197947c67aeb55
+      size: 226149
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__float_drag_force_fund.fig
       hash: md5
-      md5: 78e376a65d95ce38ea0fbe6307025102
-      size: 37937
+      md5: 3f7cbce3aad644eefe5434221d104870
+      size: 38828
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__float_drag_force_fund.svg
       hash: md5
-      md5: 6612464eb8d08dbdf02d438de1780739
-      size: 75004
+      md5: f770b4465ee2aa0d526429d221ad484f
+      size: 78929
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__float_drag_force_phase.fig
       hash: md5
-      md5: f0fd6e0d66547a0fadae374e12970dd7
-      size: 37937
+      md5: adc4361a36a22585e31980c3b009a397
+      size: 38827
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__float_drag_force_phase.svg
       hash: md5
-      md5: 6612464eb8d08dbdf02d438de1780739
-      size: 75004
+      md5: f770b4465ee2aa0d526429d221ad484f
+      size: 78929
     - path: results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__float_phase.fig
       hash: md5
-      md5: 32644f80249d3c2d91e0d88f3f0dcf7e
-      size: 39982
+      md5: acafa509dd11d509c569ec42820a0398
+      size: 49348
     - path: results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__float_phase.svg
       hash: md5
-      md5: 3517ad55e38c9781815da4a1123a5172
-      size: 82242
+      md5: 22c80d135650b61ef2f912371ad89a9e
+      size: 227353
     - path: results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__force_pto.fig
       hash: md5
-      md5: 8e550ecc15c809b5cb682fdc4d694b1d
-      size: 39673
+      md5: 22a8b4e8c24053a962613fdbb432b032
+      size: 50877
     - path: results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__force_pto.svg
       hash: md5
-      md5: 6765f2401576c9cf5bfb2aa6239654db
-      size: 125544
+      md5: 8945290285c47aaecad5bb51843872d3
+      size: 260842
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__power_elec_sat.fig
       hash: md5
-      md5: 8ea8a7f1f91b188d20c655a662d57226
-      size: 40680
+      md5: 99a703e03979c252df977f676f184ff7
+      size: 40668
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__power_elec_sat.svg
       hash: md5
-      md5: 650837ec7f3350339b3c349078b32a70
-      size: 77053
+      md5: 4af4943178d77db96535999d14c726df
+      size: 77123
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__power_mech_unsat.fig
       hash: md5
-      md5: 3a5106c983d44a6f12cd2ffc3434104c
-      size: 39465
+      md5: 2ce09daa0773fe96597ea418dfa62f50
+      size: 49480
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__power_mech_unsat.svg
       hash: md5
-      md5: 7d99dd3f0627b94d928e5f30b674f539
-      size: 84065
+      md5: 8c68df6a2dfd5f2fe404964d9e4a99bb
+      size: 268667
     - path: results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__rel_phase.fig
       hash: md5
-      md5: 3cb24cb10737435c6dcb4827131a7283
-      size: 39557
+      md5: bce1782c919e18443a514c8509272daa
+      size: 49792
     - path: results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__rel_phase.svg
       hash: md5
-      md5: 73ec4755e5d21401e0bf8ce1f2e5615b
-      size: 72727
+      md5: 26f2c58ee5b1882b01da629338c52afb
+      size: 276077
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__relative_amplitude.fig
       hash: md5
-      md5: 589cf2af3b304730a905fe9842bbe47b
-      size: 39568
+      md5: f2a15e2169710816713e54bcbf8568c3
+      size: 50017
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__relative_amplitude.svg
       hash: md5
-      md5: b43b45d908192a1c7eeba1379541de1b
-      size: 71171
+      md5: f85c89f548546b0c83ac6fb9e4e56e62
+      size: 210073
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__spar_amplitude.fig
       hash: md5
-      md5: ac49a5305a5ec18aaddf44187e417dbc
-      size: 40040
+      md5: c33df89550f8349c2328942dcbefcd7f
+      size: 49820
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__spar_amplitude.svg
       hash: md5
-      md5: 3ea2ff2f651c3ef7519396d5a6e935a6
-      size: 72489
+      md5: 44ac5f3af770855cd0977b83b85366c3
+      size: 278557
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__spar_drag_force_fund.fig
       hash: md5
-      md5: ef803d4acc15933633a9697a5889ce49
-      size: 37939
+      md5: 65d17f70e4b1675e52a09ee41407978d
+      size: 38826
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__spar_drag_force_fund.svg
       hash: md5
-      md5: 6612464eb8d08dbdf02d438de1780739
-      size: 75004
+      md5: f770b4465ee2aa0d526429d221ad484f
+      size: 78929
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__spar_drag_force_phase.fig
       hash: md5
-      md5: 56c9446670b47433285901c3e67144f3
-      size: 37939
+      md5: 2e8f9ce23ecd291eaab6bdf66b8d3f02
+      size: 38828
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__spar_drag_force_phase.svg
       hash: md5
-      md5: 6612464eb8d08dbdf02d438de1780739
-      size: 75004
+      md5: f770b4465ee2aa0d526429d221ad484f
+      size: 78929
     - path: results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__spar_phase.fig
       hash: md5
-      md5: c22fe7d496f552a44af87260bdd170b8
-      size: 38846
+      md5: 11ae5aa8fc17c1f85b595d9a1824b65a
+      size: 48731
     - path: results/Wecsim/wecsim_wcsm_multi_drag_off_meem_on__spar_phase.svg
       hash: md5
-      md5: 2f2dde6cbae3fe2ed394d0df304257c1
-      size: 71104
+      md5: 425bbca85ba8b6a128882b07303bc4c1
+      size: 242821
     - path: results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__CW_to_CW_max.fig
       hash: md5
-      md5: 29a8ecb8097ac3c5ca55a9e3d7ca42f6
-      size: 40613
+      md5: 4c6082dc2b113738ad046ab6bbbe5884
+      size: 45070
     - path: results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__CW_to_CW_max.svg
       hash: md5
-      md5: 0577f0c632ea063663ae76cb67e17641
-      size: 75234
+      md5: e831ce2e271d60327d3c860633785cdc
+      size: 82421
     - path: results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__PTO_damping.fig
       hash: md5
-      md5: 43991fc37558984f948787a8fa160924
-      size: 46616
+      md5: 542e0a16bc622906faca73d5fab459b2
+      size: 43312
     - path: results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__PTO_damping.svg
       hash: md5
-      md5: 776fb8d77540bbd6492f25bbc5586b63
-      size: 123010
+      md5: 70de50f48d3fa4527dc23eea1d726c49
+      size: 125794
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__float_amplitude.fig
       hash: md5
-      md5: c552f28a9695be363e4dba66d78ad039
-      size: 40292
+      md5: fba975f8c710983e079a5cbeb54a9d59
+      size: 44034
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__float_amplitude.svg
       hash: md5
-      md5: 0f2e42d1ee4c66d29c7c10437c97c852
-      size: 73885
+      md5: 5e220d2244fab57b5149d668a1331cc9
+      size: 77513
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__float_drag_force_fund.fig
       hash: md5
-      md5: f350799085891e2ec7b485a5250ed894
-      size: 39629
+      md5: a00d5dbdf587d59d60196641c10fbf90
+      size: 45686
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__float_drag_force_fund.svg
       hash: md5
-      md5: e33c0d73734f2f6f5bab533101cad53a
-      size: 124986
+      md5: be2974f0c12b762d674dc34a2714c5b2
+      size: 142053
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__float_drag_force_phase.fig
       hash: md5
-      md5: 702387de43fb9f392609b25cc046bdf2
-      size: 39377
+      md5: 0c1488fdf9e63b1532673fb1f9263929
+      size: 49148
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__float_drag_force_phase.svg
       hash: md5
-      md5: ddab859779282c94389094f57f875337
-      size: 69597
+      md5: 8207d82389c189bf78db3b956228038e
+      size: 110721
     - path: results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__float_phase.fig
       hash: md5
-      md5: 9b675cdd70089f0061c594c09564ff32
-      size: 40161
+      md5: 4803a1dc52f53aa5546338fc80d79f33
+      size: 45511
     - path: results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__float_phase.svg
       hash: md5
-      md5: 1025782db300d800b969236bcbc4bc2d
-      size: 88121
+      md5: 2a57a89caa4e2cd8b8c1ef1c5c196cfd
+      size: 112748
     - path: results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__force_pto.fig
       hash: md5
-      md5: 573fd8ef8a9304545a329e01c5124a57
-      size: 40131
+      md5: 4267b9aa1ca731ae9bda95b240988577
+      size: 45156
     - path: results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__force_pto.svg
       hash: md5
-      md5: f63014c54c08b634283c1854ca0958fc
-      size: 130445
+      md5: d4ad7d57e22c0af500c95654504f5d3d
+      size: 119892
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__power_elec_sat.fig
       hash: md5
-      md5: abad9158c8e767aa1ac3fe117e180029
-      size: 39674
+      md5: 9c1d4f8eab6e1f643e03201669e17321
+      size: 39669
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__power_elec_sat.svg
       hash: md5
@@ -33292,225 +33368,225 @@ stages:
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__power_mech_unsat.fig
       hash: md5
-      md5: f7ab3191f5158ab0813fc9c96fa54624
-      size: 40326
+      md5: 94fbd0afcb949350038653b0aeda3318
+      size: 44694
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__power_mech_unsat.svg
       hash: md5
-      md5: 3cd4076ca41f37248271d37f77ed6890
-      size: 74905
+      md5: ffffba4ea74fea768fbbd18e0c53b536
+      size: 80595
     - path: results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__rel_phase.fig
       hash: md5
-      md5: 30fe7fc831be25506982e4384766f7e6
-      size: 40758
+      md5: 73e09758decd856ab4fb87b4b2ef8b5a
+      size: 47284
     - path: results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__rel_phase.svg
       hash: md5
-      md5: 29a7515e67bd220e6472d05efe03d682
-      size: 82100
+      md5: 2bf94a50cd75e273c390725da041e12b
+      size: 108955
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__relative_amplitude.fig
       hash: md5
-      md5: ae2be90a1fa9ac035a2aa4bbf60100a0
-      size: 40785
+      md5: a1ae499e9fe5532bfe287de579de3a3b
+      size: 45758
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__relative_amplitude.svg
       hash: md5
-      md5: aae6cae9dbb21a42e0934dd0bf2eacad
-      size: 79630
+      md5: 998671417687ca5e1c7f722a992f35bf
+      size: 87320
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__spar_amplitude.fig
       hash: md5
-      md5: 14432a5cdc1ebed9e5a2eedca70d5963
-      size: 40170
+      md5: 7648d242d2342bd8bb969d7b92a9a3e2
+      size: 44342
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__spar_amplitude.svg
       hash: md5
-      md5: 0310abf0b6c9fbceb0d2984266c236e9
-      size: 73114
+      md5: c605048cf4c5497c808d40c0d0fd87dc
+      size: 74601
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__spar_drag_force_fund.fig
       hash: md5
-      md5: 53ad767ba15c479505861f75e34eb9ad
-      size: 39944
+      md5: 690eedfb3fe592364e26a3606ef3bb75
+      size: 46617
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__spar_drag_force_fund.svg
       hash: md5
-      md5: 6f98d6db6ea91bcd16e998e732b5b3ac
-      size: 129912
+      md5: 684a43b1953d538c740a0dba1b734df7
+      size: 160788
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__spar_drag_force_phase.fig
       hash: md5
-      md5: 2a0b06ffab7b828a03104ed9ccaa81c6
-      size: 40671
+      md5: 2803d73838b38d57b78eaea49bc753b2
+      size: 50456
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__spar_drag_force_phase.svg
       hash: md5
-      md5: a3ca458488ca41a45410d6f15d8e4ea5
-      size: 75206
+      md5: a229577a45d66af06f5c6caa2e84f37c
+      size: 118609
     - path: results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__spar_phase.fig
       hash: md5
-      md5: 4ae8a5ff6fd275f5d7106975454d4f6a
-      size: 40736
+      md5: de0fb48374b017b454b27b81ad725c00
+      size: 45837
     - path: results/Wecsim/wecsim_wcsm_multi_drag_on_meem_off__spar_phase.svg
       hash: md5
-      md5: a190b2d18afe85c0791bbf1ee04b3281
-      size: 76091
+      md5: 3ce9e5ee236e471518bb296e0418cda8
+      size: 96743
     - path: results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__CW_to_CW_max.fig
       hash: md5
-      md5: 469b3de69401eff9f32bc719f6d1fddd
-      size: 40517
+      md5: 1a0a0308afc97ae841635ab685614feb
+      size: 47436
     - path: results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__CW_to_CW_max.svg
       hash: md5
-      md5: dbd3fde03b711d0133a62c6bfea82564
-      size: 74633
+      md5: 4eb406bb80593bac2ded41d84337669d
+      size: 105163
     - path: results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__PTO_damping.fig
       hash: md5
-      md5: e530c40811d0d84eb2d1a9a7c62e4c6c
-      size: 49514
+      md5: f6392abc1d1b0e5e5eb1ac5464f79feb
+      size: 49522
     - path: results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__PTO_damping.svg
       hash: md5
-      md5: ae72f3a818fa5b16a86a486bec7ae300
-      size: 148811
+      md5: d49909c0163a116bed214f2aedef8f4c
+      size: 148746
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__float_amplitude.fig
       hash: md5
-      md5: 5d950d840027e4c19d0cff6e660984d4
-      size: 40313
+      md5: 4448d6868c46a4a980083e721edb8e86
+      size: 47308
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__float_amplitude.svg
       hash: md5
-      md5: c9b401133a826f4dee681597d573031c
-      size: 74002
+      md5: 6074cf56f94c5277313a729d88aa16ba
+      size: 84018
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__float_drag_force_fund.fig
       hash: md5
-      md5: 207302c6d81279b92caa4b0ef8f78cce
-      size: 39586
+      md5: 0c830c5d4fce1785c091a1bf221fd5d3
+      size: 46317
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__float_drag_force_fund.svg
       hash: md5
-      md5: bc2d7d9470b0a91f4dc67c5d116a4d0a
-      size: 125556
+      md5: 862d7b14ecd20a159039e7ac171bf0d2
+      size: 145483
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__float_drag_force_phase.fig
       hash: md5
-      md5: 9a913fc683a30156e3f3b2662cbe7723
-      size: 41043
+      md5: bb1164da297bbdec0dbf0be7884f4be1
+      size: 51587
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__float_drag_force_phase.svg
       hash: md5
-      md5: 0ecd02f379ce0cdee5e92b0f0a86aeb4
-      size: 77711
+      md5: e7e1b6a093ad831c9ed788fa6a0570cd
+      size: 119248
     - path: results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__float_phase.fig
       hash: md5
-      md5: 6568bc32c119dc76e857fcb67780bb1e
-      size: 41595
+      md5: ab0338ee66478a5b23148ef22d53717e
+      size: 47167
     - path: results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__float_phase.svg
       hash: md5
-      md5: dfba2e842930c64851ec063b7b52ab86
-      size: 95145
+      md5: 6ae1139bd88e1210745e6aec8bd96d23
+      size: 120899
     - path: results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__force_pto.fig
       hash: md5
-      md5: a4e1c0db1bc26d5d6eb717cf0906aa21
-      size: 39707
+      md5: 06b8f020494070784dab7f8831e2dfab
+      size: 46964
     - path: results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__force_pto.svg
       hash: md5
-      md5: 562a711839a227dc3f37720c08741562
-      size: 126824
+      md5: de9542c39817a9af9eeef88b44675e5a
+      size: 119857
     - path: results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__power_elec_sat.fig
       hash: md5
-      md5: 0c87be4a89c405026d3b0345857d7d3a
-      size: 40801
+      md5: 8ea6057da4f12add070f420fce0db37b
+      size: 40800
     - path: results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__power_elec_sat.svg
       hash: md5
-      md5: 0d46c70b75c95743a4cc5622b7c69e18
-      size: 78823
+      md5: 155bbd763058bc43674ead054bfbecf9
+      size: 78893
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__power_mech_unsat.fig
       hash: md5
-      md5: 0095420eac106e509f0da9d3ed2a08fa
-      size: 39743
+      md5: 4c28f033bbed9d0145906dea313315dd
+      size: 46762
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__power_mech_unsat.svg
       hash: md5
-      md5: 2ddb7cf3cb48df68bc72ff624543c9f7
-      size: 72236
+      md5: e1371526ff3edcb7526542abe445d4e9
+      size: 100355
     - path: results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__rel_phase.fig
       hash: md5
-      md5: f5aaef14280f71a0d941934823a7d8fb
-      size: 40611
+      md5: bb7d1d0d7a7b9726f7ce38e74128e273
+      size: 47097
     - path: results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__rel_phase.svg
       hash: md5
-      md5: daa8798fa04479b9439b61da43dd68f2
-      size: 70266
+      md5: 4dafc057bea2bd5a0f5e52775712f5f1
+      size: 87777
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__relative_amplitude.fig
       hash: md5
-      md5: c1e5ce4cd584ddfccea83101c2b23244
-      size: 40826
+      md5: 8077e37ebafa6d7cbffc6de2955a97ff
+      size: 46019
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__relative_amplitude.svg
       hash: md5
-      md5: 05e2bc81eb79db342f20c549f9221bd8
-      size: 79172
+      md5: 938256b22fab200a9dcaa56c2026707c
+      size: 93438
     - path: results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__spar_amplitude.fig
       hash: md5
-      md5: 9e2a83a1a06274a4ef079fe4595ec8ed
-      size: 40112
+      md5: 6ddb5e2c5c7ff09749d35e924e1e3d69
+      size: 45174
     - path: results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__spar_amplitude.svg
       hash: md5
-      md5: 7fab62a5863a94fef2d01ec23f32b878
-      size: 73116
+      md5: 175315d9f9ea37c3f4c2cc7b56dd5965
+      size: 84716
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__spar_drag_force_fund.fig
       hash: md5
-      md5: 3ca6d47fb3ed9929fcb60fd72a7cc3e8
-      size: 39620
+      md5: 5d9863b145e2e1f9d039c3cd00bbb634
+      size: 47043
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__spar_drag_force_fund.svg
       hash: md5
-      md5: 7afdd532b0b68c084344cb76d4c7c3db
-      size: 126381
+      md5: c33e4c4a55f9f6481445cf2e774536fd
+      size: 122680
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__spar_drag_force_phase.fig
       hash: md5
-      md5: de0e85e2b567988b718eff849618b751
-      size: 39567
+      md5: 5a627e84460048e2e9909283d79eb4dc
+      size: 49351
     - path: 
         results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__spar_drag_force_phase.svg
       hash: md5
-      md5: 8c68f6162a23967bf8c1964de121538e
-      size: 71584
+      md5: fa2279db146746a0645b2f11bec743fc
+      size: 113293
     - path: results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__spar_phase.fig
       hash: md5
-      md5: 6bac7bb54a7d432d1628d8a574f28bde
-      size: 38823
+      md5: 750e250695f48cf4fafd307788be12e4
+      size: 45470
     - path: results/Wecsim/wecsim_wcsm_multi_drag_on_meem_on__spar_phase.svg
       hash: md5
-      md5: e105779220122dae5fc7a3085cfb0720
-      size: 75939
+      md5: 3257e7bc2e1b059cef0c248410a9527e
+      size: 93689
     - path: results/Wecsim/wecsim_wcsm_single__histogram.fig
       hash: md5
-      md5: 04ed3c96146c41a44100da8152de6eb4
-      size: 46129
+      md5: 879ca40ea1da7c18d4a485a17df7905e
+      size: 54466
     - path: results/Wecsim/wecsim_wcsm_single__histogram.svg
       hash: md5
-      md5: 893123c5fac23ec80f7283b9efbe08cf
-      size: 317748
+      md5: e6c95283c768bf99131a355c5feadffc
+      size: 392643
     - path: 
         results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__CW_to_CW_max.fig
       hash: md5
-      md5: 4780663b10f271b308137c580e5059c5
-      size: 39406
+      md5: 2e5b6d3786b076db22b8dc40b9160a0c
+      size: 48050
     - path: 
         results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__CW_to_CW_max.svg
       hash: md5
-      md5: 7745a9e63a0a1f306de44babdaa8bac4
-      size: 71543
+      md5: 16cb60a3215eab88a2add03e1b2bf3c7
+      size: 124916
     - path: results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__PTO_damping.fig
       hash: md5
-      md5: f27573e379dc335df7389cc26a0aa0f2
-      size: 40650
+      md5: 388797560ab446d9e937271b68eb53aa
+      size: 40647
     - path: results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__PTO_damping.svg
       hash: md5
       md5: 31ecc608e4a80f4311d955614267204f
@@ -33518,54 +33594,54 @@ stages:
     - path: 
         results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__float_amplitude.fig
       hash: md5
-      md5: afaf8be07945045c55a6834f193ac069
-      size: 39467
+      md5: 5c7cbbeed0f8a35822e303f8ed336f7e
+      size: 46629
     - path: 
         results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__float_amplitude.svg
       hash: md5
-      md5: 9a7d92f9152bb17e1a9c21d831fcebab
-      size: 71205
+      md5: fd95a386a428be6ca04b60b30628bab2
+      size: 98579
     - path: 
         results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__float_drag_force_fund.fig
       hash: md5
-      md5: 919d9cda35ffce52715c52a472da0ea0
-      size: 37940
+      md5: b9378aae5721baca5b3c48e05483ccde
+      size: 38827
     - path: 
         results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__float_drag_force_fund.svg
       hash: md5
-      md5: 6612464eb8d08dbdf02d438de1780739
-      size: 75004
+      md5: f770b4465ee2aa0d526429d221ad484f
+      size: 78929
     - path: 
         results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__float_drag_force_phase.fig
       hash: md5
-      md5: 8955051ec398dff3b17080b1d211b1f0
-      size: 37936
+      md5: 690365915a0cdfdb9d4261577b97dbf2
+      size: 38826
     - path: 
         results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__float_drag_force_phase.svg
       hash: md5
-      md5: 6612464eb8d08dbdf02d438de1780739
-      size: 75004
+      md5: f770b4465ee2aa0d526429d221ad484f
+      size: 78929
     - path: results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__float_phase.fig
       hash: md5
-      md5: 92b219092ad507ea21594862f247d129
-      size: 38169
+      md5: 81669ad5084cab0ddba88cd7c6305e27
+      size: 42931
     - path: results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__float_phase.svg
       hash: md5
-      md5: 092b2cb9504e78c582230228bde26cad
-      size: 69961
+      md5: d3d8093301a17af48d3f50c3883955ba
+      size: 79166
     - path: results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__force_pto.fig
       hash: md5
-      md5: 867e5533ac33638338ac859377f0351a
-      size: 39664
+      md5: 81a3ec5c0a93ecba05feda8d8afd755d
+      size: 47790
     - path: results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__force_pto.svg
       hash: md5
-      md5: 517009186a1fa306d4681819888bb4e2
-      size: 128025
+      md5: 44917338ee43d00b144530ed290a1f38
+      size: 205641
     - path: 
         results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__power_elec_sat.fig
       hash: md5
-      md5: 6e57ff179e935c2d1183d89ea2b66b77
-      size: 39638
+      md5: ba713260a90dc3af09a4e6ecdbf8c22d
+      size: 39642
     - path: 
         results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__power_elec_sat.svg
       hash: md5
@@ -33574,136 +33650,136 @@ stages:
     - path: 
         results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__power_mech_unsat.fig
       hash: md5
-      md5: 255f33b9ae6d0cc13ebfcabb0b8c677c
-      size: 39527
+      md5: f44c320522fc585afd4df7196adc8467
+      size: 49708
     - path: 
         results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__power_mech_unsat.svg
       hash: md5
-      md5: c582348a5dae398cbb3f98e6929f361e
-      size: 140259
+      md5: e78397dfaf101cd213fa718d501627b9
+      size: 274403
     - path: results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__rel_phase.fig
       hash: md5
-      md5: 6c65f01c3d2e366d1c0fcb52527d0e0a
-      size: 38169
+      md5: 777563b852fe613b0aebd104a5a315c0
+      size: 42928
     - path: results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__rel_phase.svg
       hash: md5
-      md5: 092b2cb9504e78c582230228bde26cad
-      size: 69961
+      md5: f82663b6ed7201c92c96d0f9b359e33b
+      size: 79106
     - path: 
         results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__relative_amplitude.fig
       hash: md5
-      md5: 4ef270be6fb73e0191e85564c091404c
-      size: 39468
+      md5: 7968248c281d0b859ccbfc1d9959cc07
+      size: 46628
     - path: 
         results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__relative_amplitude.svg
       hash: md5
-      md5: 9a7d92f9152bb17e1a9c21d831fcebab
-      size: 71205
+      md5: fd95a386a428be6ca04b60b30628bab2
+      size: 98579
     - path: 
         results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__spar_amplitude.fig
       hash: md5
-      md5: 4395142879e3a793d1c28a86da9080a3
-      size: 37939
+      md5: e86ec317e272831dc404cd38abbd72e2
+      size: 38828
     - path: 
         results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__spar_amplitude.svg
       hash: md5
-      md5: 6612464eb8d08dbdf02d438de1780739
-      size: 75004
+      md5: f770b4465ee2aa0d526429d221ad484f
+      size: 78929
     - path: 
         results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__spar_drag_force_fund.fig
       hash: md5
-      md5: 96384dfe09df2e8887c9f09eeda56c99
-      size: 37937
+      md5: 91a423aa96eca8a5516af2ad6ca17b89
+      size: 38830
     - path: 
         results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__spar_drag_force_fund.svg
       hash: md5
-      md5: 6612464eb8d08dbdf02d438de1780739
-      size: 75004
+      md5: f770b4465ee2aa0d526429d221ad484f
+      size: 78929
     - path: 
         results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__spar_drag_force_phase.fig
       hash: md5
-      md5: af73332fa2db694194f750f32a757d8c
-      size: 37938
+      md5: 25cd8c73ef4dfa9ef851af2d545b15b5
+      size: 38826
     - path: 
         results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__spar_drag_force_phase.svg
       hash: md5
-      md5: 6612464eb8d08dbdf02d438de1780739
-      size: 75004
+      md5: f770b4465ee2aa0d526429d221ad484f
+      size: 78929
     - path: results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__spar_phase.fig
       hash: md5
-      md5: d1b2ea862b10e781f423859aa71752e1
-      size: 37946
+      md5: 2976ca01af50edba86011ca9369eda65
+      size: 41878
     - path: results/Wecsim/wecsim_wcsm_single_drag_off_meem_off__spar_phase.svg
       hash: md5
-      md5: 6612464eb8d08dbdf02d438de1780739
-      size: 75004
+      md5: 2774b874070956269dfdd6ca68e97b46
+      size: 90870
     - path: results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__CW_to_CW_max.fig
       hash: md5
-      md5: 2cf0b9046c2ee25ac3c555367c563b0c
-      size: 39528
+      md5: caea787893f8f23136e0f55f8afd7334
+      size: 45049
     - path: results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__CW_to_CW_max.svg
       hash: md5
-      md5: 2c286af01dc298548f1623c55a6b5fab
-      size: 74093
+      md5: b1c66f686ed0fe3b6ab0f803a297d193
+      size: 78268
     - path: results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__PTO_damping.fig
       hash: md5
-      md5: 126d396a9c5f7462ceb75260e14f4f63
-      size: 44151
+      md5: 27a2c5fbf20b3a7dfcec831d0c0f3f05
+      size: 44142
     - path: results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__PTO_damping.svg
       hash: md5
-      md5: 358de1d145dc6ea51019794989c888f5
-      size: 145929
+      md5: a6a37660e97b966a59a5a5e718140dfa
+      size: 145870
     - path: 
         results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__float_amplitude.fig
       hash: md5
-      md5: c8ad99d1bd10775ae5a060b47f327831
-      size: 39567
+      md5: 43fbf21acb15ad617acf5a8189ebb364
+      size: 43250
     - path: 
         results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__float_amplitude.svg
       hash: md5
-      md5: e64b920175272ff661d19fea2bda6d8e
-      size: 71417
+      md5: bb317ac340828514e8378e693d94840f
+      size: 80067
     - path: 
         results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__float_drag_force_fund.fig
       hash: md5
-      md5: 0c3a7f4bd8260a94dbdfd2af94ed6253
-      size: 37939
+      md5: 0f502f8ecb17f80619342f7bc4cf8177
+      size: 38826
     - path: 
         results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__float_drag_force_fund.svg
       hash: md5
-      md5: 6612464eb8d08dbdf02d438de1780739
-      size: 75004
+      md5: f770b4465ee2aa0d526429d221ad484f
+      size: 78929
     - path: 
         results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__float_drag_force_phase.fig
       hash: md5
-      md5: 737c2a2a50834f831c114e25801a6b41
-      size: 37940
+      md5: 08d75f45b3b4c49a11719ef590b0f894
+      size: 38826
     - path: 
         results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__float_drag_force_phase.svg
       hash: md5
-      md5: 6612464eb8d08dbdf02d438de1780739
-      size: 75004
+      md5: f770b4465ee2aa0d526429d221ad484f
+      size: 78929
     - path: results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__float_phase.fig
       hash: md5
-      md5: 1b1723407ba78f34b14efb1284a1ff7d
-      size: 38083
+      md5: 8d6774e1a82a911e0640984977c42a7e
+      size: 41845
     - path: results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__float_phase.svg
       hash: md5
-      md5: 79a4541f3b974c56753831ce9b8aa832
-      size: 69924
+      md5: 377d4625d439da34f73a8e7a81173725
+      size: 72338
     - path: results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__force_pto.fig
       hash: md5
-      md5: b7219da6b50cdb2d15ac40845fbdd15e
-      size: 39834
+      md5: 2c36f50e230cf380ddc4f3c8e5cb7259
+      size: 46008
     - path: results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__force_pto.svg
       hash: md5
-      md5: 5329d6455a08a2545470f2a33f9afecf
-      size: 130473
+      md5: 383940b0247636140ae698133195e09e
+      size: 122328
     - path: 
         results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__power_elec_sat.fig
       hash: md5
-      md5: f512b0e955bb18ad8dd18e61e6b68361
-      size: 39639
+      md5: acae92c903f366d24240ad107fa57d6b
+      size: 39638
     - path: 
         results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__power_elec_sat.svg
       hash: md5
@@ -33712,136 +33788,136 @@ stages:
     - path: 
         results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__power_mech_unsat.fig
       hash: md5
-      md5: acc3b60c8480bc1c1e1d52cc8ee6d1d0
-      size: 39528
+      md5: 61510b240b2d223c4097ddf1e0150cf5
+      size: 47254
     - path: 
         results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__power_mech_unsat.svg
       hash: md5
-      md5: c1f3de9095b7ef88fb271d3d5dac1ef5
-      size: 140280
+      md5: beb470748846561c2568d00e858dcb0b
+      size: 147574
     - path: results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__rel_phase.fig
       hash: md5
-      md5: 379ac61dce2162656fb29d8fd8a77777
-      size: 38085
+      md5: 61f0d9218463a17893503aee42557deb
+      size: 41926
     - path: results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__rel_phase.svg
       hash: md5
-      md5: 79a4541f3b974c56753831ce9b8aa832
-      size: 69924
+      md5: dc29bf6122c591da16da971fa124f24f
+      size: 71949
     - path: 
         results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__relative_amplitude.fig
       hash: md5
-      md5: b72bda94160a611dd4cb68840d463ca9
-      size: 39567
+      md5: 44c737aee64d0ce8c759e35d9c2621ca
+      size: 43244
     - path: 
         results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__relative_amplitude.svg
       hash: md5
-      md5: e64b920175272ff661d19fea2bda6d8e
-      size: 71417
+      md5: bb317ac340828514e8378e693d94840f
+      size: 80067
     - path: 
         results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__spar_amplitude.fig
       hash: md5
-      md5: 4b1f3da1befbab2c8860154737ddfcec
-      size: 37936
+      md5: 12e6aba21db1c440fd8f34d242f7a4d3
+      size: 38829
     - path: 
         results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__spar_amplitude.svg
       hash: md5
-      md5: 6612464eb8d08dbdf02d438de1780739
-      size: 75004
+      md5: f770b4465ee2aa0d526429d221ad484f
+      size: 78929
     - path: 
         results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__spar_drag_force_fund.fig
       hash: md5
-      md5: dfc408a771af727222e87e5713638a00
-      size: 37940
+      md5: 93679d9b3cf84f939ccf39270a439349
+      size: 38827
     - path: 
         results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__spar_drag_force_fund.svg
       hash: md5
-      md5: 6612464eb8d08dbdf02d438de1780739
-      size: 75004
+      md5: f770b4465ee2aa0d526429d221ad484f
+      size: 78929
     - path: 
         results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__spar_drag_force_phase.fig
       hash: md5
-      md5: 19749d91cb381b377876ea2a508b084f
-      size: 37940
+      md5: 2af9bb43e24d7c77b0510046b0bf92bc
+      size: 38826
     - path: 
         results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__spar_drag_force_phase.svg
       hash: md5
-      md5: 6612464eb8d08dbdf02d438de1780739
-      size: 75004
+      md5: f770b4465ee2aa0d526429d221ad484f
+      size: 78929
     - path: results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__spar_phase.fig
       hash: md5
-      md5: 59fcb3e996d9493d924f15ee344664d5
-      size: 37945
+      md5: 42717daf38b3b471332e3a213e580758
+      size: 41879
     - path: results/Wecsim/wecsim_wcsm_single_drag_off_meem_on__spar_phase.svg
       hash: md5
-      md5: 6612464eb8d08dbdf02d438de1780739
-      size: 75004
+      md5: 2774b874070956269dfdd6ca68e97b46
+      size: 90870
     - path: results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__CW_to_CW_max.fig
       hash: md5
-      md5: 7c50f53adab094c29998e1f8adf26e6b
-      size: 39818
+      md5: cbefa58b32cd3a8170737bc0f97a0183
+      size: 48011
     - path: results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__CW_to_CW_max.svg
       hash: md5
-      md5: 4bfcdfed1cc5444aaadc4dc35c6a9132
-      size: 73102
+      md5: 2813f3a1fb4f3b697cbc51422736f65d
+      size: 100309
     - path: results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__PTO_damping.fig
       hash: md5
-      md5: ee9caf6cebedec522941d4ad6812f5bf
-      size: 46519
+      md5: f194fc03b63614c6207b2a2c39b815f1
+      size: 42219
     - path: results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__PTO_damping.svg
       hash: md5
-      md5: 7cad418038377e5305013b12e201d03b
-      size: 112810
+      md5: cb67749a893d47dd3f23cde87ca064a6
+      size: 120986
     - path: 
         results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__float_amplitude.fig
       hash: md5
-      md5: 7d6b73a072b44bd188bacba6358b3834
-      size: 40614
+      md5: d553636fc42cfe244818a42786b1baac
+      size: 49207
     - path: 
         results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__float_amplitude.svg
       hash: md5
-      md5: a3542a9eb6b61e134bb210f0f052e3c6
-      size: 76223
+      md5: 89f289ba91412f07249acf87cd0d1777
+      size: 99868
     - path: 
         results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__float_drag_force_fund.fig
       hash: md5
-      md5: 194486ad7c19a81724d6a435406c4bf9
-      size: 39572
+      md5: 4332bd2ecb7e09bd9e03106fbbb119cb
+      size: 48499
     - path: 
         results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__float_drag_force_fund.svg
       hash: md5
-      md5: b729e8b762c5ac427b7edd9c5300d81d
-      size: 131139
+      md5: ed67749f06f1689e7882044e5bf3ee34
+      size: 159731
     - path: 
         results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__float_drag_force_phase.fig
       hash: md5
-      md5: 4718fa10a401e6d7b9bf5c68a19dd603
-      size: 38876
+      md5: 94695280f86042758329e1fd029ae113
+      size: 47355
     - path: 
         results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__float_drag_force_phase.svg
       hash: md5
-      md5: 2f30301bf564be500d02b047db8cda88
-      size: 68712
+      md5: e4632d644b19ee4877ac0b73a160e628
+      size: 115965
     - path: results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__float_phase.fig
       hash: md5
-      md5: c4d5908838d56cbb158f5367a27c9370
-      size: 39153
+      md5: 24898dcdecc7d80e851322d650a4b449
+      size: 42832
     - path: results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__float_phase.svg
       hash: md5
-      md5: 89e086279078c2bf7e3fa871d7a7ffb4
-      size: 69915
+      md5: f6454caf232aabc841497a4608598e74
+      size: 70962
     - path: results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__force_pto.fig
       hash: md5
-      md5: 708a273ff73b118fc9ad1fbac7430142
-      size: 39634
+      md5: 99853ca38432e1e4175d083461255bce
+      size: 48189
     - path: results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__force_pto.svg
       hash: md5
-      md5: 87faeafdbee27cb436020c0df7f4741c
-      size: 123215
+      md5: 511247ba69803bfca2b4fc24e845bf9b
+      size: 136815
     - path: 
         results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__power_elec_sat.fig
       hash: md5
-      md5: 1f888bf79623c76b42175a806177fad7
-      size: 40603
+      md5: 6e102258c89aebca980f7817d756396b
+      size: 40604
     - path: 
         results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__power_elec_sat.svg
       hash: md5
@@ -33850,136 +33926,136 @@ stages:
     - path: 
         results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__power_mech_unsat.fig
       hash: md5
-      md5: 2551d6d80d5b55241997235fecc80d2d
-      size: 39154
+      md5: dafc633f10e83fd6984092382debfcdd
+      size: 47606
     - path: 
         results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__power_mech_unsat.svg
       hash: md5
-      md5: 9a0d8238e6027e2fc84c297ce754d05f
-      size: 76275
+      md5: 77881923bb0fcddf45881b5c277beab1
+      size: 94835
     - path: results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__rel_phase.fig
       hash: md5
-      md5: cb23e986ae610ece3d8b8fc323aca9d4
-      size: 39148
+      md5: 21a787f3d09a6bd4da5926ffc45e1b3d
+      size: 42891
     - path: results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__rel_phase.svg
       hash: md5
-      md5: 89e086279078c2bf7e3fa871d7a7ffb4
-      size: 69915
+      md5: fb561610a5671e879419eaf03d137797
+      size: 70902
     - path: 
         results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__relative_amplitude.fig
       hash: md5
-      md5: 63897ee17e98d44f7daab45651039c65
-      size: 40618
+      md5: e0130f682a76877c065526047f07838e
+      size: 49206
     - path: 
         results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__relative_amplitude.svg
       hash: md5
-      md5: a3542a9eb6b61e134bb210f0f052e3c6
-      size: 76223
+      md5: 89f289ba91412f07249acf87cd0d1777
+      size: 99868
     - path: 
         results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__spar_amplitude.fig
       hash: md5
-      md5: a267842127e9aee2d2bcff7caa49059d
-      size: 37937
+      md5: ac79f94aebf9ce219fb18ccf60cb2efb
+      size: 38829
     - path: 
         results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__spar_amplitude.svg
       hash: md5
-      md5: 6612464eb8d08dbdf02d438de1780739
-      size: 75004
+      md5: f770b4465ee2aa0d526429d221ad484f
+      size: 78929
     - path: 
         results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__spar_drag_force_fund.fig
       hash: md5
-      md5: 6014d9f040f2196bf857263031646232
-      size: 40238
+      md5: 488703a506d9aac3f96426729926fefa
+      size: 44455
     - path: 
         results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__spar_drag_force_fund.svg
       hash: md5
-      md5: 4ae17c7f691f7f5ff06cecb00208e863
-      size: 133614
+      md5: da18c1133ad75a1aaaf990ec7b72a803
+      size: 131813
     - path: 
         results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__spar_drag_force_phase.fig
       hash: md5
-      md5: 1f4e0b16afc57b3c9785088a17f27450
-      size: 37939
+      md5: f9d0acc7c127be4dd83f75a9960c2858
+      size: 42773
     - path: 
         results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__spar_drag_force_phase.svg
       hash: md5
-      md5: 6612464eb8d08dbdf02d438de1780739
-      size: 75004
+      md5: 3491acfc1794e726c38a46646b29fd6a
+      size: 78612
     - path: results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__spar_phase.fig
       hash: md5
-      md5: a2c5b3800aa4bf911138515dcb87d7e3
-      size: 37945
+      md5: e11f3695d71db2bbde650dc7c27092fc
+      size: 41881
     - path: results/Wecsim/wecsim_wcsm_single_drag_on_meem_off__spar_phase.svg
       hash: md5
-      md5: 6612464eb8d08dbdf02d438de1780739
-      size: 75004
+      md5: 2774b874070956269dfdd6ca68e97b46
+      size: 90870
     - path: results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__CW_to_CW_max.fig
       hash: md5
-      md5: 819ccc496fcd71dc2dd210c65b88e664
-      size: 40056
+      md5: 2faa2a2d4415b6959cc6a85c23a87c26
+      size: 46498
     - path: results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__CW_to_CW_max.svg
       hash: md5
-      md5: 3858d27787047ecb69f05324a5bd9b82
-      size: 73806
+      md5: 644de68f6f5d67d3d78caa8ae3743eb3
+      size: 102835
     - path: results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__PTO_damping.fig
       hash: md5
-      md5: de43a11caf145827b475ddcb3d147f8a
-      size: 47377
+      md5: 75da80b3fd0dfe572378866b3c1f4f3b
+      size: 47342
     - path: results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__PTO_damping.svg
       hash: md5
-      md5: e7e68d63c733c40eac7501eb7fe95ebf
-      size: 132716
+      md5: d98279cdc6c8da68c73eeea2da27e60f
+      size: 132589
     - path: 
         results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__float_amplitude.fig
       hash: md5
-      md5: 4f43bfc75dd5f22564fafc9ad675e2ac
-      size: 40586
+      md5: ff3cc22f76061fb49697d8b7a727e1c5
+      size: 46796
     - path: 
         results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__float_amplitude.svg
       hash: md5
-      md5: 7d8da84e49a70fff6a9ba5da8437b1f9
-      size: 76316
+      md5: 7226d70c3caea40c99aa12596c89b2da
+      size: 92878
     - path: 
         results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__float_drag_force_fund.fig
       hash: md5
-      md5: ba14b12b6b33b6966adf7faf97063e94
-      size: 39497
+      md5: 2f78ce2df07d62634b425146f36656fe
+      size: 44936
     - path: 
         results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__float_drag_force_fund.svg
       hash: md5
-      md5: 574398658c098763c307452331ae8c64
-      size: 131023
+      md5: c11a5168f333bdd5c74791929c31a1fa
+      size: 129567
     - path: 
         results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__float_drag_force_phase.fig
       hash: md5
-      md5: e58c8069c4e5867605e7e302c7792afc
-      size: 38927
+      md5: a95fa6a5c8f3ac6f5dc7485229d5f99d
+      size: 47539
     - path: 
         results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__float_drag_force_phase.svg
       hash: md5
-      md5: 12ce6f348e744d0eb1cb598ce4c5f37a
-      size: 68068
+      md5: 93eb8fbf9eba26fd948b15c2679814d1
+      size: 114269
     - path: results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__float_phase.fig
       hash: md5
-      md5: 760957e3935b248d15fc1c6650f0fa5e
-      size: 38836
+      md5: 5452a76fca3e147f26968c2ccd5646e5
+      size: 42940
     - path: results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__float_phase.svg
       hash: md5
-      md5: 4dda0b71e11ddcd2b913284f2768e7d6
-      size: 74282
+      md5: 4fd9ec8b6cc2e4703dbbf728bfe196ef
+      size: 77849
     - path: results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__force_pto.fig
       hash: md5
-      md5: 5a43ef26c4522e79fab91b9799f68cd9
-      size: 39704
+      md5: e13343c61678243fb353feee5743af2e
+      size: 43708
     - path: results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__force_pto.svg
       hash: md5
-      md5: 86a6b0dd6591a4275195cd489de77e28
-      size: 128660
+      md5: 60172a69e1898f0a7c0d74f1ac805766
+      size: 118001
     - path: 
         results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__power_elec_sat.fig
       hash: md5
-      md5: 640ec03397349da0b46f9f922c877e2b
-      size: 40339
+      md5: 1bf166085bd318d89772c07b2e4d5957
+      size: 40347
     - path: 
         results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__power_elec_sat.svg
       hash: md5
@@ -33988,69 +34064,69 @@ stages:
     - path: 
         results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__power_mech_unsat.fig
       hash: md5
-      md5: e5b12c0d104bd148fd94986f5cc25f1d
-      size: 39117
+      md5: d5483823678527281db13329287aa50a
+      size: 45874
     - path: 
         results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__power_mech_unsat.svg
       hash: md5
-      md5: b374f3ead85d2a3c017e8c2c59dc81c6
-      size: 75911
+      md5: c3d7752dfc87b37c013239cd319f9e80
+      size: 96276
     - path: results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__rel_phase.fig
       hash: md5
-      md5: e7febc3de667415ba7ca437441b3c37c
-      size: 38839
+      md5: 4e222ebbf550cf30a9cbbf265e0796c3
+      size: 42953
     - path: results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__rel_phase.svg
       hash: md5
-      md5: 4dda0b71e11ddcd2b913284f2768e7d6
-      size: 74282
+      md5: dd2da06624359d00ad1d4a8ea5f40bf9
+      size: 77513
     - path: 
         results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__relative_amplitude.fig
       hash: md5
-      md5: 0b04c6dbf181653aaebd47bd83286972
-      size: 40584
+      md5: c6ab1b8c6573c7d95e6a09b45f3c2d8a
+      size: 46796
     - path: 
         results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__relative_amplitude.svg
       hash: md5
-      md5: 7d8da84e49a70fff6a9ba5da8437b1f9
-      size: 76316
+      md5: 7226d70c3caea40c99aa12596c89b2da
+      size: 92878
     - path: 
         results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__spar_amplitude.fig
       hash: md5
-      md5: 44bb262d7e6a5ebffe3d235a22f114fe
-      size: 37935
+      md5: 361024bc1a72d49221fe807deb48e2b2
+      size: 38827
     - path: 
         results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__spar_amplitude.svg
       hash: md5
-      md5: 6612464eb8d08dbdf02d438de1780739
-      size: 75004
+      md5: f770b4465ee2aa0d526429d221ad484f
+      size: 78929
     - path: 
         results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__spar_drag_force_fund.fig
       hash: md5
-      md5: c5ae2ad12d34318b36ec2cc6695a96a7
-      size: 40233
+      md5: 70dc2662216b44c197778323d547a068
+      size: 44456
     - path: 
         results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__spar_drag_force_fund.svg
       hash: md5
-      md5: 4ae17c7f691f7f5ff06cecb00208e863
-      size: 133614
+      md5: da18c1133ad75a1aaaf990ec7b72a803
+      size: 131813
     - path: 
         results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__spar_drag_force_phase.fig
       hash: md5
-      md5: a36afd70162fc1f662ca4254a1861390
-      size: 37937
+      md5: b9cc967d528ecc1ed09ba8cbf6c13b52
+      size: 42774
     - path: 
         results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__spar_drag_force_phase.svg
       hash: md5
-      md5: 6612464eb8d08dbdf02d438de1780739
-      size: 75004
+      md5: 3491acfc1794e726c38a46646b29fd6a
+      size: 78612
     - path: results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__spar_phase.fig
       hash: md5
-      md5: 2293b6002fdbc7091656173bb20f41cb
-      size: 37946
+      md5: b46eb8beb08965f5967bee53ed2a7b12
+      size: 41883
     - path: results/Wecsim/wecsim_wcsm_single_drag_on_meem_on__spar_phase.svg
       hash: md5
-      md5: 6612464eb8d08dbdf02d438de1780739
-      size: 75004
+      md5: 2774b874070956269dfdd6ca68e97b46
+      size: 90870
   svg2pdf-figs@SweepGeoms/sweep_geoms_line:
     cmd: calkit export inkscape "results/SweepGeoms/sweep_geoms_line.svg" -o 
       "results/SweepGeoms/sweep_geoms_line.pdf" --env inkscape
@@ -34069,3 +34145,352 @@ stages:
       hash: md5
       md5: 37cfaeba3509987a64a80812c7f7121e
       size: 336673
+  build-AOR-paper-diff-aor-revisions-round-1:
+    cmd: calkit latex diff -e tex --no-check --from aor-revisions-round-1 
+      --revision-key b991f3aadee4 -r 
+      pubs/applied-ocean-research-model/.latexmkrc --input 
+      pubs/applied-ocean-research-model/sections/ --input 
+      pubs/applied-ocean-research-model/figs/from-matlab/ --input 
+      pubs/applied-ocean-research-model/figs/manual/ --input 
+      pubs/applied-ocean-research-model/figs/tikz/ --input 
+      pubs/applied-ocean-research-model/tables/ --input 
+      pubs/applied-ocean-research-model/numeric-results.tex --input 
+      pubs/applied-ocean-research-model/elsarticle-num-names.bst --input 
+      pubs/applied-ocean-research-model/references.bib --input 
+      pubs/applied-ocean-research-model/zotero-meem-refs.bib --input 
+      pubs/applied-ocean-research-model/commands-aor.tex --input 
+      pubs/applied-ocean-research-model/shared-pkg.tex --input 
+      pubs/applied-ocean-research-model/cas-dc.cls --input 
+      pubs/applied-ocean-research-model/cas-common.sty --input 
+      pubs/applied-ocean-research-model/stars-cc-by-sa.tex --input 
+      pubs/applied-ocean-research-model/glossary/ --input 
+      pubs/applied-ocean-research-model/figs/from-matlab --input 
+      pubs/applied-ocean-research-model/numbers.json --input 
+      pubs/applied-ocean-research-model/figs/manual --input 
+      results/SweepGeoms/end.json --input results/Wecsim/end.json --input 
+      mdocean/__version__.toml --input 
+      pubs/applied-ocean-research-model/appendices.tex --input 
+      pubs/applied-ocean-research-model/content.tex --input 
+      pubs/applied-ocean-research-model/figure-widths.tex --input 
+      pubs/applied-ocean-research-model/table-column-specs.tex --output-dir 
+      .calkit/latex-diffs/aor-revisions-round-1 
+      pubs/applied-ocean-research-model/main.tex
+    deps:
+    - path: .calkit/env-locks/tex
+      hash: md5
+      md5: 72f03b31a33ecf030bb7b6fb7f244d72.dir
+      size: 2136
+      nfiles: 2
+    - path: 
+        .calkit/local/file-parts/calkit.yaml/reference-values/mccabe_wec_2025.json
+      hash: md5
+      md5: d5fd66da742aeb8fc7614322be967536
+      size: 29
+    - path: 
+        .calkit/local/file-parts/calkit.yaml/reference-values/trueworthy_wave_2020.json
+      hash: md5
+      md5: ab1eaa36969ab7f72d45ec0fca5f4829
+      size: 75
+    - path: mdocean/__version__.toml
+      hash: md5
+      md5: 59d0361a2702431d9aff1fe774474dd9
+      size: 22
+    - path: pubs/applied-ocean-research-model/.latexmkrc
+      hash: md5
+      md5: b929f922205382057613f24887ca40c6
+      size: 1146
+    - path: pubs/applied-ocean-research-model/_calkit/values.tex
+      hash: md5
+      md5: 764abefeaa0684a7668af9184192da44
+      size: 1244
+    - path: pubs/applied-ocean-research-model/appendices.tex
+      hash: md5
+      md5: 2457b0cd90f944966e36fffd5f650b99
+      size: 68
+    - path: pubs/applied-ocean-research-model/calkit.sty
+      hash: md5
+      md5: 911e67a5dd86bd69226395f651ae1ce5
+      size: 25404
+    - path: pubs/applied-ocean-research-model/cas-common.sty
+      hash: md5
+      md5: 00242fc4952e03b29bc3a5df9464e1bf
+      size: 76688
+    - path: pubs/applied-ocean-research-model/cas-dc.cls
+      hash: md5
+      md5: 2f95646e7b80682c76fa46acab457365
+      size: 4428
+    - path: pubs/applied-ocean-research-model/commands-aor.tex
+      hash: md5
+      md5: c86a58b17789706fef20e2c062320575
+      size: 975
+    - path: pubs/applied-ocean-research-model/content.tex
+      hash: md5
+      md5: 6ebaed4407d8da81a258c19f51e4bbc1
+      size: 6123
+    - path: pubs/applied-ocean-research-model/elsarticle-num-names.bst
+      hash: md5
+      md5: b24eb82d1afd0a3fa7d82c6efbe1f559
+      size: 28896
+    - path: pubs/applied-ocean-research-model/figs/from-matlab
+      hash: md5
+      md5: 32e9534409bf0e00d24710f7f4f5325b.dir
+      size: 8807782
+      nfiles: 60
+    - path: pubs/applied-ocean-research-model/figs/from-matlab/
+      hash: md5
+      md5: 32e9534409bf0e00d24710f7f4f5325b.dir
+      size: 8807782
+      nfiles: 60
+    - path: pubs/applied-ocean-research-model/figs/manual
+      hash: md5
+      md5: f694732c6fc628d1af03704b3fb76756.dir
+      size: 365432
+      nfiles: 4
+    - path: pubs/applied-ocean-research-model/figs/manual/
+      hash: md5
+      md5: f694732c6fc628d1af03704b3fb76756.dir
+      size: 365432
+      nfiles: 4
+    - path: pubs/applied-ocean-research-model/figs/tikz/
+      hash: md5
+      md5: 0b455113aed924840efbdb36b8a15844.dir
+      size: 91516
+      nfiles: 9
+    - path: pubs/applied-ocean-research-model/figure-widths.tex
+      hash: md5
+      md5: 1f17bb2c22685c70069cd385456c0b99
+      size: 9061
+    - path: pubs/applied-ocean-research-model/glossary/
+      hash: md5
+      md5: be3fb31541dcab624d595657c67cbd47.dir
+      size: 102541
+      nfiles: 7
+    - path: pubs/applied-ocean-research-model/main.tex
+      hash: md5
+      md5: 62d26f29aada30c41c341c330115c7fa
+      size: 14069
+    - path: pubs/applied-ocean-research-model/numbers.json
+      hash: md5
+      md5: 84a3b92fe8f09ddb6105f1cda5ece467
+      size: 356
+    - path: pubs/applied-ocean-research-model/numeric-results.tex
+      hash: md5
+      md5: 7d727323a951e08be40cace8d9b8bc75
+      size: 21677
+    - path: pubs/applied-ocean-research-model/references.bib
+      hash: md5
+      md5: 6094ee325e9e00334598587bb220ca01
+      size: 544369
+    - path: pubs/applied-ocean-research-model/sections/
+      hash: md5
+      md5: 3d4b68adf0a38dfce90fda7e70a145b8.dir
+      size: 495711
+      nfiles: 17
+    - path: pubs/applied-ocean-research-model/shared-pkg.tex
+      hash: md5
+      md5: ed5440216afadddeb5c1b4df643e522f
+      size: 5919
+    - path: pubs/applied-ocean-research-model/stars-cc-by-sa.tex
+      hash: md5
+      md5: 378d8f198d1909dfd5021d8c8d445467
+      size: 664
+    - path: pubs/applied-ocean-research-model/table-column-specs.tex
+      hash: md5
+      md5: 78ef8fe93270cf75650bbb458b8bfac8
+      size: 4697
+    - path: pubs/applied-ocean-research-model/tables/
+      hash: md5
+      md5: b6e0efc77eb330f15f637f9361f510bc.dir
+      size: 3109
+      nfiles: 4
+    - path: pubs/applied-ocean-research-model/zotero-meem-refs.bib
+      hash: md5
+      md5: 2b239e27c2b3fe0e1ff79c16314db608
+      size: 47709
+    - path: results/SweepGeoms/end.json
+      hash: md5
+      md5: bb8e57f5e817bd34598efeda7f88016c
+      size: 163
+    - path: results/Wecsim/end.json
+      hash: md5
+      md5: 7d812dd05b1ee1f9e06a8f8c81350832
+      size: 1494
+    outs:
+    - path: 
+        .calkit/latex-diffs/aor-revisions-round-1/pubs/applied-ocean-research-model/main.pdf
+      hash: md5
+      md5: 3a2daeb8720c6bd9a714199236adf40e
+      size: 14632814
+  build-AOR-paper-diff-main:
+    cmd: calkit latex diff -e tex --no-check --from main --revision-key 
+      ea9a094c767b -r pubs/applied-ocean-research-model/.latexmkrc --input 
+      pubs/applied-ocean-research-model/sections/ --input 
+      pubs/applied-ocean-research-model/figs/from-matlab/ --input 
+      pubs/applied-ocean-research-model/figs/manual/ --input 
+      pubs/applied-ocean-research-model/figs/tikz/ --input 
+      pubs/applied-ocean-research-model/tables/ --input 
+      pubs/applied-ocean-research-model/numeric-results.tex --input 
+      pubs/applied-ocean-research-model/elsarticle-num-names.bst --input 
+      pubs/applied-ocean-research-model/references.bib --input 
+      pubs/applied-ocean-research-model/zotero-meem-refs.bib --input 
+      pubs/applied-ocean-research-model/commands-aor.tex --input 
+      pubs/applied-ocean-research-model/shared-pkg.tex --input 
+      pubs/applied-ocean-research-model/cas-dc.cls --input 
+      pubs/applied-ocean-research-model/cas-common.sty --input 
+      pubs/applied-ocean-research-model/stars-cc-by-sa.tex --input 
+      pubs/applied-ocean-research-model/glossary/ --input 
+      pubs/applied-ocean-research-model/figs/from-matlab --input 
+      pubs/applied-ocean-research-model/numbers.json --input 
+      pubs/applied-ocean-research-model/figs/manual --input 
+      results/SweepGeoms/end.json --input results/Wecsim/end.json --input 
+      mdocean/__version__.toml --input 
+      pubs/applied-ocean-research-model/appendices.tex --input 
+      pubs/applied-ocean-research-model/content.tex --input 
+      pubs/applied-ocean-research-model/figure-widths.tex --input 
+      pubs/applied-ocean-research-model/table-column-specs.tex --output-dir 
+      .calkit/latex-diffs/main pubs/applied-ocean-research-model/main.tex
+    deps:
+    - path: .calkit/env-locks/tex
+      hash: md5
+      md5: 72f03b31a33ecf030bb7b6fb7f244d72.dir
+      size: 2136
+      nfiles: 2
+    - path: 
+        .calkit/local/file-parts/calkit.yaml/reference-values/mccabe_wec_2025.json
+      hash: md5
+      md5: d5fd66da742aeb8fc7614322be967536
+      size: 29
+    - path: 
+        .calkit/local/file-parts/calkit.yaml/reference-values/trueworthy_wave_2020.json
+      hash: md5
+      md5: ab1eaa36969ab7f72d45ec0fca5f4829
+      size: 75
+    - path: mdocean/__version__.toml
+      hash: md5
+      md5: 59d0361a2702431d9aff1fe774474dd9
+      size: 22
+    - path: pubs/applied-ocean-research-model/.latexmkrc
+      hash: md5
+      md5: b929f922205382057613f24887ca40c6
+      size: 1146
+    - path: pubs/applied-ocean-research-model/_calkit/values.tex
+      hash: md5
+      md5: 776a22e2802acbf8b8fb407d75119494
+      size: 1258
+    - path: pubs/applied-ocean-research-model/appendices.tex
+      hash: md5
+      md5: 2457b0cd90f944966e36fffd5f650b99
+      size: 68
+    - path: pubs/applied-ocean-research-model/calkit.sty
+      hash: md5
+      md5: 911e67a5dd86bd69226395f651ae1ce5
+      size: 25404
+    - path: pubs/applied-ocean-research-model/cas-common.sty
+      hash: md5
+      md5: 00242fc4952e03b29bc3a5df9464e1bf
+      size: 76688
+    - path: pubs/applied-ocean-research-model/cas-dc.cls
+      hash: md5
+      md5: 2f95646e7b80682c76fa46acab457365
+      size: 4428
+    - path: pubs/applied-ocean-research-model/commands-aor.tex
+      hash: md5
+      md5: c86a58b17789706fef20e2c062320575
+      size: 975
+    - path: pubs/applied-ocean-research-model/content.tex
+      hash: md5
+      md5: 6ebaed4407d8da81a258c19f51e4bbc1
+      size: 6123
+    - path: pubs/applied-ocean-research-model/elsarticle-num-names.bst
+      hash: md5
+      md5: b24eb82d1afd0a3fa7d82c6efbe1f559
+      size: 28896
+    - path: pubs/applied-ocean-research-model/figs/from-matlab
+      hash: md5
+      md5: 32e9534409bf0e00d24710f7f4f5325b.dir
+      size: 8807782
+      nfiles: 60
+    - path: pubs/applied-ocean-research-model/figs/from-matlab/
+      hash: md5
+      md5: 32e9534409bf0e00d24710f7f4f5325b.dir
+      size: 8807782
+      nfiles: 60
+    - path: pubs/applied-ocean-research-model/figs/manual
+      hash: md5
+      md5: f694732c6fc628d1af03704b3fb76756.dir
+      size: 365432
+      nfiles: 4
+    - path: pubs/applied-ocean-research-model/figs/manual/
+      hash: md5
+      md5: f694732c6fc628d1af03704b3fb76756.dir
+      size: 365432
+      nfiles: 4
+    - path: pubs/applied-ocean-research-model/figs/tikz/
+      hash: md5
+      md5: 0b455113aed924840efbdb36b8a15844.dir
+      size: 91516
+      nfiles: 9
+    - path: pubs/applied-ocean-research-model/figure-widths.tex
+      hash: md5
+      md5: 1f17bb2c22685c70069cd385456c0b99
+      size: 9061
+    - path: pubs/applied-ocean-research-model/glossary/
+      hash: md5
+      md5: be3fb31541dcab624d595657c67cbd47.dir
+      size: 102541
+      nfiles: 7
+    - path: pubs/applied-ocean-research-model/main.tex
+      hash: md5
+      md5: 62d26f29aada30c41c341c330115c7fa
+      size: 14069
+    - path: pubs/applied-ocean-research-model/numbers.json
+      hash: md5
+      md5: 84a3b92fe8f09ddb6105f1cda5ece467
+      size: 356
+    - path: pubs/applied-ocean-research-model/numeric-results.tex
+      hash: md5
+      md5: 7d727323a951e08be40cace8d9b8bc75
+      size: 21677
+    - path: pubs/applied-ocean-research-model/references.bib
+      hash: md5
+      md5: 6094ee325e9e00334598587bb220ca01
+      size: 544369
+    - path: pubs/applied-ocean-research-model/sections/
+      hash: md5
+      md5: 3d4b68adf0a38dfce90fda7e70a145b8.dir
+      size: 495711
+      nfiles: 17
+    - path: pubs/applied-ocean-research-model/shared-pkg.tex
+      hash: md5
+      md5: ed5440216afadddeb5c1b4df643e522f
+      size: 5919
+    - path: pubs/applied-ocean-research-model/stars-cc-by-sa.tex
+      hash: md5
+      md5: 378d8f198d1909dfd5021d8c8d445467
+      size: 664
+    - path: pubs/applied-ocean-research-model/table-column-specs.tex
+      hash: md5
+      md5: 78ef8fe93270cf75650bbb458b8bfac8
+      size: 4697
+    - path: pubs/applied-ocean-research-model/tables/
+      hash: md5
+      md5: b6e0efc77eb330f15f637f9361f510bc.dir
+      size: 3109
+      nfiles: 4
+    - path: pubs/applied-ocean-research-model/zotero-meem-refs.bib
+      hash: md5
+      md5: 2b239e27c2b3fe0e1ff79c16314db608
+      size: 47709
+    - path: results/SweepGeoms/end.json
+      hash: md5
+      md5: bb8e57f5e817bd34598efeda7f88016c
+      size: 163
+    - path: results/Wecsim/end.json
+      hash: md5
+      md5: 7d812dd05b1ee1f9e06a8f8c81350832
+      size: 1494
+    outs:
+    - path: .calkit/latex-diffs/main/pubs/applied-ocean-research-model/main.pdf
+      hash: md5
+      md5: 5c887e84c97e4412806c4349611b28bf
+      size: 9779857
