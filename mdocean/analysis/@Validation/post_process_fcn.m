@@ -75,7 +75,7 @@ function [fig_array,...
     colspec_large = 'c|c|c|r|c|c|r';
     tab_colspecs = {colspec_small, colspec_large};
 
-    end_result_struct.validation_complete = true;
+    end_result_struct.RM3ReportAveragePower = intermed_result_struct.RM3ReportAveragePower;
     end_result_struct.validation_table = tab_validation;
 
 end
