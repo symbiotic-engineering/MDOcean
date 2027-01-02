@@ -40,7 +40,7 @@ function intermed_result_struct = analysis_fcn(p, b)
         warning('off', verbosity_warning_ids{k});
     end
 
-    n = 5; % number of points per dimension
+    n = 3; % number of points per dimension
 
     zero_to_one   = linspace(0.01, 0.99, n);
     zero_to_three = linspace(0.01, 3,    n);
@@ -175,6 +175,10 @@ function intermed_result_struct = analysis_fcn(p, b)
     intermed_result_struct.val                = val;
     intermed_result_struct.n_geoms            = n_geoms;
     intermed_result_struct.elapsed_time       = elapsed_time;
+
+    % Warning counts
+    intermed_result_struct.percentNonFiniteAMatrix = 100 * warning_counts(strcmp(warning_ids, 'MDOcean:RunMEEM:NonFiniteA')) / n_geoms;
+    intermed_result_struct.percentOpenLoopUnstable = 100 * warning_counts(strcmp(warning_ids, 'MDOcean:GetResponseDrag:OpenLoopUnstable')) / n_geoms;
 
     % Dimensional grid arrays (needed for CWR computation)
     intermed_result_struct.H     = H;

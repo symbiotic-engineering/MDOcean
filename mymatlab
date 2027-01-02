@@ -2,9 +2,91 @@
 set -euo pipefail
 
 if [[ "${GITHUB_ACTIONS:-}" == "true" ]]; then
-# if running on github actions, use the auto-licensed matlab
-    exec ../../_actions/matlab-actions/run-command/v2/dist/bin/glnxa64/run-matlab-command "$1"
+    WORK_FOLDER="../.."
 else
-# if running locally, use the local matlab installation (requires its own license)
-    exec matlab -batch "$1"
+    WORK_FOLDER="$(dirname "$(realpath "$0")")/../actions-runner/_work/"
+fi
+echo "WORK_FOLDER: $WORK_FOLDER"
+
+RUN_MATLAB_COMMAND=$WORK_FOLDER/"_actions/matlab-actions/run-command/v2/dist/bin/glnxa64/run-matlab-command"
+
+MATLAB_BIN="$WORK_FOLDER/_tool/MATLAB/2024.2.999/x64/bin"
+MATLAB_BATCH="$WORK_FOLDER/_tool/matlab-batch/v1/x64"
+
+if [[ "${GITHUB_ACTIONS:-}" == "true" ]]; then
+# if running on github actions, always use the auto-licensed matlab
+    exec $RUN_MATLAB_COMMAND "$1"
+else
+# if running locally, first try to use the local matlab installation (requires its own license). If not, use auto-licensed.
+    if (type -P matlab &> /dev/null) &
+       (matlab -batch "disp('MATLAB license acquired')" > /dev/null 2>&1); then
+        exec matlab -batch "$1"
+    else
+        echo "Trying auto licensed"
+
+        # check if the workflow is already running and has been running for less than 5 hours (18000 seconds), and if so, get its id.
+        RUN_ID=$(gh run list \
+            --workflow setup-matlab.yml \
+            --json databaseId,status,createdAt \
+            --jq '[.[] | select(
+                .status == "in_progress" and
+                (now - (.createdAt | fromdateiso8601)) < 18000
+            )][0].databaseId // empty')
+
+        # if there is no suitable running workflow, start a new workflow and get its id.
+        if [[ -z "$RUN_ID" ]]; then
+            echo "No suitable running workflow found, starting a new one."
+            gh workflow run setup-matlab.yml --ref "$(git branch --show-current)"
+
+            until [[ -n "$RUN_ID" ]]; do
+                sleep 2
+                RUN_ID=$(gh run list \
+                    --workflow setup-matlab.yml \
+                    --limit 5 \
+                    --json databaseId,status \
+                    --jq '[.[] | select(.status == "queued" or .status == "in_progress")][0].databaseId // empty')
+            done
+        fi
+
+        echo "Checking if matlab install is complete in workflow $RUN_ID"
+        ELAPSED=0
+        STEP_COMPLETED=false
+
+        while [[ "$ELAPSED" -lt 300 ]]; do
+            STEP_COMPLETED=$(gh run view "$RUN_ID" --json jobs \
+                --jq 'any(.jobs[].steps[]; .name == "Load run-matlab-command script (auto-licensed since public repo)" and .status == "completed")')
+
+            if [[ "$STEP_COMPLETED" == "true" ]]; then
+                break
+            fi
+
+            sleep 5
+            printf "."
+            ELAPSED=$((ELAPSED + 5))
+        done
+
+        if [[ "$STEP_COMPLETED" == "true" ]]; then
+            echo "Install MATLAB step completed"
+        else
+            echo "Timed out waiting for Install MATLAB step"
+            exit 1
+        fi
+
+        if [[ -x $RUN_MATLAB_COMMAND ]]; then
+            # set env variables required for auto-licensed MATLAB to work
+            export PATH=$MATLAB_BIN:$MATLAB_BATCH:$PATH
+            export GITHUB_ACTIONS="true"
+            export MW_BATCH_LICENSING_ONLINE="true"
+            export GITHUB_REPOSITORY="symbiotic-engineering/MDOcean"
+            export GITHUB_RUN_ID=$RUN_ID
+
+            # run command
+            exec $RUN_MATLAB_COMMAND "$1"
+
+        else
+            echo "Auto-licensed MATLAB not found at $RUN_MATLAB_COMMAND"
+            exit 1
+        fi
+        
+    fi
 fi

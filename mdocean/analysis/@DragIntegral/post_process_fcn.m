@@ -107,6 +107,7 @@ for i=1:length(kappa_vec)
 end
 cb = colorbar;
 cb.Layout.Tile = 'south';
+improvePlot
 cb.FontSize = 14;
 %title(t,mytitle,'Interpreter','latex')
 fig.Position(3:4) = [450 490];

@@ -6,7 +6,7 @@
 % stronger opening sentence
 The global climate crisis requires a transition to carbon-free energy sources such as ocean wave energy.
 Ocean waves have higher consistency, predictability, and energy density than other renewable energy sources such as wind and solar, while the temporal complementarity of waves with other resources can improve grid resilience and capacity adequacy, decrease energy prices, and decrease requirements for energy storage and balancing power \citep{akdemir_opportunities_2023,bhattacharya_timing_2021,pennock_temporal_2022}.
-Wave energy converters (\glspl{acr-wec}), the devices that harness and convert this energy, could provide both electricity for the grid at large scale and power for smaller offshore technologies like aquaculture, desalination, and marine sensing \citep{livecchi_powering_2019}.
+\glspl{acr-wec}, the devices that harness and convert this energy, could provide both electricity for the grid at large scale and power for smaller offshore technologies like aquaculture, desalination, and marine sensing \citep{livecchi_powering_2019}.
 \ifdefined\DISSERTATION
 Despite the potential advantages of \glspl{acr-wec}, a significant decrease in the cost per unit energy production is required before the technology can be deployed at large scales. %\hl{(Add a more specific number to show that the LCOE needs to come down an order of magnitude).} Meanwhile, a lack of design convergence (...)
 Thus, a design process that emphasizes techno-economic viability from an early stage is necessary.
@@ -33,13 +33,13 @@ Thus, a design process that emphasizes techno-economic viability from an early s
     The U.S.\ Department of Energy's 2010-2014 Reference Model Project \citep{RM3} represents an early attempt to consolidate a multidisciplinary \gls{acr-wec} design process, though without optimization.
     The project's report \citep{RM3} introduces six benchmark marine energy device designs (three \glspl{acr-wec} and three tidal/current turbines) and describes their design considerations and performance calculations.
     Its website releases further design artifacts.\footnote{\url{https://openei.org/wiki/PRIMRE/Signature_Projects/Reference_Model}} 
-    The third reference model, known as \acrshort{acr-rm3}, is a two-body point absorber \gls{acr-wec} designed for a reference site located in Humboldt Bay, \gls{acr-ca}.
+    The third reference model, known as \glsxtrshort{acr-rm3}, is a two-body point absorber \gls{acr-wec} designed for a reference site located in Humboldt Bay, \gls{acr-ca}.
     The device consists of a surface float and a spar comprising a vertical column and a subsurface damping plate.
     \Cref{fig:dims} pictures components and dimensions.
     The float oscillates vertically with incident waves while the spar stays mostly stationary, and this relative heave motion produces electrical power.
     The present study builds on considerable scholarship surrounding \gls{acr-rm3} and presents a multidisciplinary techno-economic simulation for \gls{acr-rm3}-like \glspl{acr-wec}.
 \else
-    This paper builds on the U.S.\ Department of Energy's Reference Model Project, specifically the third reference model (\acrshort{acr-rm3}) \citep{RM3}: a two-body point-absorber \gls{acr-wec} designed for Humboldt Bay, \gls{acr-ca}, comprising a surface float and a spar with a subsurface damping plate (\Cref{fig:dims}).
+    This paper builds on the U.S.\ Department of Energy's Reference Model Project, specifically the third reference model (\glsxtrshort{acr-rm3}) \citep{RM3}: a two-body point-absorber \gls{acr-wec} designed for Humboldt Bay, \gls{acr-ca}, comprising a surface float and a spar with a subsurface damping plate (\Cref{fig:dims}).
     Electrical power is produced from the relative heave motion of the float against the spar.
 \fi
 
@@ -50,13 +50,19 @@ The remainder of this introduction reviews \gls{acr-wec} modeling literature, id
 \ifdefined\DISSERTATION
     Existing models of \glspl{acr-wec} in the literature vary widely in their disciplinary scope, fidelity, and suitability for optimization.
     In the wave energy industry, multidisciplinary modeling is common due to the imperative of considering all design elements, although different disciplines are often modeled separately and sequentially rather than concurrently.
-    \citet{trueworthy_wave_2020} provides a critical summary of the \gls{acr-wec} design process and shares survey results from 25 \gls{acr-wec} designers and developers.
-    50\% of respondents design all subsystems concurrently.
+    \citet{trueworthy_wave_2020} provides a critical summary of the \gls{acr-wec} design process and shares survey results from
+    \ckrefval{trueworthy_wave_2020}{number-survey-respondents}
+    \gls{acr-wec} designers and developers.
+    \ckrefval{trueworthy_wave_2020}{percent-design-concurrently}\% of respondents design all subsystems concurrently.
     The others tend to start with the \gls{acr-wec} shape and \gls{acr-pto}, then move to the controller and moorings, and finish with the power transportation system.
     \citet{trueworthy_wave_2020} concludes that concurrent design has promise to take advantage of subsystem interactions and is an under-utilized technique worthy of further study, emphasizing the importance of incorporating all design requirements at an early stage.
 \else
     Existing \gls{acr-wec} models vary widely in disciplinary scope, fidelity, and suitability for optimization.
-In industry, multidisciplinary modeling is common but typically sequential rather than concurrent; a survey of 25 \gls{acr-wec} designers \citep{trueworthy_wave_2020} found that only 50\% design all subsystems concurrently, and identified concurrent design as an under-utilized technique worthy of further study.
+    In industry, multidisciplinary modeling is common but typically sequential rather than concurrent;
+    a survey of \ckrefval{trueworthy_wave_2020}{number-survey-respondents}
+    \gls{acr-wec} designers \citep{trueworthy_wave_2020} found that only
+    \ckrefval{trueworthy_wave_2020}{percent-design-concurrently}\%
+    design all subsystems concurrently, and identified concurrent design as an under-utilized technique worthy of further study.
 \fi
 
 The academic state-of-the-art typically focuses on modeling and optimizing one or a few disciplines at a time, with the most common being hydrodynamics, dynamics, and controls.
@@ -70,26 +76,26 @@ and \Cref{tab:lit} compares the most relevant studies along this taxonomy.
 % table summary
 \ifdefined\DISSERTATION
     After examining the overall trends, each table entry will be described in more detail.
-    \Acrfull{acr-pa} seem to be the most common device architecture, though most major device types are represented, and several studies optimize arrays of multiple devices.
+    \Glsxtrfull{acr-pa} seem to be the most common device architecture, though most major device types are represented, and several studies optimize arrays of multiple devices.
     Nearly all model hydrodynamics and power production in some way.
-    Hydrodynamic modeling is typically performed with the \acrfull{acr-bem}, occasionally with semi-analytical models like \acrfull{acr-meem}, and rarely with high fidelity \acrfull{acr-cfd}, fitting a model to numerical or experimental data (\acrshort{acr-fit}), or \acrfull{acr-alg}.
-    Nonlinear forces such as drag are most often linearized and included as an additional \acrfull{acr-ld}, though other methods exist including quadratic representation (Q), \acrfull{acr-df}, strip-theory integration of Morison's equation (M), and \acrfull{acr-cfd}.
-    Dynamic modeling is frequently performed both in the frequency domain (F) and time domain (T), with a handful of studies using extensions of frequency domain techniques (F+) to handle constraints and nonlinearities that are typically only handled in the time domain, and a few using the newer \acrfull{acr-ps}.
-    A range of controllers are considered, including proportional-integral / reactive (PI), proportional / pure damping (P), their extensions to incorporate constraints (P+/PI+), nonlinear structured (\acrshort{acr-nl}), and unstructured (\acrshort{acr-uns}).
+    Hydrodynamic modeling is typically performed with the \glsxtrfull{acr-bem}, occasionally with semi-analytical models like \glsxtrfull{acr-meem}, and rarely with high fidelity \glsxtrfull{acr-cfd}, fitting a model to numerical or experimental data (\glsxtrshort{acr-fit}), or \glsxtrfull{acr-alg}.
+    Nonlinear forces such as drag are most often linearized and included as an additional \glsxtrfull{acr-ld}, though other methods exist including quadratic representation (Q), \glsxtrfull{acr-df}, strip-theory integration of Morison's equation (M), and \glsxtrfull{acr-cfd}.
+    Dynamic modeling is frequently performed both in the frequency domain (F) and time domain (T), with a handful of studies using extensions of frequency domain techniques (F+) to handle constraints and nonlinearities that are typically only handled in the time domain, and a few using the newer \glsxtrfull{acr-ps}.
+    A range of controllers are considered, including proportional-integral / reactive (PI), proportional / pure damping (P), their extensions to incorporate constraints (P+/PI+), nonlinear structured (\glsxtrshort{acr-nl}), and unstructured (\glsxtrshort{acr-uns}).
 
     Optimizations that incorporate powertrain, structures, and economics are less ubiquitous but still common.
     When a discipline is included, its fidelity can vary widely.
-    For instance, some studies model the \gls{acr-pto} only with an \acrfull{acr-eff}, while others model the \gls{acr-pto} dynamics.
-    Structural models are split relatively evenly between analytical models for stress as a function of dimensions (\acrshort{acr-an}), calculating loads without considering dimension-dependent stress (\acrshort{acr-lo}), and \acrfull{acr-fea}.
-    Cost models most often use a geometric cost proxy (\acrshort{acr-geo}) such as hull volume or area.
-    Some estimate costs of the structural material (\acrshort{acr-str}), power take-off (\acrshort{acr-pto}), mooring (\acrshort{acr-moor}), or include a comprehensive cost model (FULL).
-    The use of a mooring model is relatively rare, with four studies modeling the mooring system physical design (\acrshort{acr-de}) and one modeling its dynamic properties (\acrshort{acr-dyn}).
-    It is most common to simulate irregular waves (\acrshort{acr-irr}), though several studies assume regular waves (\acrshort{acr-reg}).
-    Others incorporate multiple sea states via a joint probability density matrix (\acrshort{acr-irr}+/\acrshort{acr-reg}+).
-    Only a few consider storm sea states (\acrshort{acr-sto}).
+    For instance, some studies model the \gls{acr-pto} only with an \glsxtrfull{acr-eff}, while others model the \gls{acr-pto} dynamics.
+    Structural models are split relatively evenly between analytical models for stress as a function of dimensions (\glsxtrshort{acr-an}), calculating loads without considering dimension-dependent stress (\glsxtrshort{acr-lo}), and \glsxtrfull{acr-fea}.
+    Cost models most often use a geometric cost proxy (\glsxtrshort{acr-geo}) such as hull volume or area.
+    Some estimate costs of the structural material (\glsxtrshort{acr-str}), power take-off (\glsxtrshort{acr-pto}), mooring (\glsxtrshort{acr-moor}), or include a comprehensive cost model (FULL).
+    The use of a mooring model is relatively rare, with four studies modeling the mooring system physical design (\glsxtrshort{acr-de}) and one modeling its dynamic properties (\glsxtrshort{acr-dyn}).
+    It is most common to simulate irregular waves (\glsxtrshort{acr-irr}), though several studies assume regular waves (\glsxtrshort{acr-reg}).
+    Others incorporate multiple sea states via a joint probability density matrix (\glsxtrshort{acr-irr}+/\glsxtrshort{acr-reg}+).
+    Only a few consider storm sea states (\glsxtrshort{acr-sto}).
 \else
     The dominant trends across these studies are: point absorbers as the most common architecture;
-    \acrfull{acr-bem} hydrodynamics with occasional semi-analytical (\gls{acr-meem}) treatments;
+    \glsxtrfull{acr-bem} hydrodynamics with occasional semi-analytical (\gls{acr-meem}) treatments;
     drag handled via linear damping or describing functions;
     dynamics in either frequency or time domain (with extensions of either to handle constraints); 
     and limited inclusion of structures, mooring, and cost modeling. 
@@ -99,18 +105,18 @@ and \Cref{tab:lit} compares the most relevant studies along this taxonomy.
 \ifdefined\DISSERTATION
     \paragraph{Notable large-scale optimization studies}
     More specifically, a few studies \citep{gaudin_single_2021,khanal_multi-objective_2024,edwards_optimisation_2022,garcia-teruel_reliability-based_2021} perform \gls{acr-wec} optimization with several disciplines.
-    These studies are notable for their large scales of 120 degrees of freedom and 14, 15, and 66 design variables respectively.
+    These studies are notable for their large scales of 120 \glspl{acr-dof} and 14, 15, and 66 design variables respectively.
     \citet{gaudin_single_2021} optimizes an array of 20 submerged cylinders, holding the \gls{acr-wec} design constant but optimizing site selection, array layout, and mooring design while considering cable and pile cost as well as pile load capacity.
     \citet{khanal_multi-objective_2024} optimizes an array of four cylindrical point absorbers, with 4 modeled disciplines of array layout, hydrodynamics, controls, and economics.
     \citet{edwards_optimisation_2022} is a point absorber shape optimization study that minimizes surface area as a cost proxy, accounts for stability constraints, and considers only geometries with power extraction equal to theoretical radiation, amplitude, and steepness limits.
     \citet{garcia-teruel_reliability-based_2021}, along with the smaller scale study \citep{garcia-teruel_design_2022} by the same authors, apply multi-objective optimization to trade off power with fatigue load and device volume, respectively.
-    \citet{cotten_multi-objective_2022} similarly optimizes fatigue load for an attenuator-style \gls{acr-wec} with many more degrees of freedom but fewer (8) design variables.
-    A different shape optimization \citep{abdulkadir_control_2024} notably calculates hydrodynamic coefficients via the semi-analytical matched eigenfunction expansion method (\gls{acr-meem}), rather than from boundary element method as is typical, but does not include disciplines beyond hydrodynamics and dynamics/controls.
+    \citet{cotten_multi-objective_2022} similarly optimizes fatigue load for an attenuator-style \gls{acr-wec} with many more \glspl{acr-dof} but fewer (8) design variables.
+    A different shape optimization \citep{abdulkadir_control_2024} notably calculates hydrodynamic coefficients via the semi-analytical \gls{acr-meem}, rather than from boundary element method as is typical, but does not include disciplines beyond hydrodynamics and dynamics/controls.
     A team at \gls{acr-nrel} attempted local optimization for a terminator shape study but found they could only reasonably optimize 3 of the intended 13 design variables at a time due to the high computational cost of their time-domain simulation \citep{housner_numerical_2024}.
     The previous studies \citet{garcia-teruel_reliability-based_2021,garcia-teruel_design_2022,cotten_multi-objective_2022} avoided this issue by simulating primarily in the frequency domain and using the time domain only to address \gls{acr-pto} constraints.
 
     \paragraph{Structural modeling and optimization}
-    Structural optimization of \glspl{acr-wec} faces a similar challenge in the high compute time of finite element analysis (\gls{acr-fea}).
+    Structural optimization of \glspl{acr-wec} faces a similar challenge in the high compute time of \gls{acr-fea}.
     References \citep{coe_survey_2018, ove_arup__partners_ltd_structural_2016,paduano_towards_2024,giannini_wave_2022} provide guidelines for \gls{acr-wec} survivability modeling and design, including the prediction of both extreme loads and structural failure.
     Fatigue modeling methods include spectral analysis, rainflow counting, damage equivalent loads, and Miner's law, augmented with standard stress concentration factors or \gls{acr-fea} for local hotspots \citep{ove_arup__partners_ltd_structural_2016}.
     Strength modeling methods consist primarily of various fidelities of \gls{acr-fea}, although hand and spreadsheet calculations permit sizing to a specified stress early in the design process \citep{ove_arup__partners_ltd_structural_2016}.
@@ -127,13 +133,13 @@ and \Cref{tab:lit} compares the most relevant studies along this taxonomy.
 
     \paragraph{Controls and powertrain co-design}
     The study \citep{ferri_balancing_2014} is notable because in addition to structural loads, it compares various control schemes and simulates second-order drivetrain dynamics.
-    The control co-design (\gls{acr-ccd}) methodology \citep{garcia-sanz_control_2019} emphasizes the importance of considering drivetrain dynamics and generator efficiency due to their strong effect on electrical power generation \citep{coe_useful_2023}.
+    The \glsxtrfull{acr-ccd} methodology \citep{garcia-sanz_control_2019} emphasizes the importance of considering drivetrain dynamics and generator efficiency due to their strong effect on electrical power generation \citep{coe_useful_2023}.
     A number of recent studies \citep{rosati_control_2023,son_performance_2016,anderson_re-imagining_2024,devin_high-dimensional_2024,grasberger_control_2024} simultaneously optimize the \gls{acr-pto} with the controller.
     \citet{rosati_control_2023} optimizes an \gls{acr-owc} and is notable for its comparatively detailed cost modeling and its optimization of both economic and power variability metrics.
     \citet{mccabe_multidisciplinary_2022} also optimized power variation, although that study's use of regular waves makes the variation formulation less useful.
     Meanwhile, one point absorber \gls{acr-pto} optimization \citep{son_performance_2016} is additionally notable for its use of the \gls{acr-meem} method.
     \citet{gaebele_tpl_2025} is relevant because it optimizes the dimensional scale and \gls{acr-pto} of the \gls{acr-rm3} \gls{acr-wec} directly using a \gls{acr-ccd} approach.
-    It also efficiently incorporates many time-domain constraints (maximum force, speed, average power, \gls{acr-rms} torque, and stroke) while maintaining frequency-domain hydrodynamics via the pseudo-spectral (\gls{acr-ps}) modeling method, which \citep{devin_high-dimensional_2024,grasberger_control_2024} also use.
+    It also efficiently incorporates many time-domain constraints (maximum force, speed, average power, \gls{acr-rms} torque, and stroke) while maintaining frequency-domain hydrodynamics via the \gls{acr-ps} modeling method, which \citep{devin_high-dimensional_2024,grasberger_control_2024} also use.
 
     Other \gls{acr-ccd} papers optimize \gls{acr-wec} dimensions without modeling the \gls{acr-pto}.
     \citet{herber_dynamic_2014} performs a direct transcription co-optimization of cylinder draft and radius with control.
@@ -141,11 +147,22 @@ and \Cref{tab:lit} compares the most relevant studies along this taxonomy.
     The method leverages the analytical \gls{acr-pmp} and performs a case study to optimize a single geometric variable.
     A different \gls{acr-pmp} formulation \citep{abdulkadir_optimal_2024} incorporates \gls{acr-pto}-constrained array dynamics, although it has not yet been used for design optimization.
 \else
-    Across these studies, the most directly relevant work falls into three groups.
-    First, several large-scale optimization studies \citep{gaudin_single_2021,khanal_multi-objective_2024,edwards_optimisation_2022,garcia-teruel_reliability-based_2021,garcia-teruel_design_2022,cotten_multi-objective_2022} address one to four disciplines but invariably exclude either structures or powertrain.
-    Second, structural optimization of \glspl{acr-wec} is hampered by the cost of \gls{acr-fea} \citep{coe_survey_2018,ove_arup__partners_ltd_structural_2016,paduano_towards_2024,giannini_wave_2022}; the few \gls{acr-wec} studies that perform structural optimization \citep{an_optimal_2024,ambuhl_reliability-based_2014} decouple it from power calculations.
-    Third, recent \gls{acr-ccd} studies \citep{rosati_control_2023,son_performance_2016,gaebele_tpl_2025,devin_high-dimensional_2024,grasberger_control_2024,herber_dynamic_2014,lin_fast_2025,abdulkadir_optimal_2024} efficiently handle constraints via pseudo-spectral methods or analytical \gls{acr-pmp}, but none integrate structures or full economic costs.
-    The directly comparable \gls{acr-rm3} study \citep{gaebele_tpl_2025} optimizes dimensional scale and \gls{acr-pto} with \gls{acr-ccd} but excludes structures.
+    Existing studies therefore tend to sacrifice disciplinary breadth and/or search space
+    in order to maintain computational tractability.
+
+    High-fidelity multidisciplinary models are generally too expensive for large-scale optimization.
+    For example, \linelabel{lne:struct-refs-start}the cost of \gls{acr-fea} means that most structural studies analyze rather than optimize
+    \citep{coe_survey_2018,ove_arup__partners_ltd_structural_2016,paduano_towards_2024,giannini_wave_2022}.
+
+    Meanwhile, optimization-oriented models often omit structures, powertrain dynamics, or economic assessment.
+    The few \gls{acr-wec} structural optimizations \citep{an_optimal_2024,ambuhl_reliability-based_2014} do not calculate power\linelabel{lne:struct-refs-end}.
+    Large-scale optimizations invariably exclude either structures or powertrain include
+    \citep{gaudin_single_2021,khanal_multi-objective_2024,edwards_optimisation_2022,garcia-teruel_reliability-based_2021,garcia-teruel_design_2022,cotten_multi-objective_2022}.
+    \gls{acr-ccd} studies
+    \citep{rosati_control_2023,son_performance_2016,gaebele_tpl_2025,devin_high-dimensional_2024,grasberger_control_2024,herber_dynamic_2014,lin_fast_2025,abdulkadir_optimal_2024,gaebele_tpl_2025}
+    efficiently handle constraints via \gls{acr-ps} methods or analytical \gls{acr-pmp},
+    but none integrate structures or full economic costs.
+    \citep{gaebele_tpl_2025} is directly comparable since it optimizes \gls{acr-rm3} dimensional scale and \gls{acr-pto}.
 \fi
 
 \paragraph{Software tools and gaps}
@@ -160,23 +177,35 @@ and \Cref{tab:lit} compares the most relevant studies along this taxonomy.
     This lack of a multidisciplinary \gls{acr-wec} simulation platform that is sufficiently fast for optimization helps explain why no optimization study in \Cref{tab:lit} simultaneously optimizes the device geometry, structures, and powertrain.
 \else
     The two leading open-source \gls{acr-wec} simulation tools illustrate the gap.
-    WEC-Sim \citep{ruehl_wec-simwec-sim_2024} is a time-domain simulator extensible to multidisciplinary studies via integrations (\gls{acr-nemoh}/Capytaine for hydrodynamics, \gls{acr-pto}-Sim for powertrain, MoorDyn for mooring), but is too slow for large-scale optimization \citep{housner_numerical_2024}.
-    WecOptTool \citep{coe_initial_2020} is a faster pseudospectral tool suitable for \gls{acr-ccd} but currently limited to hydrodynamics and control.
-    A 2023 marine energy software assessment \citep{ruehl_next-generation_2023} explicitly identifies the absence of a fast multidisciplinary optimization platform as an industry-wide gap, which explains why no study in \Cref{tab:lit} simultaneously optimizes geometry, structures, and powertrain. 
-    
-    Existing studies therefore tend to sacrifice either disciplinary breadth or computational tractability: high-fidelity multidisciplinary models are generally too expensive for large-scale optimization, while optimization-oriented models often omit structures, powertrain dynamics, or economic assessment.
+    WEC-Sim \citep{ruehl_wec-simwec-sim_2024} is a time-domain simulator extensible to multidisciplinary studies via integrations
+    (\glsxtrshort{acr-nemoh}/Capytaine for hydrodynamics, PTO-Sim for powertrain, MoorDyn for mooring),
+    but is too slow for large-scale optimization \citep{housner_numerical_2024}.
+    WecOptTool \citep{coe_initial_2020} is a faster \gls{acr-ps} tool suitable for \gls{acr-ccd} but currently limited to hydrodynamics and control.
+    A 2023 marine energy software assessment \citep{ruehl_next-generation_2023} explicitly identifies the absence of a fast multidisciplinary optimization platform as an industry-wide gap, which explains why no study in \Cref{tab:lit} simultaneously optimizes geometry, structures, and powertrain.
     This tradeoff motivates the development of a computationally efficient framework capable of concurrently capturing the major techno-economic couplings governing \gls{acr-wec} performance.
 \fi
-\begin{landscape}
-\begingroup
-\begin{figure}[htbp]
-\centering
-\includegraphics[\FigureOptions{aor:figs/from-matlab/taxonomy.pdf}]{figs/from-matlab/taxonomy.pdf}
-\caption[\gls{acr-wec} system modeling approaches taxonomy]{\gls{acr-wec} system modeling approaches, with MDOcean's capabilities outlined in black.}\label{fig:model-taxonomy}
-\fillandplacepagenumber
-\end{figure}
-\endgroup
-\end{landscape}
+\ifdefined\DISSERTATION
+    \begin{landscape}
+    \begingroup
+    \begin{figure}[htbp]
+\else
+    \begin{sidewaysfigure}
+\fi
+
+    \centering
+    \ckfigure[\FigureOptions{aor:figs/from-matlab/taxonomy.pdf}]{pubs/applied-ocean-research-model/figs/from-matlab/taxonomy.pdf}
+    \caption[\glsxtrshort{acr-wec} system modeling approaches taxonomy]{\glsxtrshort{acr-wec} system modeling approaches, with MDOcean's capabilities outlined in black.}\label{fig:model-taxonomy}
+\ifdefined\DISSERTATION
+    \fillandplacepagenumber
+    \end{figure}
+\else
+    \end{sidewaysfigure}
+\fi
+
+\ifdefined\DISSERTATION
+    \endgroup
+    \end{landscape}
+\fi
 %Need to copy sources over from slide 27 and 35 of F24 reseach slides with original charts (with color)
 {\renewcommand{\arraystretch}{0.98}
 \singleColMacro{
@@ -184,60 +213,60 @@ and \Cref{tab:lit} compares the most relevant studies along this taxonomy.
 \expanded{
     \noexpand\longtable{\TableColumnSpecs{aor:lit-review}}
 }
-\rot{\textbf{Ref}} & \rot{\textbf{Type}} & \rot{\textbf{Hydro}}& \rot{\textbf{Drag}} & \rot{\textbf{Dyn}} & \rot{\textbf{Ctrl}} & \rot{\textbf{Moor}} & \rot{\textbf{\acrshort{acr-pto}}} & \rot{\textbf{Struct}} & \rot{\textbf{Econ}} & \rot{\textbf{Waves}} \\
+\rot{\textbf{Ref}} & \rot{\textbf{Type}} & \rot{\textbf{Hydro}}& \rot{\textbf{Drag}} & \rot{\textbf{Dyn}} & \rot{\textbf{Ctrl}} & \rot{\textbf{Moor}} & \rot{\textbf{\glsxtrshort{acr-pto}}} & \rot{\textbf{Struct}} & \rot{\textbf{Econ}} & \rot{\textbf{Waves}} \\
 \hline
 {\setlength{\baselineskip}{0.5\baselineskip} This work\par}
- & 2-\acrshort{acr-pa} &
-{\setlength{\baselineskip}{0.5\baselineskip} \acrshort{acr-meem}, \acrshort{acr-alg}, \acrshort{acr-fit}\par}
- & \acrshort{acr-df}, M & F+ & PI+ & - & DY & \acrshort{acr-an} & \acrshort{acr-str}, \acrshort{acr-pto} & \acrshort{acr-reg}+, \acrshort{acr-sto} \\
+ & 2-\glsxtrshort{acr-pa} &
+{\setlength{\baselineskip}{0.5\baselineskip} \glsxtrshort{acr-meem}, \glsxtrshort{acr-alg}, \glsxtrshort{acr-fit}\par}
+ & \glsxtrshort{acr-df}, M & F+ & PI+ & - & DY & \glsxtrshort{acr-an} & \glsxtrshort{acr-str}, \glsxtrshort{acr-pto} & \glsxtrshort{acr-reg}+, \glsxtrshort{acr-sto} \\
 
-\cite{mccabe_multidisciplinary_2022} & 2-\acrshort{acr-pa} & \acrshort{acr-alg} & - & F+ & PI+ & - & EF & \acrshort{acr-an} & \acrshort{acr-str} & \acrshort{acr-reg}+, \acrshort{acr-sto} \\
+\cite{mccabe_multidisciplinary_2022} & 2-\glsxtrshort{acr-pa} & \glsxtrshort{acr-alg} & - & F+ & PI+ & - & EF & \glsxtrshort{acr-an} & \glsxtrshort{acr-str} & \glsxtrshort{acr-reg}+, \glsxtrshort{acr-sto} \\
 
-\cite{khanal_multi-objective_2024} & 1-\acrshort{acr-pa}* & \acrshort{acr-bem} & - & F & PI+ & - & - & - & \acrshort{acr-geo} & \acrshort{acr-reg} \\
+\cite{khanal_multi-objective_2024} & 1-\glsxtrshort{acr-pa}* & \glsxtrshort{acr-bem} & - & F & PI+ & - & - & - & \glsxtrshort{acr-geo} & \glsxtrshort{acr-reg} \\
 
-\cite{gaudin_single_2021} & 1-\acrshort{acr-pa}* & \acrshort{acr-meem} & - & F & PI & \acrshort{acr-de} & - & \acrshort{acr-an} & \acrshort{acr-moor} & \acrshort{acr-irr}+, \acrshort{acr-sto} \\
+\cite{gaudin_single_2021} & 1-\glsxtrshort{acr-pa}* & \glsxtrshort{acr-meem} & - & F & PI & \glsxtrshort{acr-de} & - & \glsxtrshort{acr-an} & \glsxtrshort{acr-moor} & \glsxtrshort{acr-irr}+, \glsxtrshort{acr-sto} \\
 
-\cite{edwards_optimisation_2022} & 1-\acrshort{acr-pa} & \acrshort{acr-bem} & - & F & P & - & - & - & \acrshort{acr-geo} & \acrshort{acr-reg} \\
+\cite{edwards_optimisation_2022} & 1-\glsxtrshort{acr-pa} & \glsxtrshort{acr-bem} & - & F & P & - & - & - & \glsxtrshort{acr-geo} & \glsxtrshort{acr-reg} \\
 
-\cite{garcia-teruel_reliability-based_2021}& 1-\acrshort{acr-pa} & \acrshort{acr-bem} & \acrshort{acr-ld} & F+ & PI & - & - & \acrshort{acr-ld} & - & \acrshort{acr-irr}+ \\
+\cite{garcia-teruel_reliability-based_2021}& 1-\glsxtrshort{acr-pa} & \glsxtrshort{acr-bem} & \glsxtrshort{acr-ld} & F+ & PI & - & - & \glsxtrshort{acr-ld} & - & \glsxtrshort{acr-irr}+ \\
 
-\cite{garcia-teruel_design_2022}& 1-\acrshort{acr-pa} & \acrshort{acr-bem} & - & F+ & PI & - & - & - & - & \acrshort{acr-irr} \\
+\cite{garcia-teruel_design_2022}& 1-\glsxtrshort{acr-pa} & \glsxtrshort{acr-bem} & - & F+ & PI & - & - & - & - & \glsxtrshort{acr-irr} \\
 
-\cite{cotten_multi-objective_2022} & \acrshort{acr-atn} & \acrshort{acr-bem} & - & F+ & P & - & - & \acrshort{acr-ld} & - & \acrshort{acr-irr}+ \\
+\cite{cotten_multi-objective_2022} & \glsxtrshort{acr-atn} & \glsxtrshort{acr-bem} & - & F+ & P & - & - & \glsxtrshort{acr-ld} & - & \glsxtrshort{acr-irr}+ \\
 
-\cite{abdulkadir_control_2024} & 1-\acrshort{acr-pa} & \acrshort{acr-meem} & \acrshort{acr-ld} & T & \acrshort{acr-nl} P & - & - & - & - & \acrshort{acr-irr} \\
+\cite{abdulkadir_control_2024} & 1-\glsxtrshort{acr-pa} & \glsxtrshort{acr-meem} & \glsxtrshort{acr-ld} & T & \glsxtrshort{acr-nl} P & - & - & - & - & \glsxtrshort{acr-irr} \\
 
-\cite{housner_numerical_2024} & \acrshort{acr-trm} & \acrshort{acr-bem} & - & T & PI & DY & - & - & - & \acrshort{acr-reg} \\
+\cite{housner_numerical_2024} & \glsxtrshort{acr-trm} & \glsxtrshort{acr-bem} & - & T & PI & DY & - & - & - & \glsxtrshort{acr-reg} \\
 
-\cite{al_shami_parameter_2019} & 2-\acrshort{acr-pa} & \acrshort{acr-bem} & \acrshort{acr-df} & F & PI & - & - & - & - & \acrshort{acr-reg} \\
+\cite{al_shami_parameter_2019} & 2-\glsxtrshort{acr-pa} & \glsxtrshort{acr-bem} & \glsxtrshort{acr-df} & F & PI & - & - & - & - & \glsxtrshort{acr-reg} \\
 
-\cite{RM3} & 2-\acrshort{acr-pa} & \acrshort{acr-bem} & Q & T & P & \acrshort{acr-de} & - & \acrshort{acr-fea} & FULL & \acrshort{acr-irr}+, \acrshort{acr-sto} \\
+\cite{RM3} & 2-\glsxtrshort{acr-pa} & \glsxtrshort{acr-bem} & Q & T & P & \glsxtrshort{acr-de} & - & \glsxtrshort{acr-fea} & FULL & \glsxtrshort{acr-irr}+, \glsxtrshort{acr-sto} \\
 
-\cite{mi_multi-scale_2025} & \acrshort{acr-osw} & \acrshort{acr-bem} & \footnotesize{Various} & T & PI & \acrshort{acr-de} & DY & \acrshort{acr-fea} & FULL & \acrshort{acr-irr}+, \acrshort{acr-sto} \\
+\cite{mi_multi-scale_2025} & \glsxtrshort{acr-osw} & \glsxtrshort{acr-bem} & \footnotesize{Various} & T & PI & \glsxtrshort{acr-de} & DY & \glsxtrshort{acr-fea} & FULL & \glsxtrshort{acr-irr}+, \glsxtrshort{acr-sto} \\
 
-\cite{an_optimal_2024} & \acrshort{acr-otp} & \acrshort{acr-cfd} & \acrshort{acr-cfd} & T & - & - & - & \acrshort{acr-fea} & - & \acrshort{acr-sto} \\
+\cite{an_optimal_2024} & \glsxtrshort{acr-otp} & \glsxtrshort{acr-cfd} & \glsxtrshort{acr-cfd} & T & - & - & - & \glsxtrshort{acr-fea} & - & \glsxtrshort{acr-sto} \\
 
-\cite{ambuhl_reliability-based_2014} & 1-\acrshort{acr-pa} & - & Q & - & - & \acrshort{acr-de} & - & \acrshort{acr-an} & \acrshort{acr-str} & \acrshort{acr-sto} \\
+\cite{ambuhl_reliability-based_2014} & 1-\glsxtrshort{acr-pa} & - & Q & - & - & \glsxtrshort{acr-de} & - & \glsxtrshort{acr-an} & \glsxtrshort{acr-str} & \glsxtrshort{acr-sto} \\
 
-\cite{nguyen_theoretical_2024} & \acrshort{acr-osw} & \acrshort{acr-meem} & \acrshort{acr-ld} & F & PI & - & - & \acrshort{acr-ld} & - & \acrshort{acr-irr} \\
+\cite{nguyen_theoretical_2024} & \glsxtrshort{acr-osw} & \glsxtrshort{acr-meem} & \glsxtrshort{acr-ld} & F & PI & - & - & \glsxtrshort{acr-ld} & - & \glsxtrshort{acr-irr} \\
 
-\cite{ferri_balancing_2014} & 1-\acrshort{acr-pa} & \acrshort{acr-bem} & \acrshort{acr-ld} & T & P, PI+, US & - & DY & \acrshort{acr-ld} & \acrshort{acr-str} & \acrshort{acr-irr}+ \\
+\cite{ferri_balancing_2014} & 1-\glsxtrshort{acr-pa} & \glsxtrshort{acr-bem} & \glsxtrshort{acr-ld} & T & P, PI+, US & - & DY & \glsxtrshort{acr-ld} & \glsxtrshort{acr-str} & \glsxtrshort{acr-irr}+ \\
 
-\cite{rosati_control_2023} & \acrshort{acr-owc} & \acrshort{acr-bem} & - & T & \acrshort{acr-nl} P+ & - & EF & - & \acrshort{acr-pto} & \acrshort{acr-irr}+ \\
+\cite{rosati_control_2023} & \glsxtrshort{acr-owc} & \glsxtrshort{acr-bem} & - & T & \glsxtrshort{acr-nl} P+ & - & EF & - & \glsxtrshort{acr-pto} & \glsxtrshort{acr-irr}+ \\
 
-\cite{son_performance_2016} & 2-\acrshort{acr-pa} & \acrshort{acr-meem} & \acrshort{acr-ld} & F & P & - & EF & - & - & \acrshort{acr-reg} \\
+\cite{son_performance_2016} & 2-\glsxtrshort{acr-pa} & \glsxtrshort{acr-meem} & \glsxtrshort{acr-ld} & F & P & - & EF & - & - & \glsxtrshort{acr-reg} \\
 
-\cite{gaebele_tpl_2025} & 2-\acrshort{acr-pa} & \acrshort{acr-bem} & - & \acrshort{acr-ps} & PI & - & DY & - & \acrshort{acr-pto}, \acrshort{acr-geo} & \acrshort{acr-irr} \\
+\cite{gaebele_tpl_2025} & 2-\glsxtrshort{acr-pa} & \glsxtrshort{acr-bem} & - & \glsxtrshort{acr-ps} & PI & - & DY & - & \glsxtrshort{acr-pto}, \glsxtrshort{acr-geo} & \glsxtrshort{acr-irr} \\
 
-\cite{devin_high-dimensional_2024} & 1-\acrshort{acr-pa} & \acrshort{acr-fit} & - & \acrshort{acr-ps} & US & - & DY & - & - & \acrshort{acr-reg} \\
+\cite{devin_high-dimensional_2024} & 1-\glsxtrshort{acr-pa} & \glsxtrshort{acr-fit} & - & \glsxtrshort{acr-ps} & US & - & DY & - & - & \glsxtrshort{acr-reg} \\
 
-\cite{grasberger_control_2024} & \acrshort{acr-osw} & \acrshort{acr-bem} & - & \acrshort{acr-ps} & PI & - & DY & - & \acrshort{acr-geo} & \acrshort{acr-irr} \\
+\cite{grasberger_control_2024} & \glsxtrshort{acr-osw} & \glsxtrshort{acr-bem} & - & \glsxtrshort{acr-ps} & PI & - & DY & - & \glsxtrshort{acr-geo} & \glsxtrshort{acr-irr} \\
 
-\cite{herber_dynamic_2014} & 1-\acrshort{acr-pa} & \acrshort{acr-fit} & \acrshort{acr-ld} & T & US & - & - & - & - & \acrshort{acr-irr} \\
+\cite{herber_dynamic_2014} & 1-\glsxtrshort{acr-pa} & \glsxtrshort{acr-fit} & \glsxtrshort{acr-ld} & T & US & - & - & - & - & \glsxtrshort{acr-irr} \\
 
-\cite{lin_fast_2025} & 1-\acrshort{acr-pa} & \acrshort{acr-bem} & \acrshort{acr-ld} & F+ & US & - & - & - & - & \acrshort{acr-irr}+ \\
+\cite{lin_fast_2025} & 1-\glsxtrshort{acr-pa} & \glsxtrshort{acr-bem} & \glsxtrshort{acr-ld} & F+ & US & - & - & - & - & \glsxtrshort{acr-irr}+ \\
 
-\cite{abdulkadir_optimal_2024} & 1-\acrshort{acr-pa}* & \acrshort{acr-bem} & - & T & US & - & - & - & - & \acrshort{acr-irr} \\
+\cite{abdulkadir_optimal_2024} & 1-\glsxtrshort{acr-pa}* & \glsxtrshort{acr-bem} & - & T & US & - & - & - & - & \glsxtrshort{acr-irr} \\
 
 %\cite{zhang_performance_2024} & 3-PA & MEEM & LD & 3 & F & P & DY & - & - & - & IRR
 %& BF & PWR & - & CTL & 2 \\
@@ -291,8 +320,9 @@ For early-stage \gls{acr-wec} design optimization, where the model must be run m
     On the other extreme, \citet{mccabe_multidisciplinary_2022} uses an algebraic hydrodynamic model that runs quickly but lacks sufficient accuracy to draw meaningful design conclusions.
     The present paper introduces a set of interoperable semi-analytical models that are designed to have the speed and robustness required for multidisciplinary optimization.
 \else
-    The directly comparable studies above either use slow numerical models that limit optimization scope (e.g.\ a \gls{acr-bem}-based 4-\gls{acr-wec} array optimization that took 36 hours per frequency on a high-end workstation \citep{khanal_multi-objective_2024}) or fast algebraic models that lack accuracy for meaningful design conclusions (e.g.\ \citep{mccabe_multidisciplinary_2022}).
-    Semi-analytical models offer a useful intermediate that has not yet been combined with multidisciplinary scope in an open-source \gls{acr-wec} tool, which is the gap MDOcean addresses.
+    The directly comparable studies above either use slow numerical models that limit optimization scope (e.g.\ a \gls{acr-bem}-based 4-\gls{acr-wec} array optimization that took 36 hours per frequency on a high-end workstation \citep{khanal_multi-objective_2024}) or fast algebraic models that lack accuracy for meaningful design conclusions (e.g.\ \citet{mccabe_multidisciplinary_2022}).
+    Semi-analytical models offer a useful intermediate that has not yet been combined with multidisciplinary scope in an open-source WEC tool, which is the gap MDOcean addresses.
+    %\hl{Merge this section with the previous one, and just say that I can explain all the stuff in 1.2 by the type of model they use.}
 \fi
 
 \subsection{Paper Contributions and Roadmap}
@@ -302,11 +332,12 @@ For early-stage \gls{acr-wec} design optimization, where the model must be run m
     The modeling framework articulated here is scalable to more disciplines, and enables systematic \gls{acr-wec} design optimization.
 \else
     This paper presents MDOcean \citep{mccabe_mdocean_2024}, an open-source semi-analytical \gls{acr-wec} simulation framework addressing the gap identified above.
+    MDOcean is available at \url{github.com/symbiotic-engineering/MDOcean}.\linelabel{lne:github-link-intro}
     The work provides the following contributions:
     \begin{itemize}[leftmargin=*]
-        \item \textbf{Integrates semi-analytical models} from hydrodynamics, dynamics, control, structures, and economics in a single framework suitable for optimization
-        \item Formulates an underactuated optimal control problem with coupled nonlinear multi-port dynamics, and introduces the \textbf{\acrfull{acr-qlps} method} to approximate time-domain constraints and nonlinearities
-        \item \textbf{Analytically solves} the \gls{acr-qlps} optimal control problem as a univariate quadratically-constrained quadratic program (\gls{acr-qcqp}) with a geometric interpretation on the complex reflection coefficient plane
+        \item \textbf{Integrates semi-analytical models} from hydrodynamics, dynamics, control, structures, and economics in a single \linelabel{lne:open-source}open-source framework suitable for optimization
+        \item Formulates an underactuated optimal control problem with coupled nonlinear multi-port dynamics, and introduces the \textbf{\glsxtrfull{acr-qlps} method} to approximate time-domain constraints and nonlinearities
+        \item \textbf{Analytically solves} the \gls{acr-qlps} optimal control problem as a univariate \gls{acr-qcqp} with a geometric interpretation on the complex reflection coefficient plane
         \item \textbf{Validates} against WEC-Sim and the \gls{acr-rm3} reference design across power, structural, and economic outputs
         \item Demonstrates \textbf{computational performance} (\resultsAOR[simRuntime] simulation runtime) enabling optimization studies that are otherwise infeasible
         \item Illustrates the \textbf{mathematical structure and effect magnitude} of subsystem interactions and techno-economic scaling relationships, providing intuition to facilitate early-stage design tradeoffs
@@ -324,5 +355,9 @@ For early-stage \gls{acr-wec} design optimization, where the model must be run m
     \Cref{sec:validation-benchmarking} compares MDOcean against WEC-Sim and the \gls{acr-rm3} reference design, demonstrates the runtime gain over established tools, and discusses where the model is reliable.
     \Cref{sec:discussion} presents results from variable sweeps and model-derived insights, along with limitations and future work.
     Extended derivations, validation studies, and implementation details are provided in the appendices to preserve readability of the primary narrative while maintaining reproducibility.
-    The companion paper \citep{mccabe_leveraging_2026} applies MDOcean to a multidisciplinary techno-economic optimization of the \gls{acr-rm3}.
+    A companion paper \citep{mccabe_leveraging_2026} applies MDOcean to a multidisciplinary techno-economic optimization of the \gls{acr-rm3}.
+
+    \linelabel{lne:summary-objective-start}
+    In summary, this study aims to develop a model that has sufficient speed and scope to support early-stage multidisciplinary design optimization and tradeoff analysis of wave energy converters.
+    \linelabel{lne:summary-objective-end}
 \fi

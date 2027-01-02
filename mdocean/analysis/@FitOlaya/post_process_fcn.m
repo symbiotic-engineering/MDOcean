@@ -272,7 +272,7 @@ function figs = plot_case_signals(case_2, case_4)
         end
         legend(string(num2cell(case_4.beta)),'location','best')
         xlabel('k h R_x/R_p / \beta')
-        ylabel('$f/(\rho g \pi R_c^2  H_0(k R_x) e^{-k e_2}\sqrt{kh})$ ','Interpreter','latex')
+        ylabel('$f/(\rho g \pi R_c^2 \mathrm{H}_0(k R_x) e^{-k e_2}\sqrt{kh})$','Interpreter','latex')
         title(['\alpha = ' num2str(case_4.alpha(i_alpha))])
     end
 
@@ -291,7 +291,7 @@ function figs = plot_case_signals(case_2, case_4)
         end
         legend(string(num2cell(case_4.beta)),'location','best')
         xlabel('k h R_x/R_p / \beta')
-        ylabel('$f/(\rho g \pi R_c^2  H_0(k R_x) e^{-k e_1}\sqrt{kh})$ ','Interpreter','latex')
+        ylabel('$f/(\rho g \pi R_c^2  \mathrm{H}_0(k R_x) e^{-k e_1}\sqrt{kh})$','Interpreter','latex')
         title(['\alpha = ' num2str(case_4.alpha(i_alpha))])
     end
 
@@ -310,7 +310,7 @@ function figs = plot_case_signals(case_2, case_4)
         end
         legend(string(num2cell(case_4.beta)),'location','best')
         xlabel('k h R_x/R_p / \beta')
-        ylabel('$f/(\rho g \pi R_c^2  H_0(k R_x) e^{-k e_1})$ ','Interpreter','latex')
+        ylabel('$f/(\rho g \pi R_c^2  \mathrm{H}_0(k R_x) e^{-k e_1})$','Interpreter','latex')
         title(['\alpha = ' num2str(case_4.alpha(i_alpha))])
     end
 
@@ -329,7 +329,7 @@ function figs = plot_case_signals(case_2, case_4)
         end
         legend(string(num2cell(case_4.beta)),'location','best')
         xlabel('k h R_x/R_p / \beta')
-        ylabel('$f/(\rho g \pi R_c^2  H_0(k R_x) e^{-k e_1}\sqrt{kh}/\beta^2)$ ','Interpreter','latex')
+        ylabel('$f/(\rho g \pi R_c^2  \mathrm{H}_0(k R_x) e^{-k e_1}\sqrt{kh}/\beta^2)$','Interpreter','latex')
         title(['\alpha = ' num2str(case_4.alpha(i_alpha))])
     end
 
@@ -339,7 +339,7 @@ end
 function figs = fit_and_plot_case4(case_4, case_2, idxs_alpha_cell, idxs_beta_cell, ft, fo, spar_exc)
     % Fit and plot case 4 data
     x_string = 'k h R_x/R_p \alpha^2 / \beta';
-    y_string = '$f/(\rho g \pi R_c^2  H_0(k R_x) e^{-k e_1}\sqrt{kh})$';
+    y_string = '$f/(\rho g \pi R_c^2  \mathrm{H}_0(k R_x) e^{-k e_1}\sqrt{kh})$';
 
     figs_sep = plot_fit_and_coeffs_sep_alpha_beta(case_4.kh_Rx_over_Rp_alpha2_over_beta, case_4.f_over_H0_exp_sqrt_kh, ...
         case_4.alpha, case_4.beta, ft, fo, x_string, y_string);
@@ -492,7 +492,7 @@ function [fits, fig] = plot_fit_sep_alpha_beta(x_cell, y_cell, alpha_vec, beta_v
     cols = {'r','g','b','k'};
     if auto_fit_on
         x_string = ['ln( ' x_string ')'];
-        y_string = ['ln( ' y_string ')'];
+        y_string = ['$\ln( ' y_string(2:end-1) ')$'];
     end
     fits = cell(size(alpha_vec));
     fig = figure;
@@ -507,13 +507,14 @@ function [fits, fig] = plot_fit_sep_alpha_beta(x_cell, y_cell, alpha_vec, beta_v
                 y_pred = perform_manual_fit(x_pred, alpha_vec(i_alpha), beta_vec(j_beta));
                 h = loglog(x, y);
                 hold on
-                loglog(x_pred,abs(y_pred),'--','Color',h.Color,'HandleVisibility','off')
+                h2 = loglog(x_pred,abs(y_pred),'--','Color',h.Color);
+                h2.Annotation.LegendInformation.IconDisplayStyle = 'off'; 
             else
                 f = perform_auto_fit(x,y,ft,fo);
                 h = plot(f,log(x),log(y));
                 h(1).Color = cols{j_beta};
                 h(2).Color = cols{j_beta};
-                h(1).HandleVisibility = 'off';
+                h(1).Annotation.LegendInformation.IconDisplayStyle = 'off';
                 hold on
                 fits{i_alpha,j_beta} = f;
             end
@@ -564,8 +565,10 @@ function [fits, figs] = plot_fit_all_alpha_beta(x_f1_cell, y_f1_cell, x_f3_cell,
                 f1_plot_fcn(x_f1, y_f1, ['-' mkr], 'Color', col, 'MarkerFaceColor', col, ...
                     'MarkerSize', 4, 'DisplayName', alpha_beta_label);
                 hold on
-                f1_plot_fcn(x_f1, y_f1_pred_cell{i_alpha, j_beta}, '--', ...
-                    'Color', col, 'HandleVisibility', 'off')
+                h1 = f1_plot_fcn(x_f1, y_f1_pred_cell{i_alpha, j_beta}, '--', ...
+                    'Color', col);
+                
+                h1.Annotation.LegendInformation.IconDisplayStyle = 'off'; 
             else
                 f1_plot_fcn(x_f1, y_f1, ['-' mkr], 'Color', col, 'MarkerFaceColor', col, ...
                     'MarkerSize', 4, 'DisplayName', alpha_beta_label)
@@ -607,7 +610,7 @@ function [fits, figs] = plot_fit_all_alpha_beta(x_f1_cell, y_f1_cell, x_f3_cell,
     plot([.001 10],[.001 10],'k','LineWidth',2,'DisplayName','Equality')
     legend('location','best')
     xlabel('Actual')
-    ylabel('Predicted ','Interpreter','latex')
+    ylabel('Predicted')
     title('Error')
     ylim([0 13])
     ax = gca();
@@ -618,7 +621,7 @@ function [fits, figs] = plot_fit_all_alpha_beta(x_f1_cell, y_f1_cell, x_f3_cell,
     figure(f3)
     legend('location','best')
     xlabel('k h R_x/R_p \alpha^2 / \beta')
-    ylabel('predicted/actual - 1','Interpreter','latex')
+    ylabel('predicted/actual - 1')
     title('Fractional Error')
     ylim([0 2.5])
 
@@ -650,7 +653,7 @@ function fig = plot_case2_case4_overlay_v1(case_4, case_2, x_f1_v1, y_f1_v1, ...
             y_f1 = y_f1_v1{i_alpha, j_beta};
             valid = x_f1 > 0 & y_f1 > 0 & isfinite(x_f1) & isfinite(y_f1);
 
-            case4_label = sprintf('Case 4 ($h/R_b=%g$): $\\alpha=%g$, $\\beta=%g$', ...
+            case4_label = sprintf('\\fontname{mwa_cmr10}h/R_b=%g\\fontname{Charis SIL}, \\fontname{mwa_cmr10}\\alpha=%g\\fontname{Charis SIL}, \\fontname{mwa_cmr10}\\beta=%g', ...
                 case_4.h_over_Rb, case_4.alpha(i_alpha), case_4.beta(j_beta));
             loglog(x_f1(valid), y_f1(valid), ['-' mkr], 'Color', col, 'MarkerFaceColor', col, ...
                 'MarkerSize', 4, 'DisplayName', case4_label);
@@ -682,7 +685,7 @@ function fig = plot_case2_case4_overlay_v1(case_4, case_2, x_f1_v1, y_f1_v1, ...
         % Case 2: per-alpha warm color, open markers to distinguish from case 4
         mkr_c2 = alpha_markers{mod(i_alpha-1, length(alpha_markers)) + 1};
         col_c2 = case2_colors{mod(i_alpha-1, length(case2_colors)) + 1};
-        case2_label = sprintf('Case 2 ($h/R_b=%g$): $\\alpha=%g$, $\\beta=%g$', ...
+        case2_label = sprintf('\\fontname{mwa_cmr10}h/R_b=%g\\fontname{Charis SIL}, \\fontname{mwa_cmr10}\\alpha=%g\\fontname{Charis SIL}, \\fontname{mwa_cmr10}\\beta=%g', ...
             case_2.h_over_Rb, alpha_c2, beta_c2);
         valid_c2 = x_v1_c2 > 0 & y_v1_c2 > 0 & isfinite(x_v1_c2) & isfinite(y_v1_c2);
         loglog(x_v1_c2(valid_c2), y_v1_c2(valid_c2), ['-' mkr_c2], ...
@@ -733,16 +736,16 @@ function fig = plot_case2_case4_overlay_v1(case_4, case_2, x_f1_v1, y_f1_v1, ...
     valid_rm3 = isfinite(x_v1_rm3) & isfinite(y_v1_rm3) & x_v1_rm3 > 0 & y_v1_rm3 > 0;
     loglog(x_v1_rm3(valid_rm3), y_v1_rm3(valid_rm3), '-k^', ...
         'MarkerFaceColor', 'none', 'MarkerSize', 6, ...
-        'DisplayName', sprintf('WAMIT RM3 ($T_s/R_b=%.1f$, $\\alpha=%.1f$, $\\beta=%g$)', e2_rm3/Rb_rm3, alpha_rm3, beta_rm3));
+        'DisplayName', sprintf('\\fontname{Charis SIL}WAMIT RM3 \\fontname{mwa_cmr10}(T_s/R_b=%.1f\\fontname{Charis SIL}, \\fontname{mwa_cmr10}\\alpha=%.1f\\fontname{Charis SIL}, \\fontname{mwa_cmr10}\\beta=%g)', e2_rm3/Rb_rm3, alpha_rm3, beta_rm3));
 
-    xlabel(x_label_v1, 'FontSize', 18)
+    xlabel([ '$' x_label_v1 ' $'], 'FontSize', 18, 'Interpreter', 'latex')
     ylabel(['$\Upsilon^2 = ' y_label_v1(2:end)], 'Interpreter', 'latex', 'FontSize', 18)
     title('Spar Excitation Data from Olaya et al. (2015) and Ruehl et al. (2022)')
     axis tight
     ylim_default = ylim();
     ylim([ylim_default(1), max_y_case24 * 1.1])
     improvePlot
-    legend('location', 'eastoutside', 'Interpreter', 'latex')
+    legend('location', 'eastoutside')
 
     fig.Position(3) = fig.Position(3) * 2;  % widen figure for legend
 end

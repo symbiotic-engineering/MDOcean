@@ -20,9 +20,9 @@ plot(x,ysat,'r',x,yfund,'b')
 xlabel('Normalized Time (-)')
 ylabel('Normalized Powertrain Force (-)')
 improvePlot
-set(h,'HandleVisibility','off')
+h.Annotation.LegendInformation.IconDisplayStyle = 'off'; 
 
-legend('Saturated Signal','Fundamental Amplitude','Interpreter','latex')
+legend('Saturated Signal','Fundamental Amplitude')
 
 % see what happens when added to phase shifted signal
 shift_on = false;

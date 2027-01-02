@@ -144,8 +144,8 @@ function [fig_array,...
     fig2 = figure();
     scatter(m0h_stored(:), hydro_ratio_result(:), size_var, color)
     set(gca, 'XScale', 'log')
-    xlabel('$m_0 h$','Interpreter','latex')
-    ylabel('$CW/CW_{\max}$','Interpreter','latex')
+    xlabel('\fontname{mwa_cmr10}m_0 h')
+    ylabel('\fontname{mwa_cmr10}CW/CW_{\fontname{Charis SIL}max}')
     ylim([0 1])
 
     % ------------------------------------------------------------------
@@ -254,6 +254,8 @@ function [fig_array,...
     end_result_struct.percent_nans = 100 * sum(~isfinite(hydro_ratio_result(:))) / numel(hydro_ratio_result);
     end_result_struct.n_combos = intermed_result_struct.n_geoms * nT;
     end_result_struct.geom_sweep_analysis_time = intermed_result_struct.elapsed_time;
+    end_result_struct.percentOpenLoopUnstable = intermed_result_struct.percentOpenLoopUnstable;
+    end_result_struct.percentNonFiniteAMatrix = intermed_result_struct.percentNonFiniteAMatrix;
 end
 
 % ======================================================================
@@ -277,10 +279,10 @@ function [fig,ax] = make_pareto_fig(x_to_max, y_to_min, color_pareto, size_var_p
     uq_markers = unique(marker_pareto);
     for i=1:length(uq_markers)
         idx_marker = strcmp(marker_pareto, uq_markers{i});
-        scatter(ax, x_to_max(idx_marker), y_to_min(idx_marker), ...
+        h_scatter = scatter(ax, x_to_max(idx_marker), y_to_min(idx_marker), ...
                 size_mult * size_var_pareto(idx_marker), ...
-                color_pareto(idx_marker,:), uq_markers{i}, ...
-                'HandleVisibility', 'off')
+                color_pareto(idx_marker,:), uq_markers{i});
+        h_scatter.Annotation.LegendInformation.IconDisplayStyle = 'off';
         hold on
     end
     x_pareto = x_clean(idxo);
@@ -319,7 +321,8 @@ function [fig,ax] = make_pareto_fig(x_to_max, y_to_min, color_pareto, size_var_p
         set(ph, 'MarkerFaceColor', 'none')
     end
     if ~isempty(x_vert_line)
-        xline(ax, x_vert_line, 'k--', 'LineWidth', 1.5, 'HandleVisibility', 'off')
+        h_line = xline(ax, x_vert_line, 'k--', 'LineWidth', 1.5);
+        h_line.Annotation.LegendInformation.IconDisplayStyle = 'off';
     end
     set(ax, 'XScale', 'log', 'YScale', 'log')
     xlim(ax,x_lims)
@@ -397,7 +400,8 @@ function fig = make_line_fig(m0h_mat, y_mat, ylabel_str, ylim_vals, ...
         ylim(ylim_vals)
     end
     % Reference line y=1; excluded from legend.
-    plot(ax, m0h_minmax, [1 1], 'k--', 'HandleVisibility', 'off')
+    h_ref = plot(ax, m0h_minmax, [1 1], 'k--');
+    h_ref.Annotation.LegendInformation.IconDisplayStyle = 'off';
 
     [h_marker, h_marker_leg, h_size_leg] = make_marker_size_legends(ax, a2_h, marker_types, marker_var_name, size_mult, unique(size_var2), size_var_name);
 

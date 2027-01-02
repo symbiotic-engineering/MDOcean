@@ -63,9 +63,9 @@ function [fig1,fig2] = run_multiple_harmonics(num_harmonics, heaving_IC, heaving
         h2.Annotation.LegendInformation.IconDisplayStyle = 'off';
         plot(NaN,NaN,[markers{i} 'k'],'DisplayName',num2str(num_harmonics(i))) % dummy for legend
     end
-    xlabel('Nondimensional Wavenumber $m_0h$','Interpreter','latex')
-    ylabel('Nondimensional Radiation Coefficient','Interpreter','latex')
-    legend('Interpreter','latex')
+    xlabel('Nondimensional Wavenumber \fontname{mwa_cmr10}m_0h')
+    ylabel('Nondimensional Radiation Coefficient')
+    legend()
     grid on
     improvePlot
 

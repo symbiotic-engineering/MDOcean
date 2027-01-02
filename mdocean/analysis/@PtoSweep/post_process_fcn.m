@@ -54,7 +54,8 @@ function [fig_array, ...
 
     for k = 1:3
         ax(k) = nexttile;
-        contourf(F_max_vec, P_max_kW, data{k}, 'HandleVisibility', 'off');
+        [~,h] = contourf(F_max_vec, P_max_kW, data{k});
+        h.Annotation.LegendInformation.IconDisplayStyle = 'off';
         colorbar;
         xlabel('F_{max} (MN)');
         if k == 1
@@ -94,10 +95,11 @@ function [fig_array, ...
             plot(F_mp, P_mp, marker_props_mp{:});
             plot(F_ml, P_ml, marker_props_ml{:});
         else
-            plot(F_mp, P_mp, marker_props_mp{1:end-2}, ...
-                 'HandleVisibility', 'off');
-            plot(F_ml, P_ml, marker_props_ml{1:end-2}, ...
-                 'HandleVisibility', 'off');
+            h2 = plot(F_mp, P_mp, marker_props_mp{1:end-2});
+            h3 = plot(F_ml, P_ml, marker_props_ml{1:end-2});
+            
+            h2.Annotation.LegendInformation.IconDisplayStyle = 'off'; 
+            h3.Annotation.LegendInformation.IconDisplayStyle = 'off'; 
         end
     end
 
@@ -124,7 +126,8 @@ function [fig_array, ...
     ax2 = gobjects(1, 4);
     for k = 1:4
         ax2(k) = nexttile;
-        contourf(F_max_vec, P_max_kW, cnt_data{k}, 'HandleVisibility', 'off');
+        [~,h] = contourf(F_max_vec, P_max_kW, cnt_data{k});
+        h.Annotation.LegendInformation.IconDisplayStyle = 'off';
         colorbar;
         xlabel('F_{max} (MN)');
         if mod(k, 2) == 1

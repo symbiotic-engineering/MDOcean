@@ -71,9 +71,9 @@ function [figPotMatch, figVelMatch, figAMatrixSparsity, figHydroCoeff] = validat
 
     figHydroCoeff = figure;
     plot(m0_nums, mu_nondim, m0_nums, lambda_nondim)
-    ylabel('Nondimensional Hydro Coeff','Interpreter','latex')
-    xlabel('Nondimensional Wavenumber $m_0h$','Interpreter','latex')
-    legend('Added Mass: MDOcean','Damping: MDOcean','Interpreter','latex')
+    ylabel('Nondimensional Hydro Coeff')
+    xlabel('Nondimensional Wavenumber \fontname{mwa_cmr10}m_0h')
+    legend('Added Mass: MDOcean','Damping: MDOcean')
     grid on
     hold on
     plot_hydro_coeff_validation()
@@ -86,9 +86,9 @@ end
 function plot_potential_validation()
     a1_potential = readmatrix("inputs/validation/MEEM_validation/potential_a1.csv");
     a2_potential = readmatrix("inputs/validation/MEEM_validation/potential_a2.csv");
-    plot(a1_potential(:,1),a1_potential(:,2),'m-*','DisplayName','Chau \& Yeung 2012 at $a_1$')
-    plot(a2_potential(:,1),a2_potential(:,2),'b-*','DisplayName','Chau \& Yeung 2012 at $a_2$')
-    legend('interpreter','latex')
+    plot(a1_potential(:,1),a1_potential(:,2),'m-*','DisplayName','Chau \& Yeung 2012 at \fontname{mwa_cmr10}a_1')
+    plot(a2_potential(:,1),a2_potential(:,2),'b-*','DisplayName','Chau \& Yeung 2012 at \fontname{mwa_cmr10}a_2')
+    legend()
     improvePlot
 end
 
@@ -100,7 +100,7 @@ function plot_hydro_coeff_validation()
 
     plot(mu_nondim(:,1),     mu_nondim(:,2),    'c--','DisplayName','Added Mass: Chau \& Yeung 2012')
     plot(lambda_nondim(:,1), lambda_nondim(:,2),'m--','DisplayName','Damping: Chau \& Yeung 2012')
-    legend('interpreter','latex')
+    legend()
     improvePlot
     xlim([0 mu_nondim(end,1)])
 end

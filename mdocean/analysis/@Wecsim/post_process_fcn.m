@@ -33,7 +33,7 @@ function [fig_array,...
     % create new timeseries figures using drag-on multibody wecsim case
     % case_group 1 = wecsim multibody, p_idx 2 = drag on with wamit coefficients
     drag_on_filename = filename_cell{1}{2};
-    ts_figs = plot_timeseries_figures(drag_on_filename);
+    [ts_figs, pctMaxTHDAllSeaStates] = plot_timeseries_figures(drag_on_filename);
 
     fig_array = [existing_figs ts_figs]; 
 
@@ -44,6 +44,7 @@ function [fig_array,...
     tab_colspecs = {[]};
      
     end_result_struct.err_structs = err_structs;
+    end_result_struct.pctMaxTHDAllSeaStates = pctMaxTHDAllSeaStates;
     % Scalar power errors used in the paper text
     % Best case: single-body, baseline (no drag, identical hydro coefficients)
     % Worst case: multi-body, total (drag on, MEEM hydro coefficients)
@@ -252,23 +253,27 @@ function make_histogram_on_axis(ax,width,...
         pwr_plot = slog(pwr_err(:));
         amp_plot = slog(amp_err(:));
         all_finite = [pwr_plot(isfinite(pwr_plot)); amp_plot(isfinite(amp_plot))];
-        expected_x_width = 2 * max(abs(all_finite));
-        width = expected_x_width / 20;
+        expected_x_width = 2 * max(abs(all_finite))
+        width = expected_x_width / 20
     else
-        expected_x_width = 2 * min( max(abs([pwr_err(:);amp_err(:)])), xlim_thresh);
-        width = max( min(width, expected_x_width/min_num_bars), expected_x_width/max_num_bars);
+        expected_x_width = 2 * min( max(abs([pwr_err(:);amp_err(:)])), xlim_thresh)
+        width = max( min(width, expected_x_width/min_num_bars), expected_x_width/max_num_bars)
 
         pwr_plot = pwr_err;
         pwr_plot(abs(pwr_plot)>xlim_thresh)=Inf;
         amp_plot = amp_err;
         amp_plot(abs(amp_plot)>xlim_thresh)=Inf;
     end
+    if isempty(width)
+        width = 1;
+    end
 
     % histogram
     axes(ax)
     histogram(ax,pwr_plot(:),'Normalization','probability','BinWidth',width,'DisplayName','Mechanical Power')
     hold(ax,'on')
-    h = histogram(ax,amp_plot(:),'Normalization','probability','BinWidth',width,'HandleVisibility','off');
+    h = histogram(ax,amp_plot(:),'Normalization','probability','BinWidth',width);
+    h.Annotation.LegendInformation.IconDisplayStyle = 'off'; 
     hb = bar(ax,h.BinEdges(1:end-1),-h.Values,'histc');
     hb.FaceColor = [0.8500 0.3250 0.0980];
     hb.FaceAlpha = 0.6; 
@@ -332,10 +337,11 @@ function make_histogram_on_axis(ax,width,...
     else
         xtickformat('percentage')
     end
+    improvePlot
 
 end
 
-function figs = plot_timeseries_figures(wecsim_filename)
+function [figs, pctMaxTHDAllSeaStates] = plot_timeseries_figures(wecsim_filename)
     data = load(wecsim_filename, 'float_accel_ts', 'float_drag_ts', ...
                 'corner_HT', 'corner_N_per_T', 'dt_sim', ...
                 'float_pos_THD', 'case_H', 'case_T');
@@ -346,7 +352,7 @@ function figs = plot_timeseries_figures(wecsim_filename)
     %% Figure 1: Stem plot of Fourier harmonics of float acceleration + THD
     figs(1) = figure;
     tl1 = tiledlayout(2, 2);
-    title(tl1, 'Fourier Harmonics of Float Acceleration', 'Interpreter', 'latex')
+    title(tl1, 'Fourier Harmonics of Float Acceleration')
     for ci = 1:num_corners
         N = data.corner_N_per_T(ci);
         dt = data.dt_sim;
@@ -378,10 +384,10 @@ function figs = plot_timeseries_figures(wecsim_filename)
         nexttile(tl1)
         max_harmonics = min(10, length(amplitudes)-1);
         stem(harmonic_numbers(1:max_harmonics+1), amplitudes(1:max_harmonics+1), 'filled')
-        xlabel('Harmonic Number', 'Interpreter', 'latex')
-        ylabel('Amplitude (m/s$^2$)', 'Interpreter', 'latex')
-        title(sprintf('$H=%.1f$ m, $T=%.0f$ s, THD$=%.1f$\\%%', ...
-            data.corner_HT(ci,1), data.corner_HT(ci,2), THD), 'Interpreter', 'latex')
+        xlabel('Harmonic Number')
+        ylabel('Amplitude (m/s^2)')
+        title(sprintf('\\fontname{mwa_cmr10}H=%.1f \\fontname{Charis SIL}m, \\fontname{mwa_cmr10}T=%.0f \\fontname{Charis SIL}s, \\fontname{mwa_cmr10}THD=%.1f\\%%', ...
+            data.corner_HT(ci,1), data.corner_HT(ci,2), THD))
         grid on
     end
     improvePlot
@@ -393,7 +399,7 @@ function figs = plot_timeseries_figures(wecsim_filename)
     %% Figure 2: Drag force timeseries with cos(wt+phi)*|cos(wt+phi)| approximation
     figs(2) = figure;
     tl2 = tiledlayout(2, 2);
-    title(tl2, 'Float Drag Force: WEC-Sim vs Describing Function Approximation', 'Interpreter', 'latex')
+    title(tl2, 'Float Drag Force: WEC-Sim vs Describing Function Approximation')
     for ci = 1:num_corners
         N = data.corner_N_per_T(ci);
         dt = data.dt_sim;
@@ -415,9 +421,9 @@ function figs = plot_timeseries_figures(wecsim_filename)
         plot(t_vec, F_drag, 'b', 'DisplayName', 'WEC-Sim Drag Force')
         hold on
         plot(t_vec, y_approx, 'r--', 'DisplayName', '$\cos(\omega t + \phi)|\cos(\omega t + \phi)|$ approx')
-        xlabel('Time (s)', 'Interpreter', 'latex')
-        ylabel('Force (N)', 'Interpreter', 'latex')
-        title(sprintf('$H=%.1f$ m, $T=%.0f$ s', data.corner_HT(ci,1), data.corner_HT(ci,2)), 'Interpreter', 'latex')
+        xlabel('Time (s)')
+        ylabel('Force (N)')
+        title(sprintf('\\fontname{mwa_cmr10}H=%.1f \\fontname{Charis SIL}m, \\fontname{mwa_cmr10}T=%.0f \\fontname{Charis SIL}s', data.corner_HT(ci,1), data.corner_HT(ci,2)))
         if ci == 1
             legend('Location', 'best', 'Interpreter', 'latex')
         end
@@ -438,14 +444,15 @@ function figs = plot_timeseries_figures(wecsim_filename)
             THD_grid(hi, ti) = data.float_pos_THD(si);
         end
     end
+    pctMaxTHDAllSeaStates = max(THD_grid(:));
 
     figs(3) = figure;
     h = imagesc(T_uniq, H_uniq*sqrt(2), THD_grid);
     set(gca, 'YDir', 'normal')
     colorbar
-    xlabel('Wave Energy Period $T_e$ (s)', 'Interpreter', 'latex')
-    ylabel('Significant Wave Height $H_s$ (m)', 'Interpreter', 'latex')
-    title('Float Position THD (\%) at All Sea States', 'Interpreter', 'latex')
+    xlabel('Wave Energy Period \fontname{mwa_cmr10}T_e \fontname{Charis SIL}(s)')
+    ylabel('Significant Wave Height \fontname{mwa_cmr10}H_s \fontname{Charis SIL}(m)')
+    title('Float Position THD (\%) at All Sea States')
     xticks(T_uniq)
     yticks(round(H_uniq*sqrt(2), 2))
     improvePlot
